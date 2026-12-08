@@ -143,6 +143,8 @@ table.keys{width:100%;border-collapse:collapse;font-size:15px;background:var(--p
 @keyframes seg{from{opacity:.3}to{opacity:1}}
 .vb-cnt{font-size:13px;color:#cfc7bb;white-space:nowrap}
 .vb-speed{background:#3a3631;color:#fff;border:0;border-radius:6px;padding:4px 6px;font:inherit;font-size:13px}
+.vb-snd{background:#3a3631;color:#fff;border:0;border-radius:6px;width:34px;height:28px;font-size:15px;cursor:pointer;flex:none}
+.vb-snd:hover{background:#4a453f}
 .vchaps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .vchaps li{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px 3px 5px;font-size:14px;cursor:pointer;display:flex;gap:6px;align-items:center}
 .vchaps li:hover{border-color:var(--ink)}
@@ -2065,6 +2067,30 @@ function swatchHTML(list=SWATCHES){return list.map(c=>`<button class="sw ${c==='
    示範影片驅動器：假游標＋模擬滑鼠／鍵盤事件
    ========================================================= */
 const ABORT={abort:true};
+/* 示範聲音：語音旁白（瀏覽器內建）＋操作音效（Web Audio） */
+const SND={on:localStorage.getItem('ai-tutorial-sound')!=='0',ctx:null,nb:null,speaking:false,u:null,
+  ac(){if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;this.ctx=new A();}if(this.ctx.state==='suspended')this.ctx.resume();return this.ctx;},
+  noise(dur,vol,freq,q=1){if(!this.on)return;const a=this.ac();if(!a)return;
+    if(!this.nb){this.nb=a.createBuffer(1,a.sampleRate*.2,a.sampleRate);const d=this.nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+    const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=this.nb;f.type='bandpass';f.frequency.value=freq;f.Q.value=q;
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f).connect(g).connect(a.destination);s.start(t);s.stop(t+dur+.02);},
+  down(){this.noise(.025,.5,2600,1.2);},up(){this.noise(.02,.28,3400,1.4);},
+  key(){this.noise(.045,.55,1500,.9);},tick(){this.noise(.03,.3,1900,1);},
+  voice(){if(!window.speechSynthesis)return null;const vs=speechSynthesis.getVoices(),tw=vs.filter(v=>/zh[-_]TW/i.test(v.lang));
+    return tw.find(v=>/google/i.test(v.name))||tw.find(v=>/hanhan|yating|zhiwei/i.test(v.name))||tw[0]||vs.find(v=>/zh[-_]HK/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null;},
+  speak(t,rate=1){if(!this.on||!window.speechSynthesis||!t)return;speechSynthesis.cancel();this.text=t;this.rate=rate;this.held=null;
+    const s=t.replace(/[✓▶◀]/g,'').replace(/\s*›\s*/g,'，').replace(/→/g,'，再').replace(/＋/g,'加').replace(/[「」『』]/g,'').replace(/（([^）]*)）/g,'，$1，');
+    const u=new SpeechSynthesisUtterance(s),v=this.voice();u.lang=v?v.lang:'zh-TW';if(v)u.voice=v;u.rate=Math.max(.7,Math.min(1.8,rate*1.05));
+    this.u=u;this.speaking=true;this.t0=performance.now();this.max=2500+s.length*320/u.rate;
+    u.onend=u.onerror=()=>{if(this.u===u)this.speaking=false;};speechSynthesis.speak(u);},
+  busy(){if(!this.speaking)return false;if(!this.held&&performance.now()-this.t0>this.max)this.speaking=false;return this.speaking;},
+  pause(p){if(!window.speechSynthesis)return;
+    if(p){this.held=this.speaking?[this.text,this.rate]:null;speechSynthesis.cancel();this.speaking=!!this.held;this.u=null;this.pt=performance.now();}
+    else{const h=this.held;this.held=null;if(h)this.speak(h[0],h[1]);}},
+  stop(){if(window.speechSynthesis)speechSynthesis.cancel();this.speaking=false;this.u=null;this.held=null;},
+  set(on){this.on=on;localStorage.setItem('ai-tutorial-sound',on?'1':'0');if(!on)this.stop();else this.ac();
+    document.querySelectorAll('.vb-snd').forEach(b=>{b.textContent=on?'🔊':'🔇';b.title=on?'聲音：開（旁白＋音效）':'聲音：關';});}};
+if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}
 function makeDriver(L,c){
   const app=L.app,root=app.root,cur=root.querySelector('.d-cursor'),capEl=root.querySelector('.d-cap'),kc=root.querySelector('.d-key');
   const svg=()=>L.stage.svg;
@@ -2093,11 +2119,13 @@ function makeDriver(L,c){
     cur.classList.add('show');
     await anim(ms,k=>{app.cp.x=from.x+(to.x-from.x)*k;app.cp.y=from.y+(to.y-from.y)*k;place();if(hover)ptr('pointermove',svg(),now(),m);});
   }
-  async function press(){cur.classList.add('down');await wait(150);}
-  const release=()=>cur.classList.remove('down');
+  const sfx=f=>{if(!c.ff&&!c.aborted)SND[f]();};
+  async function press(){cur.classList.add('down');sfx('down');await wait(150);}
+  const release=()=>{cur.classList.remove('down');sfx('up');};
   return {
     wait,moveTo,
-    say(t){capEl.textContent=t;capEl.classList.toggle('show',!!t);},
+    say(t){capEl.textContent=t;capEl.classList.toggle('show',!!t);if(!c.ff)SND.speak(t,c.speed);},
+    async waitSpeech(){while(!c.aborted&&SND.busy())await wait(120*c.speed);},
     hl(sel,ms=1600){const e=elOf(sel);e.classList.add('d-hl');setTimeout(()=>e.classList.remove('d-hl'),ms/Math.min(c.speed,50));},
     async click(t){await moveTo(t);await press();elOf(t).click();release();await wait(380);},
     async pressAt(sel,fx=.5,fy=.5){const e=elOf(sel);reveal(e);const r=e.getBoundingClientRect(),p={x:r.left+r.width*fx,y:r.top+r.height*fy};await moveTo({client:p});await press();ptr('pointerdown',e,p,{down:true});ptr('pointerup',e,p);release();await wait(380);},
@@ -2107,7 +2135,7 @@ function makeDriver(L,c){
       await anim(m.ms||950,k=>{app.cp.x=from.x+(to.x-from.x)*k;app.cp.y=from.y+(to.y-from.y)*k;place();ptr('pointermove',svg(),now(),{...m,down:true});});
       ptr('pointerup',svg(),now(),m);release();await wait(320);},
     async key(k,m={}){const lbl=[m.ctrl&&'Ctrl',m.alt&&'Alt',m.shift&&'Shift',k.length===1?k.toUpperCase():k].filter(Boolean).join(' + ');
-      kc.textContent='⌨ '+lbl;kc.classList.add('show');await wait(450);
+      kc.textContent='⌨ '+lbl;kc.classList.add('show');await wait(450);sfx('key');
       root.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true,shiftKey:!!m.shift,ctrlKey:!!m.ctrl,altKey:!!m.alt}));
       await wait(750);kc.classList.remove('show');},
     async slide(sel,val,ms=1000){const e=elOf(sel);reveal(e);const from=+e.value,mn=+e.min,mx=+e.max;
@@ -2117,7 +2145,7 @@ function makeDriver(L,c){
       e.dispatchEvent(new Event('change',{bubbles:true}));release();await wait(280);},
     async choose(sel,val){await moveTo(sel);await press();const e=elOf(sel);e.value=val;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));release();await wait(500);},
     async type(sel,text){await moveTo(sel);await press();release();const e=elOf(sel);e.value='';e.dispatchEvent(new Event('input',{bubbles:true}));
-      for(const ch of text){e.value+=ch;e.dispatchEvent(new Event('input',{bubbles:true}));await wait(85);}e.dispatchEvent(new Event('change',{bubbles:true}));await wait(300);}
+      for(const ch of text){e.value+=ch;e.dispatchEvent(new Event('input',{bubbles:true}));sfx('tick');await wait(85);}e.dispatchEvent(new Event('change',{bubbles:true}));await wait(300);}
   };
 }
 
@@ -5097,7 +5125,7 @@ function setupLesson(sec){
   work.insertAdjacentHTML('beforeend',`<div class="vpart">
     <div class="vbar"><button class="vb-play" title="播放／暫停">▶</button><button class="vb-re" title="從頭播放">↺</button>
       <div class="vb-track">${chs.map((c,i)=>`<span data-ch="${i}" title="${i+1}. ${c.t}"><i></i></span>`).join('')}</div>
-      <span class="vb-cnt"></span><select class="vb-speed" title="播放速度"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+      <span class="vb-cnt"></span><select class="vb-speed" title="播放速度"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button class="vb-snd" title="${SND.on?'聲音：開（旁白＋音效）':'聲音：關'}">${SND.on?'🔊':'🔇'}</button></div>
     <ol class="vchaps">${chs.map((c,i)=>`<li data-ch="${i}"><b>${i+1}</b>${c.t}</li>`).join('')}</ol>
     <div class="vend"><span>🎬 示範播放完畢！換你試試看吧</span><button class="cta sm" data-go="practice">換你動手練習 ✋</button></div></div>
     <div class="tasks"><div class="t-head"><h3>✋ 練習任務</h3><div class="t-bar"><i></i></div><span class="t-cnt"></span></div>
@@ -5112,22 +5140,23 @@ function setupLesson(sec){
     if(t==='pointerdown')app.toast('示範播放中 — 想自己操作，請切換到「③ 動手練習」');
   },true));
   function hideDemo(){root.querySelector('.d-cursor').classList.remove('show','down');root.querySelector('.d-cap').classList.remove('show');root.querySelector('.d-key').classList.remove('show');$$('.d-hl',root).forEach(e=>e.classList.remove('d-hl'));}
-  function stop(){if(ctl){ctl.aborted=true;ctl=null;}hideDemo();setIcon();}
+  function stop(){if(ctl){ctl.aborted=true;ctl=null;SND.stop();}hideDemo();setIcon();}
   function setIcon(){playBtn.textContent=ctl&&!ctl.ended&&!ctl.paused?'❚❚':'▶';}
   function setChap(i){segs.forEach((s,j)=>{s.classList.toggle('done',j<i);s.classList.toggle('cur',j===i);});chips.forEach((s,j)=>{s.classList.toggle('done',j<i);s.classList.toggle('cur',j===i);});cnt.textContent=`${Math.min(i+1,chs.length)} / ${chs.length}`;}
   async function play(from=0){
     stop();const c=ctl={paused:false,aborted:false,speed:speed,ended:false,ff:false};
-    app.closeMenu&&app.closeMenu();L.reset();app.cp={x:root.clientWidth*.5,y:260};
+    app.closeMenu&&app.closeMenu();L.reset();app.cp={x:root.clientWidth*.5,y:260};if(SND.on)SND.ac();
     const d=makeDriver(L,c);vend.classList.remove('show');setIcon();
     for(let i=0;i<chs.length;i++){
       if(c.aborted)return;
       c.ff=i<from;c.speed=c.ff?1000:speed;setChap(i);d.say(chs[i].cap);
-      try{await chs[i].run(d);if(!c.ff)await d.wait(1100);}
+      try{await chs[i].run(d);if(!c.ff){await d.waitSpeech();await d.wait(SND.on?700:1100);}}
       catch(e){if(e===ABORT||c.aborted)return;console.error(e);d.say('（示範發生錯誤，請按 ↺ 重新播放）');return;}
     }
     c.ended=true;setChap(chs.length);d.say('✓ 示範結束，換你動手試試看！');root.querySelector('.d-cursor').classList.remove('show');vend.classList.add('show');setIcon();
   }
-  playBtn.onclick=()=>{if(!ctl||ctl.ended)play(0);else{ctl.paused=!ctl.paused;setIcon();}};
+  playBtn.onclick=()=>{if(!ctl||ctl.ended)play(0);else{ctl.paused=!ctl.paused;SND.pause(ctl.paused);setIcon();}};
+  $('.vb-snd',work).onclick=()=>SND.set(!SND.on);
   $('.vb-re',work).onclick=()=>play(0);
   $('.vb-speed',work).onchange=e=>{speed=+e.target.value;if(ctl&&!ctl.ff)ctl.speed=speed;};
   $$('[data-ch]',work).forEach(el=>el.addEventListener('click',()=>play(+el.dataset.ch)));
