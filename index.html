@@ -145,6 +145,7 @@ table.keys{width:100%;border-collapse:collapse;font-size:15px;background:var(--p
 .vb-speed{background:#3a3631;color:#fff;border:0;border-radius:6px;padding:4px 6px;font:inherit;font-size:13px}
 .vb-snd{background:#3a3631;color:#fff;border:0;border-radius:6px;width:34px;height:28px;font-size:15px;cursor:pointer;flex:none}
 .vb-snd:hover{background:#4a453f}
+.vb-voice{background:#3a3631;color:#fff;border:0;border-radius:6px;padding:4px 6px;font:inherit;font-size:13px;max-width:120px}
 .vchaps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .vchaps li{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 12px 3px 5px;font-size:14px;cursor:pointer;display:flex;gap:6px;align-items:center}
 .vchaps li:hover{border-color:var(--ink)}
@@ -2077,12 +2078,18 @@ const SND={on:localStorage.getItem('ai-tutorial-sound')!=='0',ctx:null,nb:null,s
   down(){this.noise(.025,.5,2600,1.2);},up(){this.noise(.02,.28,3400,1.4);},
   key(){this.noise(.045,.55,1500,.9);},tick(){this.noise(.03,.3,1900,1);},
   /* 年輕女聲、台灣口音：Edge 的曉雨／曉臻（自然語音）最好，其次 Google 國語（臺灣）、蘋果美佳、微軟雅婷／涵涵；不用男聲 */
-  voice(){if(!window.speechSynthesis)return null;const vs=speechSynthesis.getVoices(),tw=vs.filter(v=>/zh[-_]TW/i.test(v.lang)&&!/zhiwei|yunjhe|male(?!.*female)/i.test(v.name));
-    for(const re of [/hsiaoyu/i,/hsiaochen/i,/google/i,/meijia|mei-jia/i,/yating/i,/hanhan/i])for(const v of tw)if(re.test(v.name))return v;
-    return tw[0]||null;},
+  MALE:/zhiwei|yunjhe|male(?!.*female)/i,
+  list(){if(!window.speechSynthesis)return[];const vs=speechSynthesis.getVoices().filter(v=>/zh[-_]TW/i.test(v.lang)),R=[/hsiaoyu/i,/hsiaochen/i,/google/i,/meijia|mei-jia/i,/yating/i,/hanhan/i];
+    const rank=v=>this.MALE.test(v.name)?99:(i=>i<0?50:i)(R.findIndex(r=>r.test(v.name)));return vs.sort((a,b)=>rank(a)-rank(b));},
+  label(v){const n=v.name,M=[[/hsiaoyu/i,'曉雨（女）'],[/hsiaochen/i,'曉臻（女）'],[/google/i,'Google（女）'],[/meijia|mei-jia/i,'美佳（女）'],[/yating/i,'雅婷（女）'],[/hanhan/i,'涵涵（女）'],[/zhiwei/i,'志偉（男）'],[/yunjhe/i,'雲哲（男）']];
+    for(const [r,l] of M)if(r.test(n))return l;return n.replace(/^Microsoft\s*/,'').replace(/\s*-.*$/,'').slice(0,14);},
+  voice(){const L=this.list(),want=localStorage.getItem('ai-tutorial-voice');return L.find(v=>v.name===want)||L[0]||null;},
+  fill(){const L=this.list(),cur=this.voice();document.querySelectorAll('.vb-voice').forEach(s=>{
+    s.innerHTML=L.length?L.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}"${cur&&v.name===cur.name?' selected':''}>${this.label(v)}</option>`).join(''):'<option>預設聲音</option>';s.style.display=L.length>1?'':'none';});},
+  pick(name){localStorage.setItem('ai-tutorial-voice',name);this.fill();if(!this.on)this.set(true);this.speak('嗨，我是旁白，我們一起來學 Illustrator 吧！');},
   speak(t,rate=1){if(!this.on||!window.speechSynthesis||!t)return;speechSynthesis.cancel();this.text=t;this.rate=rate;this.held=null;
     const s=t.replace(/[✓▶◀]/g,'').replace(/\s*›\s*/g,'，').replace(/→/g,'，再').replace(/＋/g,'加').replace(/[「」『』]/g,'').replace(/（([^）]*)）/g,'，$1，');
-    const u=new SpeechSynthesisUtterance(s),v=this.voice();u.lang=v?v.lang:'zh-TW';if(v)u.voice=v;u.rate=Math.max(.8,Math.min(1.9,rate*1.15));u.pitch=v&&/hsiao/i.test(v.name)?1.1:1.25;
+    const u=new SpeechSynthesisUtterance(s),v=this.voice();u.lang=v?v.lang:'zh-TW';if(v)u.voice=v;u.rate=Math.max(.8,Math.min(1.9,rate*1.08));u.pitch=1;
     this.u=u;this.speaking=true;this.t0=performance.now();this.max=2500+s.length*320/u.rate;
     u.onend=u.onerror=()=>{if(this.u===u)this.speaking=false;};speechSynthesis.speak(u);},
   busy(){if(!this.speaking)return false;if(!this.held&&performance.now()-this.t0>this.max)this.speaking=false;return this.speaking;},
@@ -2092,7 +2099,7 @@ const SND={on:localStorage.getItem('ai-tutorial-sound')!=='0',ctx:null,nb:null,s
   stop(){if(window.speechSynthesis)speechSynthesis.cancel();this.speaking=false;this.u=null;this.held=null;},
   set(on){this.on=on;localStorage.setItem('ai-tutorial-sound',on?'1':'0');if(!on)this.stop();else this.ac();
     document.querySelectorAll('.vb-snd').forEach(b=>{b.textContent=on?'🔊':'🔇';b.title=on?'聲音：開（旁白＋音效）':'聲音：關';});}};
-if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}
+if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>SND.fill();}
 function makeDriver(L,c){
   const app=L.app,root=app.root,cur=root.querySelector('.d-cursor'),capEl=root.querySelector('.d-cap'),kc=root.querySelector('.d-key');
   const svg=()=>L.stage.svg;
@@ -5127,7 +5134,7 @@ function setupLesson(sec){
   work.insertAdjacentHTML('beforeend',`<div class="vpart">
     <div class="vbar"><button class="vb-play" title="播放／暫停">▶</button><button class="vb-re" title="從頭播放">↺</button>
       <div class="vb-track">${chs.map((c,i)=>`<span data-ch="${i}" title="${i+1}. ${c.t}"><i></i></span>`).join('')}</div>
-      <span class="vb-cnt"></span><select class="vb-speed" title="播放速度"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button class="vb-snd" title="${SND.on?'聲音：開（旁白＋音效）':'聲音：關'}">${SND.on?'🔊':'🔇'}</button></div>
+      <span class="vb-cnt"></span><select class="vb-speed" title="播放速度"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><select class="vb-voice" title="旁白聲音（選了會試聽）"></select><button class="vb-snd" title="${SND.on?'聲音：開（旁白＋音效）':'聲音：關'}">${SND.on?'🔊':'🔇'}</button></div>
     <ol class="vchaps">${chs.map((c,i)=>`<li data-ch="${i}"><b>${i+1}</b>${c.t}</li>`).join('')}</ol>
     <div class="vend"><span>🎬 示範播放完畢！換你試試看吧</span><button class="cta sm" data-go="practice">換你動手練習 ✋</button></div></div>
     <div class="tasks"><div class="t-head"><h3>✋ 練習任務</h3><div class="t-bar"><i></i></div><span class="t-cnt"></span></div>
@@ -5159,6 +5166,7 @@ function setupLesson(sec){
   }
   playBtn.onclick=()=>{if(!ctl||ctl.ended)play(0);else{ctl.paused=!ctl.paused;SND.pause(ctl.paused);setIcon();}};
   $('.vb-snd',work).onclick=()=>SND.set(!SND.on);
+  $('.vb-voice',work).onchange=e=>SND.pick(e.target.value);
   $('.vb-re',work).onclick=()=>play(0);
   $('.vb-speed',work).onchange=e=>{speed=+e.target.value;if(ctl&&!ctl.ff)ctl.speed=speed;};
   $$('[data-ch]',work).forEach(el=>el.addEventListener('click',()=>play(+el.dataset.ch)));
@@ -5190,6 +5198,7 @@ function setupLesson(sec){
   setTab('intro');
 }
 lessons.forEach(setupLesson);
+SND.fill();
 
 /* =========================================================
    分頁：一次只顯示一課
