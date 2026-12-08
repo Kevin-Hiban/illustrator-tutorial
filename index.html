@@ -1645,7 +1645,8 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
       <div class="intro-grid">
         <div class="box"><h3>這是什麼？</h3>
           <p>先用 <b>3D 迴轉＋對應線條圖</b>把文字繞成一圈，勾選隱藏幾何後<b>擴充外觀</b>。</p>
-          <p>照片是點陣圖，不能交織，所以用<b>鋼筆</b>沿著杯子描一個輪廓。選取<b>文字和鋼筆路徑</b>製作<b>交織</b>，再點後面的字，把它們藏到杯子後面。</p>
+          <p>新的方法是<b>交織</b>：直接選取<b>文字和照片</b>製作交織，再點後面的字，把它們藏到杯子後面。</p>
+          <p>舊的方法要先用<b>鋼筆</b>沿著杯子描一個輪廓，拿它當前後的界線，步驟比較多。</p>
           <h3>在哪裡？</h3>
           <div class="where"><span class="path">物件 › 擴充外觀</span><span class="path">物件 › 交織 › 製作</span><span class="path">物件 › 交織 › 釋放</span></div>
         </div>
@@ -1654,16 +1655,15 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
             <li>把文字拖進符號面板；畫一個矩形，套用<b>迴轉</b>變成圓柱。</li>
             <li>對應線條圖把文字貼在圓柱的側面，勾選<b>隱藏幾何</b>。</li>
             <li>執行<b>物件 › 擴充外觀</b>。</li>
-            <li>用<b>鋼筆</b>描出杯子的外形。</li>
-            <li>選取<b>文字＋鋼筆路徑（圖片不選）</b>，執行<b>物件 › 交織 › 製作</b>。</li>
+            <li>選取<b>文字＋照片</b>，執行<b>物件 › 交織 › 製作</b>。</li>
             <li>點杯子上「反過來的字」，它們就躲到杯子後面了。</li>
           </ol>
         </div>
       </div>
       <div class="two">
-        <div class="tnote"><h3>📝 課堂筆記</h3><blockquote>圖片不選</blockquote><p>交織只能用向量物件，所以要用鋼筆路徑代替照片。反過來（鏡射）的字就是圓圈後面的字。</p></div>
+        <div class="tnote"><h3>📝 課堂筆記</h3><blockquote>新的方法是交織，舊的鋼筆</blockquote><p>交織可以直接用照片，不用再先用鋼筆描杯子。反過來（鏡射）的字就是圓圈後面的字。</p></div>
         <div class="tip"><h3>💡 小技巧</h3><ul>
-          <li>鋼筆路徑可以不用填色、不用筆畫，只是拿來當「前後的界線」。</li>
+          <li>舊方法的鋼筆路徑可以不用填色、不用筆畫，只是拿來當「前後的界線」。</li>
           <li>點錯了再點一次，就會回到前面。</li>
           <li>想全部取消，執行「交織 › 釋放」。</li>
         </ul></div>
@@ -4975,12 +4975,12 @@ defineLesson('e5',(host,ctx)=>{
       +(S.sel.photo?'<rect x="196" y="56" width="208" height="346" fill="none" stroke="#1e8fff"/>':'');
     q('#e5under').innerHTML=under;q('#e5top').innerHTML=top;
     const ly=(k,nm,ok=true)=>`<div class="ly-row child${ok?'':' dim'}"><span class="eye">${EYI}</span><span class="nm" data-s="${k}">${nm}</span><span class="tg${S.sel[k]?' on':''}" data-s="${k}" data-tg="1"></span></div>`;
-    q('#e5ly').innerHTML=(S.weave?`<div class="ly-row child"><span class="eye">${EYI}</span><span class="nm">&lt;交織&gt;（文字＋路徑）</span></div>`:'')
+    q('#e5ly').innerHTML=(S.weave?`<div class="ly-row child"><span class="eye">${EYI}</span><span class="nm">&lt;交織&gt;（文字＋${S.wv==='photo'?'照片':'鋼筆路徑'}）</span></div>`:'')
       +ly('path','&lt;路徑&gt; 杯子輪廓',S.pen)+ly('text',S.exp?'&lt;群組&gt; 文字環':S.rev?'&lt;路徑&gt; 3D 迴轉 (經典)':'FRUIT TEA ✦ FRUIT TEA ✦')+ly('photo','&lt;影像&gt; 水果茶.jpg');
     const sel=['text','path','photo'].filter(k=>S.sel[k]);q('#e5ctl').textContent=sel.length?sel.length>1?'混合物件':{text:S.exp?'群組':'路徑',path:'路徑',photo:'影像'}[sel[0]]:'未選取物件';
     const left=BACK.filter(k=>!S.behind.has(k)).length;
-    q('#e5n').textContent=S.weave?`交織完成：點後面的字（反過來的字），把它藏到杯子後面。還剩 ${left} 個`:'交織要選：文字＋鋼筆路徑（照片不選）';
-    sh.status(!showRing()?'文字還是平的：選取文字，用 3D 迴轉＋對應線條圖把文字繞成一圈':S.weave?`<b>交織</b>　點杯子上的反向文字，切換到杯子後面　｜　還剩 <b>${left}</b> 個`:`文字環　｜　隱藏幾何：<b>${S.hide?'開':'關'}</b>　｜　擴充外觀：<b>${S.exp?'已擴充':'還沒'}</b>　｜　鋼筆路徑：<b>${S.pen?'有':'還沒畫'}</b>`);}
+    q('#e5n').textContent=S.weave?`交織完成：點後面的字（反過來的字），把它藏到杯子後面。還剩 ${left} 個`:'交織要選：文字＋照片（新方法）。舊方法是先用鋼筆描杯子，再選文字＋鋼筆路徑';
+    sh.status(!showRing()?'文字還是平的：選取文字，用 3D 迴轉＋對應線條圖把文字繞成一圈':S.weave?`<b>交織</b>　點杯子上的反向文字，切換到杯子後面　｜　還剩 <b>${left}</b> 個`:`文字環　｜　隱藏幾何：<b>${S.hide?'開':'關'}</b>　｜　擴充外觀：<b>${S.exp?'已擴充':'還沒'}</b>　｜　交織：<b>${S.weave?'已製作':'還沒'}</b>`);}
   function chk(){if(S.rev)F.rev=true;if(S.rev&&S.hide)F.hide=true;if(S.exp)F.exp=true;if(S.weave)F.weave=true;
     if(S.weave&&BACK.every(k=>S.behind.has(k))&&[...S.behind].every(k=>BACK.includes(k)))F.hidden=true;ctx.changed();}
   const D3=dlg3D(sh.app,{id:'e5d',kind:'rev',init:{pos:'front',rx:0,ry:0,rz:0},
@@ -4997,11 +4997,10 @@ defineLesson('e5',(host,ctx)=>{
   function act(A){if(D3.isOpen()){sh.toast('先按「確定」或「取消」關閉對話框');return;}
     if(A==='exp'){if(!S.rev){sh.toast('先做 3D 迴轉');return;}if(S.exp){sh.toast('已經擴充過了');return;}if(!S.hide){sh.toast('先在對應線條圖勾選「隱藏幾何」，不然灰色的圓柱也會一起擴充');return;}S.exp=true;sh.toast('擴充外觀：文字環變成一般的路徑');}
     else if(A==='weave'){if(S.weave){sh.toast('已經製作交織了，點後面的字');return;}
-      if(!S.exp){sh.toast('先把文字環「擴充外觀」');return;}if(!S.pen){sh.toast('先用鋼筆描出杯子輪廓');return;}
-      if(S.sel.photo){sh.toast('照片不要選！交織只能用文字和鋼筆路徑');return;}
-      if(!S.sel.text||!S.sel.path){sh.toast('要同時選取「文字」和「鋼筆路徑」');return;}
-      S.weave=true;sh.toast('交織完成！點杯子上反過來的字，把它藏到後面');}
-    else if(A==='rel'){if(!S.weave){sh.toast('目前沒有交織');return;}S.weave=false;S.behind.clear();}
+      if(!S.exp){sh.toast('先把文字環「擴充外觀」');return;}
+      if(!S.sel.text||!(S.sel.photo||S.sel.path)){sh.toast('要同時選取「文字」和「照片」（在圖層面板點 ○ 加選）');return;}
+      S.wv=S.sel.photo?'photo':'path';S.weave=true;sh.toast(S.wv==='photo'?'交織完成！直接用照片就可以。點杯子上反過來的字，把它藏到後面':'交織完成（舊方法：鋼筆路徑）。點杯子上反過來的字，把它藏到後面');}
+    else if(A==='rel'){if(!S.weave){sh.toast('目前沒有交織');return;}S.weave=false;S.wv=null;S.behind.clear();}
     else return;
     draw();chk();}
   sh.app.setMenu(5,[{l:'套用上一個效果',a:'',k:'Shift+Ctrl+E',dim:1},{sep:1},{h:'Illustrator 效果'},{l:'3D 和素材 › 3D (經典) › 迴轉 (經典)(R)...',a:'rev'}],openRev);
@@ -5009,16 +5008,16 @@ defineLesson('e5',(host,ctx)=>{
   sh.panel.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;
     if(k==='path'&&!S.pen){sh.toast('還沒有鋼筆路徑：用鋼筆工具點一下杯子');return;}
     if(b.dataset.tg)S.sel[k]=!S.sel[k];else{S.sel={text:false,path:false,photo:false};S.sel[k]=true;}
-    if(k==='photo'&&S.sel.photo)sh.toast('選到照片了（交織時照片不選）');draw();});
+    if(k==='photo'&&S.sel.photo&&S.sel.text)sh.toast('文字＋照片都選好了，可以製作交織');draw();});
   svg.addEventListener('pointerdown',e=>{
     if(S.tool==='p'){const p=svgPt(svg,e);if(p.x>190&&p.x<410&&p.y>50&&p.y<400){if(!S.pen){S.pen=true;sh.toast('用鋼筆沿著杯子描好輪廓了（藍色線）');}S.tool='v';sh.setTool('v');draw();chk();}else sh.toast('點杯子上面，描出杯子的輪廓');return;}
     const t=e.target.closest&&e.target.closest('[data-k],[data-t]');
     if(t&&t.dataset.k!=null&&S.weave){const k=+t.dataset.k;S.behind.has(k)?S.behind.delete(k):S.behind.add(k);
       if(!BACK.includes(k)&&S.behind.has(k))sh.toast('這是前面的字，放到後面會被杯子擋住喔');draw();chk();return;}
     if(t){if(e.shiftKey)S.sel.text=!S.sel.text;else S.sel={text:true,path:false,photo:false};draw();return;}
-    if(cupEl.contains(e.target)){if(!e.shiftKey)S.sel={text:false,path:false,photo:false};S.sel.photo=true;sh.toast('選到照片了（交織時照片不選）');draw();return;}
+    if(cupEl.contains(e.target)){if(!e.shiftKey)S.sel={text:false,path:false,photo:false};S.sel.photo=true;sh.toast(S.sel.text?'文字＋照片都選好了，可以製作交織':'選到照片了（按住 Shift 點文字可以加選）');draw();return;}
     if(!e.shiftKey){S.sel={text:false,path:false,photo:false};draw();}});
-  function reset(){D3.close();DM.close();S={tool:'v',open:false,pv:true,symOn:false,fit:false,rev:false,hide:false,exp:false,pen:false,weave:false,sel:{text:false,path:false,photo:false},behind:new Set()};F={rev:false,hide:false,exp:false,weave:false,hidden:false};sh.setTool('v');draw();}
+  function reset(){D3.close();DM.close();S={tool:'v',open:false,pv:true,symOn:false,fit:false,rev:false,hide:false,exp:false,pen:false,weave:false,wv:null,sel:{text:false,path:false,photo:false},behind:new Set()};F={rev:false,hide:false,exp:false,weave:false,hidden:false};sh.setTool('v');draw();}
   reset();
   return {app:sh.app,stage:{svg},reset,
     chapters:[
@@ -5026,17 +5025,16 @@ defineLesson('e5',(host,ctx)=>{
         await d.click('#e5d [data-b="map"]');await d.choose('#e5m [data-k="sym"]','tea');await d.click('#e5m [data-b="fit"]');}},
       {t:'隱藏幾何',cap:'勾選「隱藏幾何」把灰色的圓柱隱藏，只留下文字，按兩次確定。可是後面的字跑到杯子上面了',run:async d=>{await d.click('#e5m [data-k="hide"]');await d.wait(600);await d.click('#e5m [data-b="ok"]');await d.click('#e5d [data-b="ok"]');await d.moveTo([300,212]);await d.wait(700);}},
       {t:'擴充外觀',cap:'執行「物件 › 擴充外觀」，文字環變成一般的路徑',run:async d=>{await d.click('[data-menu="2"]');await d.wait(400);await d.click('.menu-drop [data-act="exp"]');}},
-      {t:'鋼筆描杯子',cap:'照片是點陣圖，不能直接交織。用鋼筆工具沿著杯子描一個輪廓',run:async d=>{await d.click('[data-tool="pen"]');await d.clickAt([300,230]);}},
-      {t:'選取（圖片不選）',cap:'在圖層面板點文字，再點杯子輪廓右邊的 ○ 加選，照片不要選',run:async d=>{await d.click('#e5ly .nm[data-s="text"]');await d.click('#e5ly .tg[data-s="path"]');d.hl('#e5ly .tg[data-s="photo"]',1200);await d.wait(900);}},
-      {t:'製作交織',cap:'執行「物件 › 交織 › 製作」',run:async d=>{await d.click('[data-menu="2"]');await d.wait(400);await d.click('.menu-drop [data-act="weave"]');}},
+      {t:'選取文字＋照片',cap:'在圖層面板點文字，再點照片右邊的 ○ 加選，文字和照片一起選取',run:async d=>{await d.click('#e5ly .nm[data-s="text"]');await d.click('#e5ly .tg[data-s="photo"]');await d.wait(600);}},
+      {t:'製作交織',cap:'執行「物件 › 交織 › 製作」。新的方法是交織，可以直接用照片；舊的方法要先用鋼筆描出杯子',run:async d=>{await d.click('[data-menu="2"]');await d.wait(400);await d.click('.menu-drop [data-act="weave"]');}},
       {t:'點後面的字',cap:'點杯子上反過來的字，它就藏到杯子後面，看起來像文字真的繞著杯子',run:async d=>{for(const k of BACK)await d.clickAt({on:`[data-k="${k}"]`});}}],
     tasks:[
       {t:'用 3D 迴轉＋對應線條圖把文字繞成一圈',ok:()=>F.rev},
       {t:'勾選「隱藏幾何」，只留下文字',ok:()=>F.hide},
       {t:'擴充外觀',ok:()=>F.exp},
-      {t:'用鋼筆描杯子，選取文字＋鋼筆路徑（照片不選）製作交織',ok:()=>F.weave},
+      {t:'選取文字＋照片，製作交織',ok:()=>F.weave},
       {t:'把杯子後面的字全部藏到杯子後面（前面的字不要動）',ok:()=>F.hidden}],
-    hints:'<div class="chips"><span class="chip">反過來的字＝圓圈後面的字</span><span class="chip">點錯了再點一次就會回來</span><span class="chip">圖層面板的 ○ 可以多選</span></div>'};
+    hints:'<div class="chips"><span class="chip">反過來的字＝圓圈後面的字</span><span class="chip">點錯了再點一次就會回來</span><span class="chip">圖層面板的 ○ 可以多選</span><span class="chip">舊方法：先用鋼筆描杯子，再選文字＋鋼筆路徑</span></div>'};
 });
 
 /* =========================================================
@@ -5078,7 +5076,7 @@ defineLesson('e5',(host,ctx)=>{
     ['調好的外觀（填色、筆畫、效果）想要下次點一下就套用，要存到哪裡？',['繪圖樣式面板','色票面板','符號面板','筆刷面板'],0,'存成繪圖樣式，之後選取物件點一下就套用整組外觀。'],
     ['3D 突出與斜角要把圖案貼到方塊的某一面，要用什麼功能？',['對應線條圖','剪裁遮色片','置入','影像描圖'],0,'對應線條圖可以把「符號」貼到 3D 物件的表面。'],
     ['3D 效果勾選「隱藏幾何」會怎樣？',['只留下對應上去的圖案，立體本身不顯示','物件被刪除','變成線框模式','取消 3D 效果'],0,'隱藏幾何會把 3D 的本體藏起來，只顯示對應線條圖貼上去的符號。'],
-    ['用交織讓文字繞到杯子照片後面時，應該選取哪些物件？',['文字和鋼筆描的杯子路徑（照片不選）','文字和照片','只選照片','全部選取'],0,'照片是點陣圖不能交織，要用鋼筆描出杯子的路徑，和文字一起選取再製作交織。']
+    ['用交織讓文字繞到杯子照片後面時，應該選取哪些物件？',['文字和照片','只選文字','只選照片','一定要先用鋼筆描杯子'],0,'新的方法是交織：直接選取文字和照片製作交織，再點後面的字藏到杯子後面。舊的方法才要先用鋼筆描杯子。']
   ];
   const PASS=Math.ceil(Q.length*.8);
   const ans=new Array(Q.length).fill(null),box=$('#quiz'),score=$('#score');
