@@ -1609,7 +1609,7 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
       <div class="intro-grid">
         <div class="box"><h3>這是什麼？</h3>
           <p><b>迴轉</b>會把形狀繞著<b>左邊的邊</b>轉 360°，所以只要畫「一半」：半圓 → 球、直角三角形 → 圓錐、矩形 → 圓柱。</p>
-          <p>用對應線條圖貼上<b>條紋符號</b>，再擴充外觀、解散群組，就能把黃色本體拿掉，只留下條紋。</p>
+          <p>用對應線條圖貼上<b>條紋符號</b>，再擴充外觀、解散群組兩次，就能把黃色本體拿掉，只留下條紋。</p>
           <h3>在哪裡？</h3>
           <div class="where"><span class="path">效果 › 3D 和素材 › 3D (經典) › 迴轉 (經典)</span><span class="path">物件 › 擴充外觀</span><span class="path">右鍵 › 解散群組 <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>G</kbd></span></div>
         </div>
@@ -1618,13 +1618,13 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
             <li>畫半圓（或直角三角形），直的那一邊放在<b>左邊</b>。</li>
             <li>套用<b>迴轉 (經典)</b>，角度 360°。</li>
             <li>對應線條圖選<b>條紋符號</b>，按<b>縮放以符合</b>。</li>
-            <li>按確定後，執行<b>物件 › 擴充外觀</b>，再<b>解散群組</b>（可能要解散好幾次）。</li>
+            <li>按確定後，執行<b>物件 › 擴充外觀</b>，再<b>解散群組兩次</b>（擴充後是群組裡面還有一層群組）。</li>
             <li>把黃色本體拖開或刪除，條紋就<b>剝離</b>出來了。</li>
           </ol>
         </div>
       </div>
       <div class="two">
-        <div class="tnote"><h3>📝 課堂筆記</h3><blockquote>剝離步驟：擴充外觀 → 解散群組 → 拿掉本體</blockquote><p>符號要修改時，可以在符號面板按「打斷符號連結」再編輯。</p></div>
+        <div class="tnote"><h3>📝 課堂筆記</h3><blockquote>剝離步驟：擴充外觀 → 解散群組 × 2 → 拿掉本體</blockquote><p>符號要修改時，可以在符號面板按「打斷符號連結」再編輯。</p></div>
         <div class="tip"><h3>💡 小技巧</h3><ul>
           <li>擴充之前如果勾了「隱藏幾何」，本體不會被保留，只剩條紋。</li>
           <li>擴充之後就不能再改 3D 選項，先存一份備份。</li>
@@ -4873,10 +4873,10 @@ defineLesson('e4',(host,ctx)=>{
       if(!S.ug)h+=`<rect x="${C.x-112}" y="${C.y-112}" width="224" height="224" fill="none" stroke="#1e8fff" pointer-events="none"/>`;}
     q('#e4g').innerHTML=h;
     sh.seg('#e4pr','pr',S.pr);
-    q('#e4ap').innerHTML=S.exp?`<div class="rp-row sub" style="padding-left:12px">${S.ug?'（已解散群組：多個路徑）':'群組'}</div>`:`<div class="rp-row"><span class="eye">${EYI}</span><span class="chev">⌄</span><u>筆畫：</u><i class="rsw none"></i></div><div class="rp-row"><span class="eye">${EYI}</span><span class="chev">⌄</span><u>填色：</u><i class="rsw" style="background:${BODY}"></i></div>`
+    q('#e4ap').innerHTML=S.exp?`<div class="rp-row sub" style="padding-left:12px">${S.ug?'（已解散群組：多個路徑）':S.ugn?'群組（裡面還有一層群組）':'群組'}</div>`:`<div class="rp-row"><span class="eye">${EYI}</span><span class="chev">⌄</span><u>筆畫：</u><i class="rsw none"></i></div><div class="rp-row"><span class="eye">${EYI}</span><span class="chev">⌄</span><u>填色：</u><i class="rsw" style="background:${BODY}"></i></div>`
       +(S.rev&&!S.exp?`<div class="rp-row fx" data-a="re"><span class="eye">${EYI}</span><u>3D 迴轉 (經典)</u><span class="fxi">fx</span></div>`:'');
     q('#e4ctl').textContent=S.exp?'群組':'路徑';
-    q('#e4n').textContent=!S.rev?'':S.ug?(S.body?'已解散群組：本體和條紋可以分別拖曳':'已解散群組：隱藏幾何時擴充，只剩條紋'):S.exp?'已擴充外觀：變成一般的形狀群組':'3D 效果還可以點外觀面板的 fx 修改';
+    q('#e4n').textContent=!S.rev?'':S.ugn===1&&!S.ug?'已解散一層：裡面還有一層群組，再按一次「解散群組」':S.ug?(S.body?'已解散群組：本體和條紋可以分別拖曳':'已解散群組：隱藏幾何時擴充，只剩條紋'):S.exp?'已擴充外觀：變成一般的形狀群組':'3D 效果還可以點外觀面板的 fx 修改';
     sh.status(!showing()?`輪廓：<b>${PRN[S.pr]}</b>　｜　繞著左邊的軸轉一圈，就會變成立體`:`3D 迴轉 ${S.ang}°　｜　條紋：<b>${S.sym?(S.fit?'已縮放以符合':'已對應（還沒縮放）'):'無'}</b>　｜　隱藏幾何：<b>${S.hide?'開':'關'}</b>${S.ug?'　｜　拖曳黃色本體，把條紋分開':''}`);}
   function chk(){if(S.rev)F.rev=true;if(S.sym&&S.fit&&showing())F.fit=true;if(S.sym&&S.hide&&showing())F.hide=true;if(S.ug)F.ug=true;
     if(S.ug&&S.body&&Math.hypot(S.ob[0]-S.os[0],S.ob[1]-S.os[1])>60)F.peel=true;if(S.pr==='cone'&&S.rev&&S.sym)F.cone=true;ctx.changed();}
@@ -4894,16 +4894,18 @@ defineLesson('e4',(host,ctx)=>{
   function openRev(){if(S.exp){sh.toast('已經擴充外觀了，3D 選項不能再改；按「重新開始」重來');return;}if(D3.isOpen())return;snap=JSON.parse(JSON.stringify(S));S.open=true;S.pv=true;D3.open({rx:S.rx,ry:S.ry,rz:S.rz,ang:S.ang,pos:'off'});draw();}
   function act(A){if(D3.isOpen()){sh.toast('先按「確定」或「取消」關閉對話框');return;}
     if(A==='exp'){if(!S.rev){sh.toast('先套用 3D 迴轉');return;}if(S.exp){sh.toast('已經擴充過了');return;}S.exp=true;S.body=!S.hide;sh.toast(S.body?'擴充外觀：3D 變成可以編輯的形狀（群組）':'隱藏幾何時擴充：本體不會保留，只剩條紋');}
-    else if(A==='ug'){if(!S.exp){sh.toast('先「擴充外觀」，才有群組可以解散');return;}if(S.ug){sh.toast('已經解散群組了');return;}S.ug=true;sh.toast('解散群組：拖曳黃色本體，把條紋剝離出來');}
+    else if(A==='ug'){if(!S.exp){sh.toast('先「擴充外觀」，才有群組可以解散');return;}if(S.ug){sh.toast('已經解散群組了');return;}
+      S.ugn++;if(S.ugn<2)sh.toast('解散了一層，裡面還有一層群組，再「解散群組」一次');else{S.ug=true;sh.toast('第二次解散群組：拖曳黃色本體，把條紋剝離出來');}}
     else return;
     draw();chk();}
   sh.app.setMenu(5,[{l:'套用上一個效果',a:'',k:'Shift+Ctrl+E',dim:1},{sep:1},{h:'Illustrator 效果'},{l:'3D 和素材 › 3D (經典) › 突出與斜角 (經典)(E)...',a:'',dim:1},{l:'3D 和素材 › 3D (經典) › 迴轉 (經典)(R)...',a:'rev'}],openRev);
   sh.app.setMenu(2,[{l:'變形',a:'',dim:1},{l:'排列順序',a:'',dim:1},{sep:1},{l:'群組',a:'',k:'Ctrl+G',dim:1},{l:'解散群組',a:'ug',k:'Shift+Ctrl+G'},{sep:1},{l:'擴充...',a:'',dim:1},{l:'擴充外觀',a:'exp'}],act);
-  const fresh=()=>({pr:'ball',rev:false,open:false,pv:true,rx:-18,ry:-26,rz:8,ang:360,sym:false,fit:false,hide:false,exp:false,ug:false,body:true,ob:[0,0],os:[0,0]});
+  const fresh=()=>({pr:'ball',rev:false,open:false,pv:true,rx:-18,ry:-26,rz:8,ang:360,sym:false,fit:false,hide:false,exp:false,ug:false,ugn:0,body:true,ob:[0,0],os:[0,0]});
   sh.panel.addEventListener('click',e=>{const b=e.target.closest('[data-pr],[data-a]');if(!b)return;
     if(b.dataset.pr){if(D3.isOpen())return;S={...fresh(),pr:b.dataset.pr};draw();chk();return;}
     if(b.dataset.a==='re'){openRev();return;}act(b.dataset.a);});
-  svg.addEventListener('pointerdown',e=>{if(!S.ug)return;const g=e.target.closest&&e.target.closest('[data-l]');if(!g)return;const k=g.dataset.l==='b'?'ob':'os';drag={k,p:svgPt(svg,e),o:[...S[k]]};grab(svg,e);});
+  svg.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-l]');
+    if(!S.ug){if(g&&S.exp)sh.toast(S.ugn?'還有一層群組，整個會一起動；再「解散群組」一次':'還是群組，先「解散群組」');return;}if(!g)return;const k=g.dataset.l==='b'?'ob':'os';drag={k,p:svgPt(svg,e),o:[...S[k]]};grab(svg,e);});
   svg.addEventListener('pointermove',e=>{if(!drag)return;const p=svgPt(svg,e);S[drag.k]=[drag.o[0]+p.x-drag.p.x,drag.o[1]+p.y-drag.p.y];draw();});
   svg.addEventListener('pointerup',()=>{if(!drag)return;drag=null;chk();});
   function reset(){D3.close();DM.close();S=fresh();F={rev:false,fit:false,hide:false,ug:false,peel:false,cone:false};drag=null;draw();}
@@ -4915,17 +4917,17 @@ defineLesson('e4',(host,ctx)=>{
       {t:'3D 迴轉',cap:'執行「效果 › 3D 和素材 › 3D (經典) › 迴轉 (經典)」，角度 360°，可以調整旋轉角度',run:async d=>{await OPEN(d);await d.type('#e4d .il-num[data-k="rx"]','-30');}},
       {t:'對應條紋',cap:'按「對應線條圖」，符號選條紋，再按「縮放以符合」，條紋就包住整個球',run:async d=>{await d.click('#e4d [data-b="map"]');await d.choose('#e4m [data-k="sym"]','st');await d.wait(600);await d.click('#e4m [data-b="fit"]');}},
       {t:'隱藏幾何',cap:'勾選「隱藏幾何」只剩下條紋，可以看到球裡面。要剝離本體的話先取消勾選，按兩次確定',run:async d=>{await d.click('#e4m [data-k="hide"]');await d.wait(1400);await d.click('#e4m [data-k="hide"]');await d.click('#e4m [data-b="ok"]');await d.click('#e4d [data-b="ok"]');}},
-      {t:'擴充＋解散',cap:'要剝離，先「物件 › 擴充外觀」，再「解散群組」',run:async d=>{await d.click('[data-menu="2"]');await d.wait(400);await d.click('.menu-drop [data-act="exp"]');await d.click('[data-a="ug"]');}},
+      {t:'擴充＋解散',cap:'要剝離，先「物件 › 擴充外觀」，再「解散群組」兩次：擴充後是群組裡面還有一層群組',run:async d=>{await d.click('[data-menu="2"]');await d.wait(400);await d.click('.menu-drop [data-act="exp"]');await d.click('[data-a="ug"]');await d.wait(700);await d.click('[data-a="ug"]');}},
       {t:'剝離',cap:'把黃色的本體拖開，條紋就剝離出來，變成一圈一圈的緞帶',run:async d=>{await d.drag({on:'[data-l="b"]',at:[300,205]},[470,250],{ms:1300});}},
       {t:'圓錐',cap:'換成直角三角形，用一樣的步驟做出條紋圓錐',run:async d=>{await d.click('[data-pr="cone"]');await OPEN(d);await d.click('#e4d [data-b="map"]');await d.choose('#e4m [data-k="sym"]','st');await d.click('#e4m [data-b="fit"]');await d.click('#e4m [data-b="ok"]');await d.click('#e4d [data-b="ok"]');}}],
     tasks:[
       {t:'套用 3D 迴轉 (經典)，把輪廓轉成立體',ok:()=>F.rev},
       {t:'對應條紋符號，並「縮放以符合」',ok:()=>F.fit},
       {t:'勾選「隱藏幾何」，只留下條紋',ok:()=>F.hide},
-      {t:'擴充外觀 → 解散群組',ok:()=>F.ug},
+      {t:'擴充外觀 → 解散群組（要解散兩次）',ok:()=>F.ug},
       {t:'把黃色本體拖開，剝離出條紋',ok:()=>F.peel},
       {t:'換成直角三角形，做出條紋圓錐',ok:()=>F.cone}],
-    hints:'<div class="chips"><span class="chip">要剝離本體，擴充前先取消「隱藏幾何」</span><span class="chip">擴充後就不能再改 3D 選項</span><span class="chip">角度改小於 360°，會只轉一部分</span></div>'};
+    hints:'<div class="chips"><span class="chip">要剝離本體，擴充前先取消「隱藏幾何」</span><span class="chip">擴充後要解散群組兩次</span><span class="chip">擴充後就不能再改 3D 選項</span><span class="chip">角度改小於 360°，會只轉一部分</span></div>'};
 });
 
 /* =========================================================
