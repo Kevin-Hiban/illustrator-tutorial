@@ -475,6 +475,29 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
 .tip-prev svg{width:54px;height:54px;background:#fff;border-radius:4px}
 @media (max-width:980px){.nav .grp{display:flex;align-items:center;white-space:nowrap;padding:0 6px;font-size:11px}}
 
+/* ---------- 外觀面板／繪圖樣式 ---------- */
+.ap-list{background:#1f1f1f;border:1px solid #111;border-radius:4px;max-height:230px;overflow:auto;font-size:11px}
+.ap-row{display:flex;align-items:center;gap:6px;padding:5px 7px;border-bottom:1px solid #2a2a2a;cursor:pointer;color:#ddd}
+.ap-row:hover,.ap-fx:hover{background:#2a2a2a}
+.ap-row.on,.ap-fx.on{background:#0a4f8f;color:#fff}
+.ap-row.dim{color:#777;cursor:default;background:none}
+.ap-row b{font-weight:600}
+.ap-eye{font-size:10px;opacity:.55}
+.ap-sw{width:14px;height:14px;border:1px solid #000;display:inline-block;border-radius:2px;flex:none}
+.ap-fx{padding:4px 7px 4px 30px;border-bottom:1px solid #2a2a2a;cursor:pointer;color:#9fd3ff;display:flex;justify-content:space-between;font-size:11px}
+.ap-fx em{color:#bbb}
+.ap-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:6px}
+.ap-bar .p-btn{margin:0;padding:4px 2px;min-width:0;white-space:nowrap}
+.ap-fxm{display:none;flex-direction:column;gap:2px;margin-top:4px;background:#1f1f1f;border:1px solid #111;border-radius:4px;padding:3px}
+.ap-fxm.show{display:flex}
+.ap-fxm button{background:none;border:0;color:#ddd;text-align:left;font-size:11px;padding:5px 7px;border-radius:3px}
+.ap-fxm button:hover{background:var(--sel);color:#fff}
+.gs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:6px}
+.gs{background:#1f1f1f;border:1px solid #111;border-radius:4px;padding:4px;color:#ccc;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.gs:hover{border-color:#555}
+.gs i{display:block;width:100%;height:30px;border-radius:2px;box-sizing:border-box}
+.gs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gs.on{border-color:var(--sel);box-shadow:0 0 0 1px var(--sel)}
 </style>
 </head>
 <body class="on-first">
@@ -483,7 +506,7 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
 
 <header class="hero">
   <div>
-    <span class="eyebrow">✦ 互動式入門課程 ‧ 26 個單元</span>
+    <span class="eyebrow">✦ 互動式入門課程 ‧ 31 個單元</span>
     <h1>Illustrator <em>互動教學</em><br>從零開始畫向量圖</h1>
     <p class="sub">每一課都分成三個步驟：先讀<b>介紹</b>了解觀念，再看<b>示範影片</b>跟著游標一步步操作，最後在模擬畫面裡<b>動手練習</b>，完成任務就過關！</p>
     <div class="how">
@@ -1294,6 +1317,79 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
     <div class="pane work"><div class="mock"></div></div>
   </section>
 
+  <!-- ======================= e1 ======================= -->
+  <section class="lesson" id="e1" data-title="外觀面板：多重填色與筆畫" data-new="1">
+    <div class="l-head"><div class="l-num">00</div><div>
+      <h2>外觀面板：多重填色與筆畫</h2>
+      <p class="lead">同一個文字可以疊好幾層填色和筆畫，每一層都能單獨換色、加效果。外框字、錯位陰影都不用複製物件，直接在外觀面板就能做出來。</p>
+    </div></div>
+    <div class="pane intro">
+      <div class="intro-grid">
+        <div class="box"><h3>這是什麼？</h3>
+          <p>外觀面板會列出物件的<b>所有填色、筆畫和效果</b>。一般物件只有一個填色、一個筆畫，但在外觀面板可以<b>新增好幾層</b>。清單<b>越上面的，畫在越上層</b>。</p>
+          <p>效果可以只加在<b>其中一層</b>：例如只讓下層填色「位移複製」變大，就會變成外框字。</p>
+          <h3>在哪裡？</h3>
+          <div class="where"><span class="path">視窗 › 外觀 <kbd>Shift</kbd>+<kbd>F6</kbd></span><span class="path">外觀面板下方：新增筆畫／新增填色／fx.／複製選取項目／刪除</span></div>
+        </div>
+        <div class="box"><h3>操作步驟</h3>
+          <ol class="steps">
+            <li>選取文字，打開<b>外觀面板</b>。</li>
+            <li>按<b>「新增填色」</b>，多出一層填色，換成另一個顏色。</li>
+            <li>點選<b>下面那一層</b>填色，按 <b>fx.</b> ›「路徑 › 位移複製」，下層變大就成了外框字。</li>
+            <li>再新增一層填色拖到最下面，套用「扭曲與變形 › <b>變形</b>」往右下移動，做出陰影。</li>
+            <li>按<b>「新增筆畫」</b>加描邊；任何一層都可以換成漸層。</li>
+          </ol>
+        </div>
+      </div>
+      <div class="two">
+        <div class="tnote"><h3>📝 課堂筆記</h3><blockquote>外觀面板：新增填色、新增筆畫、複製選取項目</blockquote><p>每一層都可以有自己的效果。也可以在「效果 › 路徑 › 位移複製」之後，再用「路徑管理員 › 分割」整理成真正的外框。</p></div>
+        <div class="tip"><h3>💡 小技巧</h3><ul>
+          <li>「複製選取項目」可以快速複製一層，再改顏色或寬度。</li>
+          <li>文字不用建立外框也能做，之後改字，外觀會跟著保留。</li>
+          <li>效果要加在哪一層，就先點選那一層再按 fx.。</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="pane work"><div class="mock"></div></div>
+  </section>
+
+  <!-- ======================= e2 ======================= -->
+  <section class="lesson" id="e2" data-title="繪圖樣式：粉筆字與雙色虛線" data-new="1">
+    <div class="l-head"><div class="l-num">00</div><div>
+      <h2>繪圖樣式：粉筆字與雙色虛線</h2>
+      <p class="lead">把調好的外觀（顏色、筆畫、效果）存成「繪圖樣式」，下次點一下就能套用到別的物件上。</p>
+    </div></div>
+    <div class="pane intro">
+      <div class="intro-grid">
+        <div class="box"><h3>這是什麼？</h3>
+          <p><b>粉筆字</b>：文字套用「粗糙效果」讓邊緣抖動，再加上「塗抹」讓填色像一筆一筆塗出來。</p>
+          <p><b>雙色虛線</b>：一條線疊兩層筆畫，下面是桃紅色實線，上面是同樣粗的黑色虛線，就變成兩色交替的虛線。</p>
+          <p>做好後存成<b>繪圖樣式</b>，就能重複使用。</p>
+          <h3>在哪裡？</h3>
+          <div class="where"><span class="path">效果 › 扭曲與變形 › 粗糙效果</span><span class="path">效果 › 風格化 › 塗抹</span><span class="path">視窗 › 繪圖樣式 <kbd>Shift</kbd>+<kbd>F5</kbd></span></div>
+        </div>
+        <div class="box"><h3>操作步驟</h3>
+          <ol class="steps">
+            <li>選取文字，套用<b>粗糙效果</b>（尺寸約 2%、細節 15、平滑）。</li>
+            <li>再套用<b>塗抹</b>，調整角度、筆畫寬度和間距。</li>
+            <li>在繪圖樣式面板按<b>「新增繪圖樣式」</b>，取名「粉筆字」。</li>
+            <li>畫一條線：桃紅 9 pt 筆畫，在外觀面板<b>再新增一層</b>黑色虛線筆畫（虛線 12 pt）。</li>
+            <li>存成樣式，選取矩形，點一下樣式就套用。</li>
+          </ol>
+        </div>
+      </div>
+      <div class="two">
+        <div class="tnote"><h3>📝 課堂筆記</h3><blockquote>塗抹：角度 30°、筆畫寬度 1.2 mm、間距 2 mm</blockquote><p>做好的外觀存成繪圖樣式「粉筆字」，其他文字直接點樣式就好。</p></div>
+        <div class="tip"><h3>💡 小技巧</h3><ul>
+          <li>兩層筆畫的寬度要一樣，虛線才會剛好蓋住一半。</li>
+          <li>繪圖樣式套用後還是可以在外觀面板裡微調。</li>
+          <li>樣式會存在這個檔案裡，可以從「繪圖樣式資料庫」存出來給別的檔案用。</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="pane work"><div class="mock"></div></div>
+  </section>
+
   <!-- ======================= c5 ======================= -->
   <section class="lesson" id="c5" data-new="1" data-title="擴充外觀與重複放射狀">
     <div class="l-head"><div class="l-num">18</div><div>
@@ -1326,6 +1422,115 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
         <li>「縮放筆畫和效果」也可以在「偏好設定 › 一般」裡預設開關。</li>
         <li>重複物件可以用「物件 › 重複 › 展開」變回一般物件。</li>
       </ul></div>
+    </div>
+    <div class="pane work"><div class="mock"></div></div>
+  </section>
+
+  <!-- ======================= e3 ======================= -->
+  <section class="lesson" id="e3" data-title="3D 突出與對應線條圖" data-new="1">
+    <div class="l-head"><div class="l-num">00</div><div>
+      <h2>3D 突出與對應線條圖</h2>
+      <p class="lead">把平面的矩形「往後拉出厚度」變成方塊，再把符號貼到方塊的每一個面上。</p>
+    </div></div>
+    <div class="pane intro">
+      <div class="intro-grid">
+        <div class="box"><h3>這是什麼？</h3>
+          <p><b>突出與斜角</b>會沿著深度方向把平面形狀拉成立體，矩形就變成方塊。可以設定位置（例如「前方離軸」）、X／Y／Z 軸旋轉和突出深度。</p>
+          <p><b>對應線條圖</b>能把「符號」貼到立體的某一個表面上，像幫方塊貼貼紙。</p>
+          <h3>在哪裡？</h3>
+          <div class="where"><span class="path">效果 › 3D 和材質 › 3D (經典) › 突出與斜角 (經典)</span><span class="path">選項視窗 › 對應線條圖…</span><span class="path">視窗 › 符號 <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>F11</kbd></span></div>
+        </div>
+        <div class="box"><h3>操作步驟</h3>
+          <ol class="steps">
+            <li>先把要貼的圖案（例如字母 A）拖到<b>符號面板</b>，變成符號。</li>
+            <li>選取矩形，套用<b>突出與斜角 (經典)</b>，加大突出深度。</li>
+            <li>調整位置或 X／Y／Z 旋轉角度。</li>
+            <li>按<b>對應線條圖</b>，用 ◀ ▶ 選擇表面，選符號後按<b>縮放以符合</b>。</li>
+            <li>勾選<b>隱藏幾何</b>，就只剩下貼上去的圖案。</li>
+          </ol>
+        </div>
+      </div>
+      <div class="two">
+        <div class="tnote"><h3>📝 課堂筆記</h3><blockquote>前方離軸：-18°、-26°、8°，突出深度 273 pt，表面：塑膠效果</blockquote><p>方塊有 6 個面，對應線條圖裡會用紅框標示目前選到哪一面。</p></div>
+        <div class="tip"><h3>💡 小技巧</h3><ul>
+          <li>只有「符號」可以拿來對應，一般圖形要先拖進符號面板。</li>
+          <li>看不到的面（例如背面）貼了也不會顯示。</li>
+          <li>勾選「預視」可以一邊調整一邊看結果。</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="pane work"><div class="mock"></div></div>
+  </section>
+
+  <!-- ======================= e4 ======================= -->
+  <section class="lesson" id="e4" data-title="3D 迴轉與剝離" data-new="1">
+    <div class="l-head"><div class="l-num">00</div><div>
+      <h2>3D 迴轉與剝離</h2>
+      <p class="lead">把一半的輪廓繞著軸轉一圈：半圓變球、直角三角形變圓錐。貼上條紋後再「剝離」本體，就剩下一圈一圈的緞帶。</p>
+    </div></div>
+    <div class="pane intro">
+      <div class="intro-grid">
+        <div class="box"><h3>這是什麼？</h3>
+          <p><b>迴轉</b>會把形狀繞著<b>左邊的邊</b>轉 360°，所以只要畫「一半」：半圓 → 球、直角三角形 → 圓錐、矩形 → 圓柱。</p>
+          <p>用對應線條圖貼上<b>條紋符號</b>，再擴充外觀、解散群組，就能把黃色本體拿掉，只留下條紋。</p>
+          <h3>在哪裡？</h3>
+          <div class="where"><span class="path">效果 › 3D 和材質 › 3D (經典) › 迴轉 (經典)</span><span class="path">物件 › 擴充外觀</span><span class="path">右鍵 › 解散群組 <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>G</kbd></span></div>
+        </div>
+        <div class="box"><h3>操作步驟</h3>
+          <ol class="steps">
+            <li>畫半圓（或直角三角形），直的那一邊放在<b>左邊</b>。</li>
+            <li>套用<b>迴轉 (經典)</b>，角度 360°。</li>
+            <li>對應線條圖選<b>條紋符號</b>，按<b>縮放以符合</b>。</li>
+            <li>按確定後，執行<b>物件 › 擴充外觀</b>，再<b>解散群組</b>（可能要解散好幾次）。</li>
+            <li>把黃色本體拖開或刪除，條紋就<b>剝離</b>出來了。</li>
+          </ol>
+        </div>
+      </div>
+      <div class="two">
+        <div class="tnote"><h3>📝 課堂筆記</h3><blockquote>剝離步驟：擴充外觀 → 解散群組 → 拿掉本體</blockquote><p>符號要修改時，可以在符號面板按「打斷符號連結」再編輯。</p></div>
+        <div class="tip"><h3>💡 小技巧</h3><ul>
+          <li>擴充之前如果勾了「隱藏幾何」，本體不會被保留，只剩條紋。</li>
+          <li>擴充之後就不能再改 3D 選項，先存一份備份。</li>
+          <li>條紋符號的寬度會被「縮放以符合」拉到包住整個表面。</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="pane work"><div class="mock"></div></div>
+  </section>
+
+  <!-- ======================= e5 ======================= -->
+  <section class="lesson" id="e5" data-title="交織：把文字藏到杯子後面" data-new="1">
+    <div class="l-head"><div class="l-num">00</div><div>
+      <h2>交織：把文字藏到杯子後面</h2>
+      <p class="lead">文字繞著飲料杯一圈：前面的字在杯子前面，後面的字藏到杯子後面，看起來就像真的環繞著杯子。</p>
+    </div></div>
+    <div class="pane intro">
+      <div class="intro-grid">
+        <div class="box"><h3>這是什麼？</h3>
+          <p>先用 <b>3D 迴轉＋對應線條圖</b>把文字繞成一圈，勾選隱藏幾何後<b>擴充外觀</b>。</p>
+          <p>照片是點陣圖，不能交織，所以用<b>鋼筆</b>沿著杯子描一個輪廓。選取<b>文字和鋼筆路徑</b>製作<b>交織</b>，再點後面的字，把它們藏到杯子後面。</p>
+          <h3>在哪裡？</h3>
+          <div class="where"><span class="path">物件 › 擴充外觀</span><span class="path">物件 › 交織 › 製作</span><span class="path">物件 › 交織 › 釋放</span></div>
+        </div>
+        <div class="box"><h3>操作步驟</h3>
+          <ol class="steps">
+            <li>把文字拖進符號面板；畫一個矩形，套用<b>迴轉</b>變成圓柱。</li>
+            <li>對應線條圖把文字貼在圓柱的側面，勾選<b>隱藏幾何</b>。</li>
+            <li>執行<b>物件 › 擴充外觀</b>。</li>
+            <li>用<b>鋼筆</b>描出杯子的外形。</li>
+            <li>選取<b>文字＋鋼筆路徑（圖片不選）</b>，執行<b>物件 › 交織 › 製作</b>。</li>
+            <li>點杯子上「反過來的字」，它們就躲到杯子後面了。</li>
+          </ol>
+        </div>
+      </div>
+      <div class="two">
+        <div class="tnote"><h3>📝 課堂筆記</h3><blockquote>圖片不選</blockquote><p>交織只能用向量物件，所以要用鋼筆路徑代替照片。反過來（鏡射）的字就是圓圈後面的字。</p></div>
+        <div class="tip"><h3>💡 小技巧</h3><ul>
+          <li>鋼筆路徑可以不用填色、不用筆畫，只是拿來當「前後的界線」。</li>
+          <li>點錯了再點一次，就會回到前面。</li>
+          <li>想全部取消，執行「交織 › 釋放」。</li>
+        </ul></div>
+      </div>
     </div>
     <div class="pane work"><div class="mock"></div></div>
   </section>
@@ -1583,7 +1788,7 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
   <section class="lesson" id="l14" data-title="快捷鍵與測驗">
     <div class="l-head"><div class="l-num">14</div><div>
       <h2>快捷鍵與小測驗</h2>
-      <p class="lead">先看常用快捷鍵速查表，再做 23 題小測驗。答對 19 題以上，就自動完成本課。</p>
+      <p class="lead">先看常用快捷鍵速查表，再做 28 題小測驗。答對 23 題以上，就自動完成本課。</p>
     </div></div>
     <div class="keys-wrap">
     <table class="keys">
@@ -3964,6 +4169,454 @@ defineLesson('c12',(host,ctx)=>{
     hints:'<div class="chips"><span class="chip">黑色色塊＋濾色＝消失；白色色塊＋色彩增值＝消失</span><span class="chip">彩虹漸層＋顏色模式，像幫照片上色</span></div>'};
 });
 
+
+/* =========================================================
+   外觀面板：多重填色與筆畫
+   ========================================================= */
+defineLesson('e1',(host,ctx)=>{
+  const SW=['#0ea5e9','#22c55e','#1d1b18','#ffffff','#e5322d','#ffc53d','#6d4aff','#ec4899'];
+  const FXN={offset:'位移複製',transform:'變形',rough:'粗糙效果'},GR='linear-gradient(90deg,#ffd43b,#ff6a00)';
+  let S,F;
+  const sh=mkLab(host,{title:'外觀練習.ai @ 100% (RGB/預覽)',toolbar:['select','direct','type','rect','hand','zoom'],tools:{v:'select'},tabs:['外觀','色票'],
+    control:'<span class="lbl">文字　｜　視窗 › 外觀（Shift+F6）</span>',
+    panel:`<div class="p-sec"><div class="p-lab">外觀 <small>點一列來選取</small></div><div class="ap-list" id="e1ap"></div>
+        <div class="ap-bar"><button class="p-btn" data-a="addStroke" title="新增筆畫">＋筆畫</button><button class="p-btn" data-a="addFill" title="新增填色">＋填色</button><button class="p-btn" data-a="fx" title="新增效果">fx.</button><button class="p-btn" data-a="up" title="往上移">▲</button><button class="p-btn" data-a="down" title="往下移">▼</button><button class="p-btn" data-a="del" title="刪除">🗑</button></div>
+        <div class="ap-fxm" id="e1fxm"><button data-fx="offset">路徑 › 位移複製…</button><button data-fx="transform">扭曲與變形 › 變形…</button><button data-fx="rough">扭曲與變形 › 粗糙效果…</button></div></div>
+      <div class="p-sec"><div class="p-lab">顏色 <small>套用到選取的那一列</small></div><div class="sw-grid" id="e1sw">${swatchHTML(SW)}<button class="sw" data-c="grad" title="漸層（黃→橘）" style="background:${GR}"></button></div></div>
+      <div class="p-sec" id="e1par"></div>
+      <button class="p-btn" data-a="reset">↺ 重新開始</button>`});
+  const svg=sh.svg,q=sh.q;
+  svg.insertAdjacentHTML('beforeend',`<defs><linearGradient id="e1g"><stop offset="0" stop-color="#ffd43b"/><stop offset="1" stop-color="#ff6a00"/></linearGradient></defs><defs id="e1fd"></defs>
+    <g id="e1art" font-family='${FONT_T}' font-weight="900" font-size="128" text-anchor="middle"></g>`);
+  const cur=()=>S.items[S.sel.i],fxOf=()=>S.sel.j>=0?cur().fx[S.sel.j]:null;
+  const rng=(k,l,mn,mx,v,u)=>`<label class="p-range"><span>${l}<output data-o="${k}">${v}${u}</output></span><input type="range" data-k="${k}" data-u="${u}" min="${mn}" max="${mx}" value="${v}"></label>`;
+  function drawArt(){let fd='',h='';
+    for(let i=S.items.length-1;i>=0;i--){const it=S.items[i];let tr='',ex=0,rg=0;
+      it.fx.forEach(f=>{if(f.k==='transform')tr+=`translate(${f.dx} ${f.dy}) `;else if(f.k==='offset')ex+=f.v;else rg+=f.v;});
+      const col=it.c==='grad'?'url(#e1g)':it.c;
+      if(rg)fd+=`<filter id="e1r${i}" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="${i+2}"/><feDisplacementMap in="SourceGraphic" scale="${rg*3}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+      const a=it.t==='fill'?`fill="${col}"`+(ex?` stroke="${col}" stroke-width="${ex*2}" stroke-linejoin="round"`:''):`fill="none" stroke="${col}" stroke-width="${it.w+ex*2}" stroke-linejoin="round"`;
+      h+=`<g${tr?` transform="${tr}"`:''}${rg?` filter="url(#e1r${i})"`:''}><text x="300" y="258" ${a}>HAPPY</text></g>`;}
+    q('#e1fd').innerHTML=fd;q('#e1art').innerHTML=h;
+    const nf=S.items.filter(x=>x.t==='fill').length,ns=S.items.length-nf;
+    sh.status(`外觀：<b>${nf}</b> 個填色、<b>${ns}</b> 個筆畫　｜　選取：<b>${fxOf()?FXN[fxOf().k]:cur().t==='fill'?'填色':'筆畫'}</b>　｜　清單越上面的，畫在越上層`);}
+  function drawPanel(){
+    q('#e1ap').innerHTML=S.items.map((it,i)=>`<div class="ap-row${S.sel.i===i&&S.sel.j<0?' on':''}" data-ap="${i}"><span class="ap-eye">👁</span><b>${it.t==='fill'?'填色':'筆畫'}：</b><i class="ap-sw" style="background:${it.c==='grad'?GR:it.c}"></i>${it.t==='stroke'?`<span>${it.w} pt</span>`:''}</div>`
+      +it.fx.map((f,j)=>`<div class="ap-fx${S.sel.i===i&&S.sel.j===j?' on':''}" data-ap="${i}" data-fj="${j}">${FXN[f.k]}<em>fx</em></div>`).join('')).join('')
+      +'<div class="ap-row dim">字元</div><div class="ap-row dim">不透明度：預設</div>';
+    const f=fxOf(),it=cur();let h='';
+    if(f)h=`<div class="p-lab">${FXN[f.k]} 選項</div>`+(f.k==='offset'?rng('v','位移',0,20,f.v,' pt'):f.k==='transform'?rng('dx','水平移動',-30,30,f.dx,' pt')+rng('dy','垂直移動',-30,30,f.dy,' pt'):rng('v','尺寸',0,10,f.v,'%'));
+    else if(it.t==='stroke')h='<div class="p-lab">筆畫</div>'+rng('w','寬度',1,20,it.w,' pt');
+    else h='<div class="lab-note">選取的是「填色」：可以換顏色，或按 <b>fx.</b> 只幫這一層加效果。</div>';
+    q('#e1par').innerHTML=h;}
+  const drawAll=()=>{drawArt();drawPanel();};
+  function chk(){const fl=S.items.map((it,i)=>({...it,i})).filter(x=>x.t==='fill');
+    if(fl.length>=2)F.fill2=true;if(fl.some(x=>x.c==='grad'))F.grad=true;
+    if(fl.some(x=>x.fx.some(f=>f.k==='offset'&&f.v>=3)&&fl.some(y=>y.i<x.i&&!y.fx.some(f=>f.k==='offset'))))F.outline=true;
+    if(S.items.some(x=>x.fx.some(f=>f.k==='transform'&&Math.abs(f.dx)+Math.abs(f.dy)>=4))&&S.items.some(x=>!x.fx.some(f=>f.k==='transform')))F.shadow=true;
+    if(S.items.some(x=>x.t==='stroke'&&x.w>=2))F.stroke=true;ctx.changed();}
+  const hideFx=()=>q('#e1fxm').classList.remove('show');
+  function addFx(k){const it=cur(),f=k==='offset'?{k,v:6}:k==='transform'?{k,dx:8,dy:8}:{k,v:3};it.fx.push(f);S.sel={i:S.sel.i,j:it.fx.length-1};hideFx();
+    sh.toast(`只在這一層「${it.t==='fill'?'填色':'筆畫'}」套用了${FXN[k]}`);drawAll();chk();}
+  function act(A){const it=cur();
+    if(A==='addFill'){S.items.splice(S.sel.i,0,{t:'fill',c:it.t==='fill'?it.c:'#1d1b18',fx:[]});S.sel={i:S.sel.i,j:-1};sh.toast('新增了一個填色（疊在選取的那一層上面）');}
+    else if(A==='addStroke'){S.items.splice(S.sel.i,0,{t:'stroke',c:'#1d1b18',w:3,fx:[]});S.sel={i:S.sel.i,j:-1};sh.toast('新增了一個筆畫');}
+    else if(A==='fx'){q('#e1fxm').classList.toggle('show');return;}
+    else if(A==='up'||A==='down'){const i=S.sel.i,k=A==='up'?i-1:i+1;if(k<0||k>=S.items.length){sh.toast(A==='up'?'已經在最上面了':'已經在最下面了');return;}
+      [S.items[i],S.items[k]]=[S.items[k],S.items[i]];S.sel={i:k,j:-1};}
+    else if(A==='del'){if(S.sel.j>=0){it.fx.splice(S.sel.j,1);S.sel.j=-1;}else{if(S.items.length<=1){sh.toast('至少要保留一個外觀屬性');return;}S.items.splice(S.sel.i,1);S.sel={i:Math.min(S.sel.i,S.items.length-1),j:-1};}}
+    else if(A==='reset'){reset();return;}
+    else return;
+    hideFx();drawAll();chk();}
+  sh.app.setMenu(5,[{h:'Illustrator 效果（只套用到外觀面板選取的那一層）'},{l:'路徑 › 位移複製…',a:'offset'},{l:'扭曲與變形 › 變形…',a:'transform'},{l:'扭曲與變形 › 粗糙效果…',a:'rough'}],addFx);
+  sh.panel.addEventListener('click',e=>{
+    const r=e.target.closest('[data-ap]');if(r){S.sel={i:+r.dataset.ap,j:r.dataset.fj!=null?+r.dataset.fj:-1};hideFx();drawAll();return;}
+    const sw=e.target.closest('.sw');if(sw){cur().c=sw.dataset.c;drawAll();chk();return;}
+    const fx=e.target.closest('[data-fx]');if(fx){addFx(fx.dataset.fx);return;}
+    const b=e.target.closest('[data-a]');if(b)act(b.dataset.a);});
+  q('#e1par').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const t=fxOf()||cur();t[k]=+e.target.value;
+    q(`#e1par output[data-o="${k}"]`).textContent=t[k]+e.target.dataset.u;drawArt();if(k==='w')q(`#e1ap .ap-row[data-ap="${S.sel.i}"] span:last-child`).textContent=t[k]+' pt';chk();});
+  svg.addEventListener('pointerdown',()=>{hideFx();});
+  function reset(){S={items:[{t:'fill',c:'#0ea5e9',fx:[]}],sel:{i:0,j:-1}};F={fill2:false,grad:false,outline:false,shadow:false,stroke:false};hideFx();drawAll();}
+  reset();
+  const row=i=>`.ap-row[data-ap="${i}"]`;
+  return {app:sh.app,stage:{svg},reset,
+    chapters:[
+      {t:'新增填色',cap:'選取文字，在外觀面板按「新增填色」：同一個物件可以疊好幾層填色，上面的會蓋住下面的',run:async d=>{await d.moveTo('#e1ap');d.hl('#e1ap',1400);await d.wait(700);await d.click('[data-a="addFill"]');
+        await d.click(row(1));await d.click('#e1sw .sw[data-c="#22c55e"]');}},
+      {t:'下層位移複製',cap:'選取下面那一層填色，按 fx. ›「路徑 › 位移複製」：只有這一層往外擴大，就變成外框字',run:async d=>{await d.click('[data-a="fx"]');await d.click('#e1fxm [data-fx="offset"]');await d.slide('#e1par [data-k="v"]',8,900);}},
+      {t:'漸層填色',cap:'選取最上面的填色，換成漸層色票',run:async d=>{await d.click(row(0));await d.click('#e1sw .sw[data-c="grad"]');}},
+      {t:'變形做陰影',cap:'再新增一層填色移到最下面，換成黑色，套用「扭曲與變形 › 變形」往右下移動，就是錯位陰影',run:async d=>{await d.click(row(1));await d.click('[data-a="addFill"]');await d.click('[data-a="down"]');
+        await d.click('#e1sw .sw[data-c="#1d1b18"]');await d.click('[data-menu="5"]');await d.wait(400);await d.click('.menu-drop [data-act="transform"]');
+        await d.slide('#e1par [data-k="dx"]',14,700);await d.slide('#e1par [data-k="dy"]',14,700);}},
+      {t:'新增筆畫',cap:'最後選取最上層，按「新增筆畫」加一圈白色描邊。每一層都可以單獨換色、調整、加效果',run:async d=>{await d.click(row(0));await d.click('[data-a="addStroke"]');
+        await d.click('#e1sw .sw[data-c="#ffffff"]');await d.slide('#e1par [data-k="w"]',4,700);}}],
+    tasks:[
+      {t:'按「新增填色」，讓文字有兩個以上的填色',ok:()=>F.fill2},
+      {t:'把其中一個填色換成漸層',ok:()=>F.grad},
+      {t:'下層填色套用「位移複製」（3 pt 以上），做出外框字',ok:()=>F.outline},
+      {t:'用「變形」效果移動一層填色，做出錯位陰影',ok:()=>F.shadow},
+      {t:'新增筆畫，寬度 2 pt 以上',ok:()=>F.stroke}],
+    hints:'<div class="chips"><span class="chip">清單越上面的，畫在越上層</span><span class="chip">效果會加在選取的那一列底下</span><span class="chip">▲▼ 可以調整上下順序</span></div>'};
+});
+
+/* =========================================================
+   繪圖樣式：粉筆字與雙色虛線
+   ========================================================= */
+defineLesson('e2',(host,ctx)=>{
+  const ON={txt:'文字 HAPPY',line:'線段',rect:'矩形'},BOX={txt:[140,92,320,118],line:[52,288,216,24],rect:[325,245,230,120]};
+  const base=()=>({rough:0,scrib:false,sa:30,sg:6,dual:false,dl:12});
+  let S,F;
+  const sh=mkLab(host,{title:'繪圖樣式.ai @ 100% (RGB/預覽)',toolbar:['select','direct','type','line','rect','hand','zoom'],tools:{v:'select'},tabs:['外觀','繪圖樣式'],
+    control:'<span class="lbl">視窗 › 繪圖樣式（Shift+F5）</span>',
+    panel:`<div class="p-sec"><div class="p-lab">選取的物件</div><div class="seg2" id="e2o"><button data-o="txt">文字</button><button data-o="line">線段</button><button data-o="rect">矩形</button></div></div>
+      <div class="p-sec"><div class="p-lab">效果 › 扭曲與變形 › 粗糙效果</div><label class="p-range"><span>尺寸<output id="e2ro">0%</output></span><input type="range" id="e2r" min="0" max="10" value="0"></label></div>
+      <div class="p-sec"><div class="p-lab">效果 › 風格化 › 塗抹</div><label class="p-chk"><input type="checkbox" id="e2s">套用塗抹</label>
+        <label class="p-range"><span>角度<output id="e2sao">30°</output></span><input type="range" id="e2sa" min="0" max="180" value="30"></label>
+        <label class="p-range"><span>間距<output id="e2sgo">6</output></span><input type="range" id="e2sg" min="3" max="14" value="6"></label></div>
+      <div class="p-sec"><div class="p-lab">筆畫 › 再疊一層虛線筆畫</div><label class="p-chk"><input type="checkbox" id="e2d">第二層：黑色虛線</label>
+        <label class="p-range"><span>虛線長度<output id="e2dlo">12 pt</output></span><input type="range" id="e2dl" min="4" max="30" value="12"></label></div>
+      <div class="p-sec"><div class="p-lab">繪圖樣式 <small>點一下＝套用到選取的物件</small></div><div class="gs-grid" id="e2gs"></div><button class="p-btn" data-a="new">＋ 新增繪圖樣式</button></div>
+      <button class="p-btn" data-a="reset">↺ 重新開始</button>`});
+  const svg=sh.svg,q=sh.q;
+  svg.insertAdjacentHTML('beforeend',`<defs id="e2df"></defs><rect width="600" height="230" fill="#0b2e8a"/><g id="e2g"></g><g id="e2ui" pointer-events="none"></g>`);
+  sh.stage.insertAdjacentHTML('beforeend',`<div class="lab-dlg" id="e2dlg"><h4>繪圖樣式選項</h4><div class="lab-row"><span>樣式名稱</span><input type="text" class="p-sel" id="e2n" style="width:120px"></div>
+    <div class="btns"><button class="p-btn" data-a="cancel">取消</button><button class="p-btn hot" data-a="save">確定</button></div></div>`);
+  const pat=(o,p,col)=>`<pattern id="e2p${o}" patternUnits="userSpaceOnUse" width="${p.sg}" height="44" patternTransform="rotate(${p.sa})"><path d="M${p.sg/2} -2q2.4 11 0 22t0 22" fill="none" stroke="${col}" stroke-width="${Math.max(1.3,p.sg*.42).toFixed(2)}" stroke-linecap="round"/></pattern>`;
+  const flt=(o,p)=>p.rough?`<filter id="e2f${o}" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="${p.rough*2.5}" xChannelSelector="R" yChannelSelector="G"/></filter>`:'';
+  const dualS=(tag,a,p,inner='')=>{const e=s=>`<${tag} ${a} ${s}>${inner}</${tag}>`;return e('fill="none" stroke="#e4007f" stroke-width="9"')+(p.dual?e(`fill="none" stroke="#1d1b18" stroke-width="9" stroke-dasharray="${p.dl} ${p.dl}"`):'');};
+  function preview(p){if(!p)return 'background:#fff';
+    const bg=p.scrib?`repeating-linear-gradient(${p.sa+90}deg,#fff 0 2px,#0b2e8a 2px ${Math.max(4,p.sg)}px)`:'#fff';
+    return p.dual?`background:${bg};border:5px dashed #1d1b18;box-shadow:inset 0 0 0 5px #e4007f`:`background:${bg}`;}
+  function draw(){const P=S.obj;let df='',h='';
+    for(const o in P)df+=pat(o,P[o],o==='txt'?'#fff':'#0b2e8a')+flt(o,P[o]);
+    q('#e2df').innerHTML=df;
+    const f=o=>P[o].rough?` filter="url(#e2f${o})"`:'';
+    const t=P.txt;h+=`<g data-o="txt"${f('txt')}><text x="300" y="192" text-anchor="middle" font-family='${FONT_T}' font-weight="900" font-size="112" fill="${t.scrib?'url(#e2ptxt)':'#fff'}" stroke="#fff" stroke-width="1">HAPPY</text>${t.dual?dualS('text','x="300" y="192" text-anchor="middle" font-family=\''+FONT_T+'\' font-weight="900" font-size="112"',t,'HAPPY'):''}</g>`;
+    const l=P.line;h+=`<g data-o="line"${f('line')}>${dualS('line','x1="60" y1="300" x2="260" y2="300"',{...l,dual:l.dual})}<line x1="60" y1="300" x2="260" y2="300" stroke="transparent" stroke-width="26"/></g>`;
+    const r=P.rect,ra='x="335" y="255" width="210" height="100"';
+    h+=`<g data-o="rect"${f('rect')}><rect ${ra} fill="${r.scrib?'url(#e2prect)':'#fff'}"/>${r.dual?dualS('rect',ra,r):`<rect ${ra} fill="none" stroke="#1d1b18" stroke-width="2"/>`}</g>`;
+    q('#e2g').innerHTML=h;
+    const b=BOX[S.sel];q('#e2ui').innerHTML=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" fill="none" stroke="#1e8fff" stroke-dasharray="4 3"/>`;
+    const p=P[S.sel];sh.seg('#e2o','o',S.sel);
+    q('#e2r').value=p.rough;q('#e2ro').textContent=p.rough+'%';q('#e2s').checked=p.scrib;q('#e2sa').value=p.sa;q('#e2sao').textContent=p.sa+'°';q('#e2sg').value=p.sg;q('#e2sgo').textContent=p.sg;
+    q('#e2d').checked=p.dual;q('#e2dl').value=p.dl;q('#e2dlo').textContent=p.dl+' pt';
+    q('#e2gs').innerHTML=S.styles.map((s,i)=>`<button class="gs${S.applied[S.sel]===i?' on':''}" data-g="${i}" title="${escH(s.n)}"><i style="${preview(s.p)}"></i><span>${escH(s.n)}</span></button>`).join('');
+    sh.status(`選取：<b>${ON[S.sel]}</b>　｜　繪圖樣式 ${S.styles.length-1} 個${S.applied[S.sel]>0?`　｜　已套用「${escH(S.styles[S.applied[S.sel]].n)}」`:''}`);}
+  function chk(){const P=S.obj;if(P.txt.rough>=2)F.rough=true;if(P.txt.scrib)F.scrib=true;if(S.styles.some(s=>s.p&&s.p.scrib))F.save=true;if(P.line.dual)F.dual=true;
+    if(P.rect.dual&&S.applied.rect>0)F.apply=true;ctx.changed();}
+  const set=(k,v)=>{S.obj[S.sel][k]=v;S.applied[S.sel]=-1;draw();chk();};
+  q('#e2r').addEventListener('input',e=>set('rough',+e.target.value));
+  q('#e2s').addEventListener('change',e=>set('scrib',e.target.checked));
+  q('#e2sa').addEventListener('input',e=>set('sa',+e.target.value));
+  q('#e2sg').addEventListener('input',e=>set('sg',+e.target.value));
+  q('#e2d').addEventListener('change',e=>set('dual',e.target.checked));
+  q('#e2dl').addEventListener('input',e=>set('dl',+e.target.value));
+  q('#e2n').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();q('#e2dlg [data-a="save"]').click();}});
+  sh.root.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-g],[data-o]');if(!b||!sh.panel.contains(b)&&!q('#e2dlg').contains(b))return;
+    if(b.dataset.o){S.sel=b.dataset.o;draw();return;}
+    if(b.dataset.g!=null){const i=+b.dataset.g,s=S.styles[i];S.obj[S.sel]=s.p?{...s.p}:base();S.applied[S.sel]=i;sh.toast(`已把「${s.n}」套用到${ON[S.sel]}`);draw();chk();return;}
+    const A=b.dataset.a;
+    if(A==='new'){q('#e2n').value=S.sel==='txt'?'粉筆字':S.sel==='line'?'雙色虛線':'我的樣式';q('#e2dlg').classList.add('show');}
+    else if(A==='cancel')q('#e2dlg').classList.remove('show');
+    else if(A==='save'){const n=q('#e2n').value.trim()||'未命名樣式';S.styles.push({n,p:{...S.obj[S.sel]}});S.applied[S.sel]=S.styles.length-1;q('#e2dlg').classList.remove('show');sh.toast(`已新增繪圖樣式「${n}」`);draw();chk();}
+    else if(A==='reset')reset();});
+  svg.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-o]');if(g){S.sel=g.dataset.o;draw();}});
+  function reset(){S={sel:'txt',obj:{txt:base(),line:base(),rect:base()},styles:[{n:'預設',p:null}],applied:{txt:-1,line:-1,rect:-1}};F={rough:false,scrib:false,save:false,dual:false,apply:false};
+    q('#e2dlg').classList.remove('show');draw();}
+  reset();
+  return {app:sh.app,stage:{svg},reset,
+    chapters:[
+      {t:'粗糙效果',cap:'選取文字，套用「效果 › 扭曲與變形 › 粗糙效果」，邊緣變得像手寫',run:async d=>{await d.clickAt({on:'[data-o="txt"]',at:[300,150]});await d.slide('#e2r',4,900);}},
+      {t:'塗抹',cap:'再套用「效果 › 風格化 › 塗抹」，調整角度和間距，就像用粉筆塗出來的字',run:async d=>{await d.click('#e2s');await d.slide('#e2sa',45,800);await d.slide('#e2sg',5,600);}},
+      {t:'存成繪圖樣式',cap:'在繪圖樣式面板按「新增繪圖樣式」，取名「粉筆字」，整組外觀就存起來了',run:async d=>{await d.click('[data-a="new"]');await d.type('#e2n','粉筆字');await d.click('#e2dlg [data-a="save"]');}},
+      {t:'雙色虛線',cap:'線段：桃紅色 9 pt 筆畫上面，再疊一層黑色虛線筆畫，就變成雙色虛線',run:async d=>{await d.clickAt({on:'[data-o="line"]',at:[160,300]});await d.click('#e2d');await d.slide('#e2dl',14,700);
+        await d.click('[data-a="new"]');await d.type('#e2n','雙色虛線');await d.click('#e2dlg [data-a="save"]');}},
+      {t:'套用到矩形',cap:'選取矩形，點一下「雙色虛線」樣式，一次套用全部外觀',run:async d=>{await d.clickAt({on:'[data-o="rect"]',at:[440,305]});await d.click('#e2gs [data-g="2"]');}}],
+    tasks:[
+      {t:'幫文字套用粗糙效果（2% 以上）',ok:()=>F.rough},
+      {t:'幫文字套用塗抹效果',ok:()=>F.scrib},
+      {t:'把粉筆字存成繪圖樣式',ok:()=>F.save},
+      {t:'線段再疊一層虛線筆畫，做出雙色虛線',ok:()=>F.dual},
+      {t:'把雙色虛線存成樣式，套用到矩形',ok:()=>F.apply}],
+    hints:'<div class="chips"><span class="chip">先調好外觀，再按「＋ 新增繪圖樣式」</span><span class="chip">點畫面上的物件也可以選取</span></div>'};
+});
+
+/* =========================================================
+   3D 突出與斜角＋對應線條圖
+   ========================================================= */
+defineLesson('e3',(host,ctx)=>{
+  const POS={off:[-18,-26,8],front:[0,0,0],iso:[-35,45,-30],top:[-50,-20,0]},A=70,C={x:300,y:205},BASE='#2ea7e0',D2R=Math.PI/180;
+  const FACES=[['正面',[-A,-A,0],[A,-A,0],[-A,A,0]],['上方',[-A,-A,1],[A,-A,1],[-A,-A,0]],['右側',[A,-A,0],[A,-A,1],[A,A,0]],
+    ['下方',[-A,A,0],[A,A,0],[-A,A,1]],['左側',[-A,-A,1],[-A,-A,0],[-A,A,1]],['背面',[A,-A,1],[-A,-A,1],[A,A,1]]];
+  let S,F;
+  const sh=mkLab(host,{title:'3D 方塊.ai @ 100% (RGB/預覽)',toolbar:['select','direct','rect','ellipse','hand','zoom'],tools:{v:'select'},tabs:['外觀','符號'],
+    control:'<span class="lbl">矩形　｜　效果 › 3D 和材質 › 3D (經典)</span>',
+    panel:`<div class="p-sec"><button class="p-btn hot" data-a="apply">套用 3D 突出與斜角（經典）</button></div>
+      <div id="e3o"><div class="p-sec"><div class="p-lab">3D 突出與斜角選項（經典）</div>
+        <div class="lab-row"><span>位置</span><select class="p-sel" id="e3pos"><option value="off">前方離軸</option><option value="front">前方</option><option value="iso">等角-左方</option><option value="top">上方離軸</option><option value="custom">自訂旋轉</option></select></div>
+        <label class="p-range"><span>X 軸旋轉<output id="e3xo"></output></span><input type="range" id="e3x" min="-180" max="180"></label>
+        <label class="p-range"><span>Y 軸旋轉<output id="e3yo"></output></span><input type="range" id="e3y" min="-180" max="180"></label>
+        <label class="p-range"><span>Z 軸旋轉<output id="e3zo"></output></span><input type="range" id="e3z" min="-180" max="180"></label>
+        <label class="p-range"><span>突出深度<output id="e3do"></output></span><input type="range" id="e3d" min="0" max="300"></label></div>
+      <div class="p-sec"><div class="p-lab">對應線條圖</div>
+        <div class="lab-row"><span>符號</span><select class="p-sel" id="e3sym"><option value="none">無</option><option value="A">A（新增符號）</option></select></div>
+        <div class="lab-row"><span>表面</span><button class="p-btn" data-a="prev">◀</button><b id="e3sf" style="color:#fff;min-width:96px;text-align:center"></b><button class="p-btn" data-a="next">▶</button></div>
+        <button class="p-btn" data-a="fit">縮放以符合</button><button class="p-btn" data-a="clr">清除</button><button class="p-btn" data-a="clrall">全部清除</button>
+        <label class="p-chk"><input type="checkbox" id="e3h">隱藏幾何</label><div class="lab-note">紅框＝目前選的表面</div></div></div>
+      <button class="p-btn" data-a="reset">↺ 重新開始</button>`});
+  const svg=sh.svg,q=sh.q;
+  svg.insertAdjacentHTML('beforeend','<g id="e3g"></g><text x="520" y="232" font-family=\''+FONT_T+'\' font-weight="900" font-size="74" fill="#1fa84a" text-anchor="middle">A</text><text x="520" y="252" font-size="12" fill="#888" text-anchor="middle">符號「A」</text>');
+  function R(p){let [x,y,z]=p;const a=-S.rx*D2R,b=S.ry*D2R,g=S.rz*D2R;
+    let y1=y*Math.cos(a)-z*Math.sin(a),z1=y*Math.sin(a)+z*Math.cos(a);y=y1;z=z1;
+    let x1=x*Math.cos(b)+z*Math.sin(b);z1=-x*Math.sin(b)+z*Math.cos(b);x=x1;z=z1;
+    x1=x*Math.cos(g)-y*Math.sin(g);y1=x*Math.sin(g)+y*Math.cos(g);return [x1,y1,z];}
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l);},Lt=nrm([-.4,-.6,-1]);
+  const shade=(hex,k)=>r2h(h2r(hex).map(v=>v*k));
+  function faceGeo(f){const D=S.d*.5,P=f.slice(1).map(p=>R([p[0],p[1],(p[2]?D:0)-D/2])),[TL,TR,BL]=P,BR=[TR[0]+BL[0]-TL[0],TR[1]+BL[1]-TL[1],TR[2]+BL[2]-TL[2]];
+    const n=nrm(cross(sub(TR,TL),sub(BL,TL)).map(v=>-v));return {TL,TR,BL,BR,n,vis:n[2]<-1e-3&&S.d>0||f[0]==='正面'&&n[2]<-1e-3};}
+  const sp=p=>`${(C.x+p[0]).toFixed(1)},${(C.y+p[1]).toFixed(1)}`;
+  function draw(){let h='';
+    q('#e3o').style.display=S.ap?'':'none';
+    if(!S.ap){h=`<rect x="${C.x-A}" y="${C.y-A}" width="${2*A}" height="${2*A}" fill="${BASE}"/><rect x="${C.x-A}" y="${C.y-A}" width="${2*A}" height="${2*A}" fill="none" stroke="#1e8fff"/>`;}
+    else FACES.forEach((f,i)=>{const g=faceGeo(f);if(!g.vis)return;
+      if(!S.hide)h+=`<polygon points="${[g.TL,g.TR,g.BR,g.BL].map(sp).join(' ')}" fill="${shade(BASE,.5+.5*Math.max(0,g.n[0]*Lt[0]+g.n[1]*Lt[1]+g.n[2]*Lt[2]))}" stroke="${shade(BASE,.55)}" stroke-width=".6"/>`;
+      const m=S.map[i];if(m){const a=sub(g.TR,g.TL),b=sub(g.BL,g.TL);
+        h+=`<g transform="matrix(${[a[0]/100,a[1]/100,b[0]/100,b[1]/100,C.x+g.TL[0],C.y+g.TL[1]].map(v=>v.toFixed(4))})"><text x="50" y="${m.fit?90:66}" text-anchor="middle" font-family='${FONT_T}' font-weight="900" font-size="${m.fit?118:52}" fill="#1fa84a">A</text></g>`;}
+      if(i===S.sf)h+=`<polygon points="${[g.TL,g.TR,g.BR,g.BL].map(sp).join(' ')}" fill="none" stroke="#e5322d" stroke-width="1.5"/>`;});
+    q('#e3g').innerHTML=h;
+    [['x','rx'],['y','ry'],['z','rz']].forEach(([k,s])=>{q('#e3'+k).value=S[s];q('#e3'+k+'o').textContent=S[s]+'°';});
+    q('#e3d').value=S.d;q('#e3do').textContent=S.d+' pt';q('#e3pos').value=S.pos;q('#e3h').checked=S.hide;
+    q('#e3sym').value=S.map[S.sf]?'A':'none';
+    const vis=S.ap&&faceGeo(FACES[S.sf]).vis;q('#e3sf').textContent=`${S.sf+1} / 6 ${FACES[S.sf][0]}`;
+    sh.status(S.ap?`3D 突出：深度 <b>${S.d} pt</b>　旋轉 ${S.rx}° / ${S.ry}° / ${S.rz}°　｜　表面 ${S.sf+1}「${FACES[S.sf][0]}」${vis?'':'（目前看不到這一面）'}　｜　已對應 ${Object.keys(S.map).length} 個面`:'選取矩形，套用「效果 › 3D 和材質 › 3D (經典) › 突出與斜角」');}
+  function chk(){if(S.ap)F.ap=true;if(S.ap&&S.d>=100)F.depth=true;if(S.map[0])F.front=true;if(Object.keys(S.map).length>=2)F.two=true;ctx.changed();}
+  const need=()=>{if(!S.ap){sh.toast('先套用 3D 突出與斜角');return true;}return false;};
+  function act(A){
+    if(A==='apply'){if(S.ap){sh.toast('已經套用了，可以調整選項');return;}S.ap=true;sh.toast('平面的矩形變成立體方塊了！');}
+    else if(A==='reset'){reset();return;}
+    else{if(need())return;
+      if(A==='prev'||A==='next'){S.sf=(S.sf+(A==='next'?1:5))%6;}
+      else if(A==='fit'){if(!S.map[S.sf]){sh.toast('這個面還沒有符號，先在「符號」選 A');return;}S.map[S.sf].fit=true;sh.toast('符號縮放到符合整個表面');}
+      else if(A==='clr')delete S.map[S.sf];
+      else if(A==='clrall')S.map={};
+      else return;}
+    draw();chk();}
+  sh.app.setMenu(5,[{h:'Illustrator 效果'},{l:'3D 和材質 › 3D (經典) › 突出與斜角 (經典)…',a:'apply'},{l:'3D 和材質 › 3D (經典) › 迴轉 (經典)…',a:'',dim:1}],act);
+  sh.panel.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a);});
+  [['x','rx'],['y','ry'],['z','rz']].forEach(([k,s])=>q('#e3'+k).addEventListener('input',e=>{S[s]=+e.target.value;S.pos='custom';F.rot=true;draw();chk();}));
+  q('#e3d').addEventListener('input',e=>{S.d=+e.target.value;draw();chk();});
+  q('#e3pos').addEventListener('change',e=>{S.pos=e.target.value;if(POS[S.pos])[S.rx,S.ry,S.rz]=POS[S.pos];else F.rot=true;if(S.pos!=='off')F.rot=true;draw();chk();});
+  q('#e3sym').addEventListener('change',e=>{if(need()){e.target.value='none';return;}if(e.target.value==='A'){S.map[S.sf]={fit:false};sh.toast(`符號 A 貼到表面 ${S.sf+1}「${FACES[S.sf][0]}」`);}else delete S.map[S.sf];draw();chk();});
+  q('#e3h').addEventListener('change',e=>{S.hide=e.target.checked;draw();});
+  function reset(){S={ap:false,pos:'off',rx:-18,ry:-26,rz:8,d:50,sf:0,map:{},hide:false};F={ap:false,depth:false,rot:false,front:false,two:false};draw();}
+  reset();
+  return {app:sh.app,stage:{svg},reset,
+    chapters:[
+      {t:'套用 3D',cap:'選取藍色矩形，執行「效果 › 3D 和材質 › 3D (經典) › 突出與斜角」，矩形往後長出厚度',run:async d=>{await d.click('[data-menu="5"]');await d.wait(400);await d.click('.menu-drop [data-act="apply"]');}},
+      {t:'突出深度',cap:'把「突出深度」加大到差不多和寬度一樣，就是一個正方體',run:async d=>{await d.slide('#e3d',273,1300);}},
+      {t:'旋轉角度',cap:'拖曳 X、Y、Z 軸的角度，從不同方向看方塊',run:async d=>{await d.slide('#e3x',-30,900);await d.slide('#e3y',-40,900);}},
+      {t:'對應線條圖',cap:'按「對應線條圖」，符號選 A，表面 1 是正面，再按「縮放以符合」',run:async d=>{await d.choose('#e3sym','A');await d.wait(500);await d.click('[data-a="fit"]');}},
+      {t:'換一個面',cap:'用 ▶ 切換表面（紅框是目前的面），左側面也貼上 A',run:async d=>{for(let i=0;i<4;i++)await d.click('[data-a="next"]');await d.choose('#e3sym','A');await d.click('[data-a="fit"]');}},
+      {t:'隱藏幾何',cap:'勾選「隱藏幾何」只會留下貼上去的圖案，方塊本身會隱藏',run:async d=>{await d.click('#e3h');await d.wait(1200);await d.click('#e3h');}}],
+    tasks:[
+      {t:'套用「3D 突出與斜角」',ok:()=>F.ap},
+      {t:'突出深度加大到 100 pt 以上',ok:()=>F.depth},
+      {t:'調整旋轉角度或換一個位置',ok:()=>F.rot},
+      {t:'用對應線條圖把符號 A 貼到正面（表面 1）',ok:()=>F.front},
+      {t:'再把 A 貼到另一個面',ok:()=>F.two}],
+    hints:'<div class="chips"><span class="chip">看不到的面，貼了也不會顯示</span><span class="chip">要先把圖案做成「符號」才能對應</span></div>'};
+});
+
+/* =========================================================
+   3D 迴轉與剝離
+   ========================================================= */
+defineLesson('e4',(host,ctx)=>{
+  const NU=22,NV=36,C={x:300,y:205},D2R=Math.PI/180,PI=Math.PI,BODY='#f2e600',STC={ball:'#e5322d',cone:'#16a34a'},PRN={ball:'半圓 → 球體',cone:'直角三角形 → 圓錐'};
+  let S,F,drag=null;
+  const sh=mkLab(host,{title:'3D 迴轉.ai @ 100% (RGB/預覽)',toolbar:['select','direct','pen','ellipse','hand','zoom'],tools:{v:'select'},tabs:['外觀','符號'],
+    control:'<span class="lbl">效果 › 3D 和材質 › 3D (經典) › 迴轉</span>',
+    panel:`<div class="p-sec"><div class="p-lab">輪廓 <small>貼著左邊的軸畫一半</small></div><div class="seg2" id="e4pr"><button data-pr="ball">半圓 → 球</button><button data-pr="cone">直角三角形 → 圓錐</button></div></div>
+      <div class="p-sec"><button class="p-btn hot" data-a="rev">套用 3D 迴轉（經典）</button>
+        <label class="p-range"><span>X 軸（傾斜）<output id="e4xo"></output></span><input type="range" id="e4x" min="-80" max="80"></label>
+        <label class="p-range"><span>Y 軸（轉動）<output id="e4yo"></output></span><input type="range" id="e4y" min="-180" max="180"></label></div>
+      <div class="p-sec"><div class="p-lab">對應線條圖</div><div class="lab-row"><span>符號</span><select class="p-sel" id="e4sym"><option value="none">無</option><option value="st">條紋（新增符號 1）</option></select></div>
+        <button class="p-btn" data-a="fit">縮放以符合</button><label class="p-chk"><input type="checkbox" id="e4h">隱藏幾何</label></div>
+      <div class="p-sec"><div class="p-lab">物件</div><button class="p-btn" data-a="exp">物件 › 擴充外觀</button><button class="p-btn" data-a="ug">解散群組</button><div class="lab-note" id="e4n"></div></div>
+      <button class="p-btn" data-a="reset">↺ 重新開始</button>`});
+  const svg=sh.svg,q=sh.q;
+  svg.insertAdjacentHTML('beforeend','<g id="e4g"></g>');
+  const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l);},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],Lt=nrm([-.45,-.6,-.66]);
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const shade=(hex,k)=>r2h(h2r(hex).map(v=>v*k));
+  function R(p){let [x,y,z]=p;const b=S.ry*D2R,a=-S.rx*D2R;
+    let x1=x*Math.cos(b)+z*Math.sin(b),z1=-x*Math.sin(b)+z*Math.cos(b);x=x1;z=z1;
+    const y1=y*Math.cos(a)-z*Math.sin(a);z1=y*Math.sin(a)+z*Math.cos(a);return [x,y1,z1];}
+  const surf=(u,t)=>S.pr==='ball'?(()=>{const f=(-.5+u)*PI;return [100*Math.cos(f)*Math.cos(t),100*Math.sin(f),100*Math.cos(f)*Math.sin(t)];})():[100*u*Math.cos(t),-100+200*u,100*u*Math.sin(t)];
+  const radial=(u,t)=>S.pr==='ball'?surf(u,t):[Math.cos(t),-.5,Math.sin(t)];
+  function stripe(u,t){if(!S.sym)return false;
+    if(!S.fit){const d=((t+PI/2)%(2*PI)+2*PI)%(2*PI);if(u<.32||u>.68||!(d<.7||d>2*PI-.7))return false;return Math.floor((u-.32)/.36*6)%2===0;}
+    return Math.floor(u*14)%2===0;}
+  function quads(){const Q=[];
+    for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const u0=i/NU,u1=(i+1)/NU,t0=j/NV*2*PI,t1=(j+1)/NV*2*PI,um=(u0+u1)/2,tm=(t0+t1)/2;
+      const P=[[u0,t0],[u1,t0],[u1,t1],[u0,t1]].map(([u,t])=>R(surf(u,t)));
+      let n=nrm(cross(sub(P[2],P[0]),sub(P[3],P[1])));if(dot(n,R(radial(um,tm)))<0)n=n.map(v=>-v);
+      Q.push({P,n,z:(P[0][2]+P[1][2]+P[2][2]+P[3][2])/4,st:stripe(um,tm)});}
+    return Q;}
+  const pts=(P,o)=>P.map(p=>`${(C.x+o[0]+p[0]).toFixed(1)},${(C.y+o[1]+p[1]).toFixed(1)}`).join(' ');
+  function draw(){let h='';
+    if(!S.rev){const prof=S.pr==='ball'?`<path d="M300 105A100 100 0 0 1 300 305Z" fill="${BODY}" stroke="#1e8fff" stroke-width="1.5"/>`:`<path d="M300 105L400 305L300 305Z" fill="${BODY}" stroke="#1e8fff" stroke-width="1.5"/>`;
+      h=`<line x1="300" y1="70" x2="300" y2="340" stroke="#e5322d" stroke-dasharray="6 4"/><text x="292" y="64" font-size="12" fill="#e5322d" text-anchor="end">迴轉軸</text>${prof}`;}
+    else{const Q=quads(),sc=STC[S.pr];
+      const bodyOn=S.exp?S.body:!S.hide;
+      if(bodyOn){let b='';Q.filter(x=>x.n[2]<0).forEach(x=>{const c=shade(BODY,.4+.6*Math.max(0,dot(x.n,Lt)));b+=`<polygon points="${pts(x.P,S.ob)}" fill="${c}" stroke="${c}" stroke-width=".6"/>`;});
+        if(S.pr==='cone'){const cn=nrm(R([0,1,0]));if(cn[2]<0){const c=shade(BODY,.4+.6*Math.max(0,dot(cn,Lt)));b+=`<polygon points="${pts([...Array(NV)].map((_,j)=>R(surf(1,j/NV*2*PI))),S.ob)}" fill="${c}" stroke="${c}"/>`;}}
+        h+=`<g data-l="b"${S.ug?' style="cursor:move"':''}>${b}</g>`;}
+      const back=S.hide||(S.ug&&(Math.hypot(S.ob[0]-S.os[0],S.ob[1]-S.os[1])>4||!S.body));
+      let s='';Q.filter(x=>x.st&&(x.n[2]<0||back)).sort((a,b)=>b.z-a.z).forEach(x=>{const c=x.n[2]<0?shade(sc,.45+.55*Math.max(0,dot(x.n,Lt))):shade(sc,.38);s+=`<polygon points="${pts(x.P,S.os)}" fill="${c}" stroke="${c}" stroke-width=".6"/>`;});
+      h+=`<g data-l="s"${S.ug?' style="cursor:move"':''}>${s}</g>`;
+      if(!S.ug)h+=`<rect x="${C.x-112}" y="${C.y-112}" width="224" height="224" fill="none" stroke="#1e8fff" stroke-dasharray="4 3" pointer-events="none"/>`;}
+    q('#e4g').innerHTML=h;
+    sh.seg('#e4pr','pr',S.pr);q('#e4x').value=S.rx;q('#e4xo').textContent=S.rx+'°';q('#e4y').value=S.ry;q('#e4yo').textContent=S.ry+'°';
+    q('#e4sym').value=S.sym?'st':'none';q('#e4h').checked=S.hide;
+    q('#e4n').textContent=!S.rev?'':S.ug?(S.body?'已解散群組：本體和條紋可以分別拖曳':'已解散群組：隱藏幾何時擴充，只剩條紋'):S.exp?'已擴充外觀：變成一般的形狀群組':'3D 效果還可以隨時修改';
+    sh.status(!S.rev?`輪廓：<b>${PRN[S.pr]}</b>　｜　繞著紅色的軸轉一圈，就會變成立體`:`3D 迴轉　｜　條紋：<b>${S.sym?(S.fit?'已縮放以符合':'已對應（還沒縮放）'):'無'}</b>　｜　隱藏幾何：<b>${S.hide?'開':'關'}</b>${S.ug?'　｜　拖曳黃色本體或條紋，把它們分開':''}`);}
+  function chk(){if(S.rev)F.rev=true;if(S.rev&&S.sym&&S.fit)F.fit=true;if(S.rev&&S.sym&&S.hide)F.hide=true;if(S.ug)F.ug=true;
+    if(S.ug&&S.body&&Math.hypot(S.ob[0]-S.os[0],S.ob[1]-S.os[1])>60)F.peel=true;if(S.pr==='cone'&&S.rev&&S.sym)F.cone=true;ctx.changed();}
+  const locked=()=>{if(S.exp){sh.toast('已經擴充外觀了，3D 選項不能再改；按「重新開始」重來');return true;}if(!S.rev){sh.toast('先套用 3D 迴轉');return true;}return false;};
+  function act(A){
+    if(A==='rev'){if(S.rev){sh.toast('已經套用 3D 迴轉了');return;}S.rev=true;sh.toast(S.pr==='ball'?'半圓繞著軸轉一圈，變成球體！':'直角三角形繞著軸轉一圈，變成圓錐！');}
+    else if(A==='fit'){if(locked())return;if(!S.sym){sh.toast('先在「符號」選擇條紋');return;}S.fit=true;sh.toast('條紋縮放到符合整個表面');}
+    else if(A==='exp'){if(!S.rev){sh.toast('先套用 3D 迴轉');return;}if(S.exp){sh.toast('已經擴充過了');return;}S.exp=true;S.body=!S.hide;sh.toast(S.body?'擴充外觀：3D 變成可以編輯的形狀（群組）':'隱藏幾何時擴充：本體不會保留，只剩條紋');}
+    else if(A==='ug'){if(!S.exp){sh.toast('先「擴充外觀」，才有群組可以解散');return;}if(S.ug){sh.toast('已經解散群組了');return;}S.ug=true;sh.toast('解散群組：拖曳黃色本體，把條紋剝離出來');}
+    else if(A==='reset'){reset();return;}else return;
+    draw();chk();}
+  sh.app.setMenu(5,[{h:'Illustrator 效果'},{l:'3D 和材質 › 3D (經典) › 迴轉 (經典)…',a:'rev'}],act);
+  sh.app.setMenu(2,[{h:'物件'},{l:'擴充外觀',a:'exp'},{l:'解散群組',a:'ug',k:'Shift+Ctrl+G'}],act);
+  sh.panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.pr){S={...fresh(),pr:b.dataset.pr};draw();chk();return;}if(b.dataset.a)act(b.dataset.a);});
+  q('#e4x').addEventListener('input',e=>{if(locked()){e.target.value=S.rx;return;}S.rx=+e.target.value;draw();});
+  q('#e4y').addEventListener('input',e=>{if(locked()){e.target.value=S.ry;return;}S.ry=+e.target.value;draw();});
+  q('#e4sym').addEventListener('change',e=>{if(locked()){e.target.value=S.sym?'st':'none';return;}S.sym=e.target.value==='st';S.fit=false;if(S.sym)sh.toast('條紋符號貼上去了，按「縮放以符合」包住整個表面');draw();chk();});
+  q('#e4h').addEventListener('change',e=>{if(locked()){e.target.checked=S.hide;return;}S.hide=e.target.checked;draw();chk();});
+  svg.addEventListener('pointerdown',e=>{if(!S.ug)return;const g=e.target.closest&&e.target.closest('[data-l]');if(!g)return;const k=g.dataset.l==='b'?'ob':'os';drag={k,p:svgPt(svg,e),o:[...S[k]]};grab(svg,e);});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;const p=svgPt(svg,e);S[drag.k]=[drag.o[0]+p.x-drag.p.x,drag.o[1]+p.y-drag.p.y];draw();});
+  svg.addEventListener('pointerup',()=>{if(!drag)return;drag=null;chk();});
+  const fresh=()=>({pr:'ball',rev:false,rx:-20,ry:0,sym:false,fit:false,hide:false,exp:false,ug:false,body:true,ob:[0,0],os:[0,0]});
+  function reset(){S=fresh();F={rev:false,fit:false,hide:false,ug:false,peel:false,cone:false};drag=null;draw();}
+  reset();
+  return {app:sh.app,stage:{svg},reset,
+    chapters:[
+      {t:'畫輪廓',cap:'3D 迴轉是把「一半的輪廓」繞著左邊的軸轉一圈：半圓會變成球，直角三角形會變成圓錐',run:async d=>{await d.moveTo([300,90]);await d.wait(500);await d.moveTo([370,205]);await d.wait(600);}},
+      {t:'3D 迴轉',cap:'執行「效果 › 3D 和材質 › 3D (經典) › 迴轉」，調整 X 軸角度讓它微微傾斜',run:async d=>{await d.click('[data-menu="5"]');await d.wait(400);await d.click('.menu-drop [data-act="rev"]');await d.slide('#e4x',-30,800);}},
+      {t:'對應條紋',cap:'按「對應線條圖」選擇條紋符號，再按「縮放以符合」，條紋就包住整個球',run:async d=>{await d.choose('#e4sym','st');await d.wait(700);await d.click('[data-a="fit"]');}},
+      {t:'隱藏幾何',cap:'勾選「隱藏幾何」只剩下條紋，可以看到球裡面',run:async d=>{await d.click('#e4h');await d.wait(1400);await d.click('#e4h');}},
+      {t:'擴充＋解散',cap:'要剝離，先「物件 › 擴充外觀」，再「解散群組」',run:async d=>{await d.click('[data-menu="2"]');await d.wait(400);await d.click('.menu-drop [data-act="exp"]');await d.click('[data-a="ug"]');}},
+      {t:'剝離',cap:'把黃色的本體拖開，條紋就剝離出來，變成一圈一圈的緞帶',run:async d=>{await d.drag({on:'[data-l="b"]',at:[300,205]},[470,250],{ms:1300});}},
+      {t:'圓錐',cap:'換成直角三角形，用一樣的步驟做出條紋圓錐',run:async d=>{await d.click('[data-pr="cone"]');await d.click('[data-a="rev"]');await d.choose('#e4sym','st');await d.click('[data-a="fit"]');}}],
+    tasks:[
+      {t:'套用 3D 迴轉，把輪廓轉成立體',ok:()=>F.rev},
+      {t:'對應條紋符號，並「縮放以符合」',ok:()=>F.fit},
+      {t:'勾選「隱藏幾何」，只留下條紋',ok:()=>F.hide},
+      {t:'擴充外觀 → 解散群組',ok:()=>F.ug},
+      {t:'把黃色本體拖開，剝離出條紋',ok:()=>F.peel},
+      {t:'換成直角三角形，做出條紋圓錐',ok:()=>F.cone}],
+    hints:'<div class="chips"><span class="chip">要剝離本體，擴充前先取消「隱藏幾何」</span><span class="chip">擴充後就不能再改 3D 選項</span></div>'};
+});
+
+/* =========================================================
+   交織：把文字藏到杯子後面
+   ========================================================= */
+defineLesson('e5',(host,ctx)=>{
+  const TXT=[...'FRUIT TEA ✦ FRUIT TEA ✦ '],N=TXT.length,RC={x:300,y:250,rx:215,ry:46},CUP='M200 62L400 62L378 384Q300 398 222 384Z';
+  const L=TXT.map((ch,k)=>{const th=PI2(k);return {ch,k,th,x:RC.x+RC.rx*Math.cos(th),y:RC.y+RC.ry*Math.sin(th),s:Math.sin(th)};});
+  function PI2(k){return Math.PI/2-2*Math.PI*(k-4)/N;}
+  const BACK=L.filter(l=>l.ch!==' '&&l.s<0&&Math.abs(l.x-300)<108).map(l=>l.k);
+  let S,F;
+  const sh=mkLab(host,{title:'水果茶.ai @ 100% (RGB/預覽)',toolbar:['select','direct','pen','type','hand','zoom'],tools:{v:'select'},tabs:['外觀','圖層'],
+    control:'<span class="lbl">物件 › 交織 › 製作</span>',
+    panel:`<div class="p-sec"><div class="p-lab">① 文字繞成一圈</div><button class="p-btn hot" data-a="rev">3D 迴轉＋對應文字符號</button><label class="p-chk"><input type="checkbox" id="e5h">隱藏幾何</label><button class="p-btn" data-a="exp">物件 › 擴充外觀</button></div>
+      <div class="p-sec"><div class="p-lab">② 交織</div><button class="p-btn" data-a="pen">用鋼筆描出杯子輪廓</button>
+        <div class="lab-row" style="margin-top:6px"><span>選取</span></div><div class="seg2" id="e5sel"><button data-s="text">文字</button><button data-s="path">鋼筆路徑</button><button data-s="photo">照片</button></div>
+        <button class="p-btn" data-a="weave">物件 › 交織 › 製作</button><button class="p-btn" data-a="rel">交織 › 釋放</button>
+        <div class="lab-note" id="e5n"></div></div>
+      <button class="p-btn" data-a="reset">↺ 重新開始</button>`});
+  const svg=sh.svg,q=sh.q;
+  const fruit=`<defs><linearGradient id="e5d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd38d"/><stop offset=".5" stop-color="#f6a623"/><stop offset="1" stop-color="#e07b10"/></linearGradient><clipPath id="e5c"><path d="${CUP}"/></clipPath></defs>
+    <g id="e5cup"><g clip-path="url(#e5c)"><rect x="190" y="55" width="220" height="350" fill="url(#e5d)"/>
+      <g opacity=".95"><circle cx="255" cy="140" r="34" fill="#f4a28c"/><circle cx="255" cy="140" r="26" fill="#f8c4a8"/><circle cx="345" cy="215" r="38" fill="#fde68a" stroke="#facc15" stroke-width="5"/><path d="M345 177v76M307 215h76M318 188l54 54M372 188l-54 54" stroke="#facc15" stroke-width="2"/>
+      <circle cx="262" cy="300" r="36" fill="#fde68a" stroke="#facc15" stroke-width="5"/><path d="M262 264v72M226 300h72" stroke="#facc15" stroke-width="2"/><circle cx="350" cy="330" r="30" fill="#f4a28c"/>
+      <ellipse cx="320" cy="110" rx="26" ry="11" transform="rotate(-25 320 110)" fill="#3a9d4a"/><ellipse cx="290" cy="250" rx="22" ry="9" transform="rotate(30 290 250)" fill="#3a9d4a"/>
+      <rect x="215" y="72" width="40" height="36" rx="6" fill="#fff" opacity=".55"/><rect x="345" y="80" width="38" height="34" rx="6" fill="#fff" opacity=".5"/><rect x="300" y="150" width="32" height="30" rx="6" fill="#fff" opacity=".4"/></g>
+      <rect x="208" y="60" width="16" height="330" fill="#fff" opacity=".28"/></g>
+      <ellipse cx="300" cy="62" rx="100" ry="7" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><text x="300" y="396" text-anchor="middle" font-size="11" fill="#999" dy="12">照片（點陣圖）</text></g>`;
+  svg.insertAdjacentHTML('beforeend','<g id="e5under"></g>'+fruit+'<g id="e5top"></g>');
+  const cupEl=q('#e5cup');
+  function letter(l,hit){const sx=l.s,sy=-(RC.ry/RC.rx)*Math.cos(l.th);
+    const paint=hit?'fill="#000" fill-opacity="0" pointer-events="all"':'fill="#fff" stroke="#1d1b18" stroke-width="2.2" paint-order="stroke"';
+    return `<text data-k="${l.k}" transform="matrix(${sx.toFixed(3)} ${sy.toFixed(3)} 0 1 ${l.x.toFixed(1)} ${(l.y+13).toFixed(1)})" x="0" text-anchor="middle" font-family='${FONT_T}' font-weight="800" font-size="36" ${paint}${S.weave?' style="cursor:pointer"':''}>${escH(l.ch)}</text>`;}
+  function draw(){let under='',top='';
+    if(!S.rev){top=`<text x="300" y="34" text-anchor="middle" font-family='${FONT_T}' font-weight="800" font-size="30" fill="none" stroke="#1d1b18" stroke-width="1.2">FRUIT TEA ✦ FRUIT TEA ✦</text><rect x="95" y="6" width="410" height="38" fill="none" stroke="#1e8fff"/>`;}
+    else{const vis=L.filter(l=>l.ch!==' '&&Math.abs(l.s)>.12);
+      vis.filter(l=>S.weave&&S.behind.has(l.k)).forEach(l=>under+=letter(l));
+      vis.filter(l=>l.s<0&&!(S.weave&&S.behind.has(l.k))).forEach(l=>top+=letter(l));
+      if(!S.hide){const t=RC.y-22,b=RC.y+22,x0=RC.x-RC.rx,x1=RC.x+RC.rx;top+=`<path d="M${x0} ${t}A${RC.rx} ${RC.ry} 0 0 0 ${x1} ${t}L${x1} ${b}A${RC.rx} ${RC.ry} 0 0 1 ${x0} ${b}Z" fill="#9ca3af" opacity=".92"/>`;}
+      vis.filter(l=>l.s>=0&&!(S.weave&&S.behind.has(l.k))).forEach(l=>top+=letter(l));
+      vis.filter(l=>S.weave&&S.behind.has(l.k)).forEach(l=>top+=letter(l,1));
+      if(S.sel.text)top+=`<ellipse cx="${RC.x}" cy="${RC.y}" rx="${RC.rx+22}" ry="${RC.ry+30}" fill="none" stroke="#1e8fff" stroke-dasharray="4 3" pointer-events="none"/>`;}
+    if(S.pen)top+=`<path d="${CUP}" fill="none" stroke="${S.sel.path?'#1e8fff':'#7aa7ff'}" stroke-width="${S.sel.path?2:1.2}" stroke-dasharray="${S.sel.path?'':'5 4'}" pointer-events="none"/>`;
+    if(S.sel.photo)top+=`<rect x="196" y="56" width="208" height="346" fill="none" stroke="#1e8fff" pointer-events="none"/>`;
+    q('#e5under').innerHTML=under;q('#e5top').innerHTML=top;
+    $$('#e5sel button',sh.root).forEach(b=>b.classList.toggle('on',!!S.sel[b.dataset.s]));q('#e5h').checked=S.hide;
+    const left=BACK.filter(k=>!S.behind.has(k)).length;
+    q('#e5n').textContent=S.weave?`交織完成：點後面的字（反過來的字），把它藏到杯子後面。還剩 ${left} 個`:'交織要選：文字＋鋼筆路徑（照片不選）';
+    sh.status(!S.rev?'文字還是平的：先用 3D 迴轉把文字繞成一圈':S.weave?`<b>交織</b>　點杯子上的反向文字，切換到杯子後面　｜　還剩 <b>${left}</b> 個`:`文字環　｜　隱藏幾何：<b>${S.hide?'開':'關'}</b>　｜　擴充外觀：<b>${S.exp?'已擴充':'還沒'}</b>`);}
+  function chk(){if(S.rev)F.rev=true;if(S.rev&&S.hide)F.hide=true;if(S.exp)F.exp=true;if(S.weave)F.weave=true;
+    if(S.weave&&BACK.every(k=>S.behind.has(k))&&[...S.behind].every(k=>BACK.includes(k)))F.hidden=true;ctx.changed();}
+  function act(A){
+    if(A==='rev'){if(S.rev){sh.toast('已經繞成一圈了');return;}S.rev=true;sh.toast('文字貼在 3D 迴轉的圓柱上，繞成一圈');}
+    else if(A==='exp'){if(!S.rev){sh.toast('先做 3D 迴轉');return;}if(S.exp){sh.toast('已經擴充過了');return;}if(!S.hide){sh.toast('先勾選「隱藏幾何」，不然灰色的圓柱也會一起擴充');return;}S.exp=true;sh.toast('擴充外觀：文字環變成一般的路徑');}
+    else if(A==='pen'){if(S.pen){sh.toast('杯子輪廓已經描好了');return;}S.pen=true;sh.toast('用鋼筆沿著杯子描出輪廓（藍色虛線）');}
+    else if(A==='weave'){if(S.weave){sh.toast('已經製作交織了，點後面的字');return;}
+      if(!S.exp){sh.toast('先把文字環「擴充外觀」');return;}if(!S.pen){sh.toast('先用鋼筆描出杯子輪廓');return;}
+      if(S.sel.photo){sh.toast('照片不要選！交織只能用文字和鋼筆路徑');return;}
+      if(!S.sel.text||!S.sel.path){sh.toast('要同時選取「文字」和「鋼筆路徑」');return;}
+      S.weave=true;sh.toast('交織完成！點杯子上反過來的字，把它藏到後面');}
+    else if(A==='rel'){if(!S.weave){sh.toast('目前沒有交織');return;}S.weave=false;S.behind.clear();}
+    else if(A==='reset'){reset();return;}else return;
+    draw();chk();}
+  sh.app.setMenu(2,[{h:'物件'},{l:'擴充外觀',a:'exp'},{sep:1},{l:'交織 › 製作',a:'weave'},{l:'交織 › 釋放',a:'rel'}],act);
+  sh.panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.s){const k=b.dataset.s;if(k==='text'&&!S.rev){sh.toast('先做 3D 迴轉');return;}if(k==='path'&&!S.pen){sh.toast('先用鋼筆描出杯子輪廓');return;}
+      S.sel[k]=!S.sel[k];if(k==='photo'&&S.sel.photo)sh.toast('老師說：圖片不選！');draw();return;}
+    if(b.dataset.a)act(b.dataset.a);});
+  q('#e5h').addEventListener('change',e=>{if(!S.rev){e.target.checked=false;sh.toast('先做 3D 迴轉');return;}if(S.exp){e.target.checked=S.hide;sh.toast('已經擴充了');return;}S.hide=e.target.checked;draw();chk();});
+  svg.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('[data-k]');
+    if(t&&S.weave){const k=+t.dataset.k;S.behind.has(k)?S.behind.delete(k):S.behind.add(k);
+      if(!BACK.includes(k)&&S.behind.has(k))sh.toast('這是前面的字，放到後面會被杯子擋住喔');draw();chk();return;}
+    if(t&&S.rev){S.sel.text=e.shiftKey?!S.sel.text:true;if(!e.shiftKey){S.sel.path=false;S.sel.photo=false;}draw();return;}
+    if(cupEl.contains(e.target)){if(!e.shiftKey){S.sel={text:false,path:false,photo:false};}S.sel.photo=true;sh.toast('選到照片了（交織時照片不選）');draw();}});
+  function reset(){S={rev:false,hide:false,exp:false,pen:false,weave:false,sel:{text:false,path:false,photo:false},behind:new Set()};F={rev:false,hide:false,exp:false,weave:false,hidden:false};draw();}
+  reset();
+  return {app:sh.app,stage:{svg},reset,
+    chapters:[
+      {t:'文字繞一圈',cap:'把文字做成符號，畫一個矩形套用 3D 迴轉，再用對應線條圖貼上文字，文字就繞成一圈',run:async d=>{await d.moveTo([300,30]);await d.wait(500);await d.click('[data-a="rev"]');}},
+      {t:'隱藏幾何',cap:'勾選「隱藏幾何」把灰色的圓柱隱藏，只留下文字。可是後面的字跑到杯子上面了',run:async d=>{await d.click('#e5h');await d.wait(600);await d.moveTo([300,212]);await d.wait(700);}},
+      {t:'擴充外觀',cap:'執行「物件 › 擴充外觀」，文字環變成一般的路徑',run:async d=>{await d.click('[data-a="exp"]');}},
+      {t:'鋼筆描杯子',cap:'照片是點陣圖，不能直接交織。用鋼筆沿著杯子描一個輪廓',run:async d=>{await d.click('[data-a="pen"]');}},
+      {t:'選取（圖片不選）',cap:'選取文字和鋼筆路徑，照片不要選',run:async d=>{await d.click('#e5sel [data-s="text"]');await d.click('#e5sel [data-s="path"]');d.hl('#e5sel [data-s="photo"]',1200);await d.wait(900);}},
+      {t:'製作交織',cap:'執行「物件 › 交織 › 製作」',run:async d=>{await d.click('[data-menu="2"]');await d.wait(400);await d.click('.menu-drop [data-act="weave"]');}},
+      {t:'點後面的字',cap:'點杯子上反過來的字，它就藏到杯子後面，看起來像文字真的繞著杯子',run:async d=>{for(const k of BACK)await d.clickAt({on:`[data-k="${k}"]`});}}],
+    tasks:[
+      {t:'用 3D 迴轉把文字繞成一圈',ok:()=>F.rev},
+      {t:'勾選「隱藏幾何」，只留下文字',ok:()=>F.hide},
+      {t:'擴充外觀',ok:()=>F.exp},
+      {t:'用鋼筆描杯子，選取文字＋鋼筆路徑（照片不選）製作交織',ok:()=>F.weave},
+      {t:'把杯子後面的字全部藏到杯子後面（前面的字不要動）',ok:()=>F.hidden}],
+    hints:'<div class="chips"><span class="chip">反過來的字＝圓圈後面的字</span><span class="chip">點錯了再點一次就會回來</span></div>'};
+});
+
 /* =========================================================
    14 快捷鍵 + 測驗
    ========================================================= */
@@ -3972,7 +4625,7 @@ defineLesson('c12',(host,ctx)=>{
     ['互換填色與筆畫','Shift+X','⇧X'],['預設填色與筆畫','D','D'],['新增文件','Ctrl+N','⌘N'],['儲存','Ctrl+S','⌘S'],['復原／重做','Ctrl+Z / Ctrl+Shift+Z','⌘Z / ⇧⌘Z'],['全選','Ctrl+A','⌘A'],
     ['群組／解散群組','Ctrl+G / Ctrl+Shift+G','⌘G / ⇧⌘G'],['移至最前／最後','Ctrl+Shift+] / [','⇧⌘] / ['],['鎖定／全部解除鎖定','Ctrl+2 / Ctrl+Alt+2','⌘2 / ⌥⌘2'],['建立外框','Ctrl+Shift+O','⇧⌘O'],
     ['製作混合','Alt+Ctrl+B','⌥⌘B'],['再次套用上個效果','Shift+Ctrl+E','⇧⌘E'],['匯出為多種螢幕適用格式','Alt+Ctrl+E','⌥⌘E'],['漸層面板','Ctrl+F9','⌘F9'],['對齊面板','Shift+F7','⇧F7'],['外觀面板','Shift+F6','⇧F6'],['圖層面板','F7','F7'],
-    ['旋轉工具','R','R'],['再次變形','Ctrl+D','⌘D'],['剪裁遮色片／釋放','Ctrl+7 / Alt+Ctrl+7','⌘7 / ⌥⌘7'],['複合路徑','Ctrl+8','⌘8'],['智慧型參考線','Ctrl+U','⌘U'],['符合視窗大小','Ctrl+0','⌘0'],['暫時切換手形工具','按住 空白鍵','按住 空白鍵']];
+    ['旋轉工具','R','R'],['再次變形','Ctrl+D','⌘D'],['剪裁遮色片／釋放','Ctrl+7 / Alt+Ctrl+7','⌘7 / ⌥⌘7'],['複合路徑','Ctrl+8','⌘8'],['繪圖樣式面板','Shift+F5','⇧F5'],['符號面板','Shift+Ctrl+F11','⇧⌘F11'],['智慧型參考線','Ctrl+U','⌘U'],['符合視窗大小','Ctrl+0','⌘0'],['暫時切換手形工具','按住 空白鍵','按住 空白鍵']];
   const fmt=s=>s.split(' / ').map(x=>x.startsWith('按住')?x:`<kbd>${x}</kbd>`).join(' / ');
   $('#keyRows').innerHTML=K.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td></tr>`).join('');
   const Q=[
@@ -3998,7 +4651,12 @@ defineLesson('c12',(host,ctx)=>{
     ['把照片放進 LOVE 文字裡，正確的流程是？',['建立外框 → 解散群組 → 複合路徑 → 剪裁遮色片','直接群組後上色','先點陣化文字','只要降低不透明度'],0,'多個字母要先做成複合路徑，才能一起當遮色片。'],
     ['沒有做複合路徑就製作剪裁遮色片，會怎樣？',['只有最上層的形狀變成遮色片','全部形狀都會變成遮色片','照片被刪除','什麼都不會發生'],0,'剪裁遮色片只用最上層的一個物件（或一個複合路徑）。'],
     ['影像描圖時想去掉白色背景，要勾選？',['忽略白色','預覽','翻轉','對齊路徑'],0,'在影像描圖面板的進階選項中勾選「忽略白色」。'],
-    ['把寬度描述檔的線條變成真正的形狀，要用？',['物件 › 擴充外觀','效果 › 模糊','檢視 › 外框','文字 › 路徑文字'],0,'擴充外觀會把外觀變成實際的路徑（線條轉物件）。']
+    ['把寬度描述檔的線條變成真正的形狀，要用？',['物件 › 擴充外觀','效果 › 模糊','檢視 › 外框','文字 › 路徑文字'],0,'擴充外觀會把外觀變成實際的路徑（線條轉物件）。'],
+    ['想讓同一個文字疊兩層顏色（例如外框字），要在外觀面板按什麼？',['新增填色','建立外框','複製','重新上色'],0,'外觀面板的「新增填色」可以讓同一個物件有好幾層填色，下層再加位移複製就是外框字。'],
+    ['調好的外觀（填色、筆畫、效果）想要下次點一下就套用，要存到哪裡？',['繪圖樣式面板','色票面板','符號面板','筆刷面板'],0,'存成繪圖樣式，之後選取物件點一下就套用整組外觀。'],
+    ['3D 突出與斜角要把圖案貼到方塊的某一面，要用什麼功能？',['對應線條圖','剪裁遮色片','置入','影像描圖'],0,'對應線條圖可以把「符號」貼到 3D 物件的表面。'],
+    ['3D 效果勾選「隱藏幾何」會怎樣？',['只留下對應上去的圖案，立體本身不顯示','物件被刪除','變成線框模式','取消 3D 效果'],0,'隱藏幾何會把 3D 的本體藏起來，只顯示對應線條圖貼上去的符號。'],
+    ['用交織讓文字繞到杯子照片後面時，應該選取哪些物件？',['文字和鋼筆描的杯子路徑（照片不選）','文字和照片','只選照片','全部選取'],0,'照片是點陣圖不能交織，要用鋼筆描出杯子的路徑，和文字一起選取再製作交織。']
   ];
   const PASS=Math.ceil(Q.length*.8);
   const ans=new Array(Q.length).fill(null),box=$('#quiz'),score=$('#score');
