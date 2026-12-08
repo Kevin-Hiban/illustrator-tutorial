@@ -2076,11 +2076,13 @@ const SND={on:localStorage.getItem('ai-tutorial-sound')!=='0',ctx:null,nb:null,s
     g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f).connect(g).connect(a.destination);s.start(t);s.stop(t+dur+.02);},
   down(){this.noise(.025,.5,2600,1.2);},up(){this.noise(.02,.28,3400,1.4);},
   key(){this.noise(.045,.55,1500,.9);},tick(){this.noise(.03,.3,1900,1);},
-  voice(){if(!window.speechSynthesis)return null;const vs=speechSynthesis.getVoices(),tw=vs.filter(v=>/zh[-_]TW/i.test(v.lang));
-    return tw.find(v=>/google/i.test(v.name))||tw.find(v=>/hanhan|yating|zhiwei/i.test(v.name))||tw[0]||vs.find(v=>/zh[-_]HK/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null;},
+  /* 年輕女聲、台灣口音：Edge 的曉雨／曉臻（自然語音）最好，其次 Google 國語（臺灣）、蘋果美佳、微軟雅婷／涵涵；不用男聲 */
+  voice(){if(!window.speechSynthesis)return null;const vs=speechSynthesis.getVoices(),tw=vs.filter(v=>/zh[-_]TW/i.test(v.lang)&&!/zhiwei|yunjhe|male(?!.*female)/i.test(v.name));
+    for(const re of [/hsiaoyu/i,/hsiaochen/i,/google/i,/meijia|mei-jia/i,/yating/i,/hanhan/i])for(const v of tw)if(re.test(v.name))return v;
+    return tw[0]||null;},
   speak(t,rate=1){if(!this.on||!window.speechSynthesis||!t)return;speechSynthesis.cancel();this.text=t;this.rate=rate;this.held=null;
     const s=t.replace(/[✓▶◀]/g,'').replace(/\s*›\s*/g,'，').replace(/→/g,'，再').replace(/＋/g,'加').replace(/[「」『』]/g,'').replace(/（([^）]*)）/g,'，$1，');
-    const u=new SpeechSynthesisUtterance(s),v=this.voice();u.lang=v?v.lang:'zh-TW';if(v)u.voice=v;u.rate=Math.max(.7,Math.min(1.8,rate*1.05));
+    const u=new SpeechSynthesisUtterance(s),v=this.voice();u.lang=v?v.lang:'zh-TW';if(v)u.voice=v;u.rate=Math.max(.8,Math.min(1.9,rate*1.15));u.pitch=v&&/hsiao/i.test(v.name)?1.1:1.25;
     this.u=u;this.speaking=true;this.t0=performance.now();this.max=2500+s.length*320/u.rate;
     u.onend=u.onerror=()=>{if(this.u===u)this.speaking=false;};speechSynthesis.speak(u);},
   busy(){if(!this.speaking)return false;if(!this.held&&performance.now()-this.t0>this.max)this.speaking=false;return this.speaking;},
