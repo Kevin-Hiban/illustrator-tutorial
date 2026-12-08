@@ -1672,44 +1672,44 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
     <div class="pane work"><div class="mock"></div></div>
   </section>
 
-  <!-- ======================= 11 混合 ======================= -->
-  <section class="lesson" id="l11" data-title="混合工具" data-new="1">
+  <!-- ======================= 11 漸變 ======================= -->
+  <section class="lesson" id="l11" data-title="漸變工具" data-new="1">
     <div class="l-head"><div class="l-num">11</div><div>
-      <h2>混合工具</h2>
+      <h2>漸變工具</h2>
       <p class="lead">在兩個物件之間自動產生一連串中間物件，位置、大小、顏色都平滑變化。做立體字、光線條紋、線條藝術都靠它。</p>
     </div></div>
     <div class="pane intro">
       <div class="intro-grid">
         <div class="box"><h3>這是什麼？</h3>
-          <p>混合會在<b>起點物件</b>與<b>終點物件</b>之間，計算出指定數量的中間物件。修改任一端點的顏色、大小或位置，中間的物件都會自動更新。</p>
+          <p>漸變會在<b>起點物件</b>與<b>終點物件</b>之間，計算出指定數量的中間物件。修改任一端點的顏色、大小或位置，中間的物件都會自動更新。</p>
           <h3>常見用途</h3>
           <ul class="dots"><li>長陰影、立體字。</li><li>彩色線條藝術、光束、波浪。</li><li>沿著曲線排列的圓點、裝飾花邊。</li></ul>
           <h3>在哪裡？</h3>
-          <div class="where"><span class="path">混合工具</span><span class="chip"><kbd>W</kbd></span><span class="path">物件 › 混合 › 製作</span><span class="chip"><kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>B</kbd></span></div>
+          <div class="where"><span class="path">漸變工具</span><span class="chip"><kbd>W</kbd></span><span class="path">物件 › 漸變 › 製作</span><span class="chip"><kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>B</kbd></span></div>
         </div>
-        <div class="box"><h3>混合選項</h3>
+        <div class="box"><h3>漸變選項</h3>
           <dl class="terms">
             <dt>平滑顏色</dt><dd>自動計算階數，讓顏色過渡最平順。</dd>
             <dt>指定階數</dt><dd>自己決定中間要產生幾個物件。</dd>
             <dt>指定距離</dt><dd>依物件之間的距離產生。</dd>
-            <dt>取代軸</dt><dd>把混合套到任何一條路徑上，讓它沿曲線排列。</dd>
-            <dt>釋放</dt><dd>取消混合，回到兩個獨立的物件。</dd>
+            <dt>取代軸</dt><dd>把漸變套到任何一條路徑上，讓它沿曲線排列。</dd>
+            <dt>釋放</dt><dd>取消漸變，回到兩個獨立的物件。</dd>
           </dl>
-          <p style="font-size:14px;color:var(--muted);margin-top:8px">雙擊工具列上的混合工具，就能開啟「混合選項」。</p>
+          <p style="font-size:14px;color:var(--muted);margin-top:8px">雙擊工具列上的漸變工具，就能開啟「漸變選項」。</p>
         </div>
       </div>
       <div class="two">
         <div class="box"><h3>操作步驟</h3>
           <ol class="steps">
             <li>準備兩個物件（形狀、顏色、大小可以不同）。</li>
-            <li>選<b>混合工具</b>（<kbd>W</kbd>），<b>依序點選</b>兩個物件。</li>
-            <li>雙擊混合工具，在<b>混合選項</b>設定「指定階數」。</li>
-            <li>用直接選取工具修改端點物件的顏色或位置，混合會自動更新。</li>
+            <li>選<b>漸變工具</b>（<kbd>W</kbd>），<b>依序點選</b>兩個物件。</li>
+            <li>雙擊漸變工具，在<b>漸變選項</b>設定「指定階數」。</li>
+            <li>用直接選取工具修改端點物件的顏色或位置，漸變會自動更新。</li>
           </ol>
         </div>
         <div class="tip"><h3>💡 小技巧</h3><ul>
-          <li>先畫一條曲線，同時選取混合與曲線，執行「物件 › 混合 › <b>取代軸</b>」。</li>
-          <li>「物件 › 混合 › <b>擴充</b>」可把中間物件變成獨立的形狀。</li>
+          <li>先畫一條曲線，同時選取漸變與曲線，執行「物件 › 漸變 › <b>取代軸</b>」。</li>
+          <li>「物件 › 漸變 › <b>擴充</b>」可把中間物件變成獨立的形狀。</li>
           <li>階數太多會讓檔案變大，夠用就好。</li>
         </ul></div>
       </div>
@@ -1971,7 +1971,7 @@ const TOOLS={
   polygon:{n:'多邊形工具',k:'',i:'<path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'},
   star:{n:'星形工具',k:'',i:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'},
   gradient:{n:'漸層工具',k:'G',i:'<rect x="4" y="5" width="4" height="14" fill="currentColor" opacity=".15"/><rect x="8" y="5" width="4" height="14" fill="currentColor" opacity=".4"/><rect x="12" y="5" width="4" height="14" fill="currentColor" opacity=".7"/><rect x="16" y="5" width="4" height="14" fill="currentColor"/>'},
-  blend:{n:'混合工具',k:'W',i:'<circle cx="6" cy="17.5" r="3" fill="currentColor"/><circle cx="11.5" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17.5" cy="6.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/>'},
+  blend:{n:'漸變工具',k:'W',i:'<circle cx="6" cy="17.5" r="3" fill="currentColor"/><circle cx="11.5" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17.5" cy="6.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/>'},
   builder:{n:'形狀建立程式工具',k:'Shift+M',i:'<circle cx="9" cy="13" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="13" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M18 2v5M15.5 4.5h5" stroke="currentColor" stroke-width="1.6"/>'},
   hand:{n:'手形工具',k:'H',i:'<path d="M8 12V6.5a1.5 1.5 0 013 0V11V5a1.5 1.5 0 013 0v6V6.5a1.5 1.5 0 013 0V14c0 4-2.5 6.5-6 6.5-3 0-4.5-1.5-6-4l-1.8-3a1.4 1.4 0 012.3-1.6L8 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>'},
   rotate:{n:'旋轉工具',k:'R',i:'<path d="M18.5 9A7 7 0 1 0 19 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4.5v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>'},
@@ -3085,15 +3085,15 @@ defineLesson('l10',(host,ctx)=>{
 });
 
 /* =========================================================
-   11 混合工具
+   11 漸變工具
    ========================================================= */
 defineLesson('l11',(host,ctx)=>{
   let S,F,drag=null;
   const app=buildApp(host,{
-    title:'混合練習.ai @ 100% (RGB/預覽)',active:'select',keys:true,enabled:['select','blend'],onTool:t=>{S.tool=t;S.pick=null;app.setTool(t);draw();},
-    tabs:['混合選項','內容','圖層'],control:'<span class="lbl" id="bCtl"></span>',
-    panel:`<div class="p-sec"><div class="p-lab">物件 › 混合</div><button class="p-btn" id="bMake">製作 (Alt+Ctrl+B)</button><button class="p-btn" id="bRel">釋放</button></div>
-      <div class="p-sec"><div class="p-lab">混合選項 <small>指定階數</small></div><label class="p-range"><span>階數<output id="oSteps"></output></span><input type="range" id="bSteps" min="1" max="40"></label>
+    title:'漸變練習.ai @ 100% (RGB/預覽)',active:'select',keys:true,enabled:['select','blend'],onTool:t=>{S.tool=t;S.pick=null;app.setTool(t);draw();},
+    tabs:['漸變選項','內容','圖層'],control:'<span class="lbl" id="bCtl"></span>',
+    panel:`<div class="p-sec"><div class="p-lab">物件 › 漸變</div><button class="p-btn" id="bMake">製作 (Alt+Ctrl+B)</button><button class="p-btn" id="bRel">釋放</button></div>
+      <div class="p-sec"><div class="p-lab">漸變選項 <small>指定階數</small></div><label class="p-range"><span>階數<output id="oSteps"></output></span><input type="range" id="bSteps" min="1" max="40"></label>
         <label class="p-chk"><input type="checkbox" id="bCurve"> 沿曲線排列（取代軸）</label><label class="p-range"><span>彎曲度<output id="oBend"></output></span><input type="range" id="bBend" min="-100" max="100"></label></div>
       <div class="p-sec"><div class="p-lab">起點物件顏色</div><div class="sw-grid" id="bSwA">${swatchHTML(SWATCHES.slice(2))}</div></div>
       <div class="p-sec"><div class="p-lab">終點物件顏色</div><div class="sw-grid" id="bSwB">${swatchHTML(SWATCHES.slice(2))}</div></div>`,
@@ -3114,17 +3114,17 @@ defineLesson('l11',(host,ctx)=>{
     if(S.pick){const o=S[S.pick];svgEl('circle',{cx:o.x,cy:o.y,r:o.s/2+12,fill:'none',stroke:'#1e8fff','stroke-width':2,'stroke-dasharray':'5 4'},st.ui);}
     q('#bSteps').value=S.steps;q('#oSteps').textContent=S.steps;q('#bCurve').checked=S.curve;q('#bBend').value=S.bend;q('#oBend').textContent=S.bend;q('#bBend').disabled=!S.curve;
     $$('#bSwA .sw',app.root).forEach(b=>b.classList.toggle('on',b.dataset.c===S.A.c));$$('#bSwB .sw',app.root).forEach(b=>b.classList.toggle('on',b.dataset.c===S.B.c));
-    q('#bCtl').textContent=S.blended?`混合：${S.steps} 階${S.curve?'・沿曲線':''}`:S.tool==='blend'?(S.pick?'再點選另一個物件，完成混合':'混合工具：依序點選兩個物件'):'兩個獨立的物件';
+    q('#bCtl').textContent=S.blended?`漸變：${S.steps} 階${S.curve?'・沿曲線':''}`:S.tool==='blend'?(S.pick?'再點選另一個物件，完成漸變':'漸變工具：依序點選兩個物件'):'兩個獨立的物件';
     q('#bStat').textContent=TOOLS[S.tool].n;
     svg.style.cursor=S.tool==='blend'?'crosshair':'default';
     ctx.changed();
   }
-  function make(){if(S.blended)return app.toast('已經建立混合了');S.blended=true;S.pick=null;F.made=true;draw();app.toast('混合完成！');}
+  function make(){if(S.blended)return app.toast('已經建立漸變了');S.blended=true;S.pick=null;F.made=true;draw();app.toast('漸變完成！');}
   svg.addEventListener('pointerdown',e=>{
     app.root.focus({preventScroll:true});const b=e.target.closest('[data-b]'),p=svgPt(svg,e);
     if(S.tool==='blend'){
       if(!b)return app.toast('請點選物件');const k=b.dataset.b;
-      if(S.blended){app.toast('已經混合好了，可以調整混合選項或拖曳端點');return;}
+      if(S.blended){app.toast('已經漸變好了，可以調整漸變選項或拖曳端點');return;}
       if(!S.pick){S.pick=k;app.toast('很好！再點選另一個物件');draw();}
       else if(S.pick!==k)make();
       return;
@@ -3134,7 +3134,7 @@ defineLesson('l11',(host,ctx)=>{
   svg.addEventListener('pointermove',e=>{if(!drag)return;const p=svgPt(svg,e),o=S[drag.k];o.x=drag.orig.x+p.x-drag.start.x;o.y=drag.orig.y+p.y-drag.start.y;if(S.blended)F.move=true;draw();});
   svg.addEventListener('pointerup',()=>{drag=null;});
   q('#bMake').onclick=make;
-  q('#bRel').onclick=()=>{S.blended=false;draw();app.toast('已釋放混合');};
+  q('#bRel').onclick=()=>{S.blended=false;draw();app.toast('已釋放漸變');};
   q('#bSteps').oninput=e=>{S.steps=+e.target.value;draw();};
   q('#bCurve').onchange=e=>{S.curve=e.target.checked;draw();};
   q('#bBend').oninput=e=>{S.bend=+e.target.value;draw();};
@@ -3150,20 +3150,20 @@ defineLesson('l11',(host,ctx)=>{
   return {app,stage:st,reset,
     chapters:[
       {t:'準備物件',cap:'先準備兩個物件：左下的小圓形、右上的大正方形',run:async d=>{await d.moveTo({on:'[data-b="A"]'});await d.wait(700);await d.moveTo({on:'[data-b="B"]'});await d.wait(700);}},
-      {t:'混合工具',cap:'選擇混合工具（W），依序點選兩個物件',run:async d=>{await d.click('[data-tool="blend"]');await d.clickAt({on:'[data-b="A"]'});await d.clickAt({on:'[data-b="B"]'});}},
-      {t:'指定階數',cap:'在混合選項設定「指定階數」，中間會產生更多物件',run:async d=>{await d.slide('#bSteps',16);}},
+      {t:'漸變工具',cap:'選擇漸變工具（W），依序點選兩個物件',run:async d=>{await d.click('[data-tool="blend"]');await d.clickAt({on:'[data-b="A"]'});await d.clickAt({on:'[data-b="B"]'});}},
+      {t:'指定階數',cap:'在漸變選項設定「指定階數」，中間會產生更多物件',run:async d=>{await d.slide('#bSteps',16);}},
       {t:'更換顏色',cap:'修改端點物件的顏色，中間會自動漸變',run:async d=>{await d.click('#bSwB .sw[data-c="#6d4aff"]');await d.click('#bSwA .sw[data-c="#22c55e"]');}},
-      {t:'移動端點',cap:'用選取工具拖曳端點物件，混合會即時更新',run:async d=>{await d.click('[data-tool="select"]');await d.drag({on:'[data-b="B"]'},[620,320]);}},
+      {t:'移動端點',cap:'用選取工具拖曳端點物件，漸變會即時更新',run:async d=>{await d.click('[data-tool="select"]');await d.drag({on:'[data-b="B"]'},[620,320]);}},
       {t:'沿曲線排列',cap:'勾選「沿曲線排列」，再調整彎曲度',run:async d=>{await d.click('#bCurve');await d.slide('#bBend',-80);}}
     ],
     tasks:[
-      {t:'用混合工具依序點選兩個物件',ok:()=>F.made},
+      {t:'用漸變工具依序點選兩個物件',ok:()=>F.made},
       {t:'把階數調到 20 以上',ok:()=>S.blended&&S.steps>=20},
-      {t:'建立混合後，改變端點物件的顏色',ok:()=>F.col},
-      {t:'拖曳端點物件，讓混合跟著更新',ok:()=>F.move},
-      {t:'讓混合沿著曲線排列',ok:()=>S.blended&&S.curve}
+      {t:'建立漸變後，改變端點物件的顏色',ok:()=>F.col},
+      {t:'拖曳端點物件，讓漸變跟著更新',ok:()=>F.move},
+      {t:'讓漸變沿著曲線排列',ok:()=>S.blended&&S.curve}
     ],
-    hints:'<div class="chips"><span class="chip"><kbd>W</kbd> 混合工具</span><span class="chip"><kbd>V</kbd> 選取工具（拖曳端點）</span><span class="chip"><kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>B</kbd> 製作混合</span></div>'};
+    hints:'<div class="chips"><span class="chip"><kbd>W</kbd> 漸變工具</span><span class="chip"><kbd>V</kbd> 選取工具（拖曳端點）</span><span class="chip"><kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>B</kbd> 製作漸變</span></div>'};
 });
 
 /* =========================================================
@@ -5058,10 +5058,10 @@ defineLesson('e5',(host,ctx)=>{
    14 快捷鍵 + 測驗
    ========================================================= */
 (function(){
-  const K=[['選取工具','V','V'],['直接選取工具','A','A'],['鋼筆工具','P','P'],['文字工具','T','T'],['矩形／橢圓形工具','M / L','M / L'],['漸層工具','G','G'],['混合工具','W','W'],['形狀建立程式工具','Shift+M','⇧M'],
+  const K=[['選取工具','V','V'],['直接選取工具','A','A'],['鋼筆工具','P','P'],['文字工具','T','T'],['矩形／橢圓形工具','M / L','M / L'],['漸層工具','G','G'],['漸變工具','W','W'],['形狀建立程式工具','Shift+M','⇧M'],
     ['互換填色與筆畫','Shift+X','⇧X'],['預設填色與筆畫','D','D'],['新增文件','Ctrl+N','⌘N'],['儲存','Ctrl+S','⌘S'],['復原／重做','Ctrl+Z / Ctrl+Shift+Z','⌘Z / ⇧⌘Z'],['全選','Ctrl+A','⌘A'],
     ['群組／解散群組','Ctrl+G / Ctrl+Shift+G','⌘G / ⇧⌘G'],['移至最前／最後','Ctrl+Shift+] / [','⇧⌘] / ['],['鎖定／全部解除鎖定','Ctrl+2 / Ctrl+Alt+2','⌘2 / ⌥⌘2'],['建立外框','Ctrl+Shift+O','⇧⌘O'],
-    ['製作混合','Alt+Ctrl+B','⌥⌘B'],['再次套用上個效果','Shift+Ctrl+E','⇧⌘E'],['匯出為多種螢幕適用格式','Alt+Ctrl+E','⌥⌘E'],['漸層面板','Ctrl+F9','⌘F9'],['對齊面板','Shift+F7','⇧F7'],['外觀面板','Shift+F6','⇧F6'],['圖層面板','F7','F7'],
+    ['製作漸變','Alt+Ctrl+B','⌥⌘B'],['再次套用上個效果','Shift+Ctrl+E','⇧⌘E'],['匯出為多種螢幕適用格式','Alt+Ctrl+E','⌥⌘E'],['漸層面板','Ctrl+F9','⌘F9'],['對齊面板','Shift+F7','⇧F7'],['外觀面板','Shift+F6','⇧F6'],['圖層面板','F7','F7'],
     ['旋轉工具','R','R'],['再次變形','Ctrl+D','⌘D'],['剪裁遮色片／釋放','Ctrl+7 / Alt+Ctrl+7','⌘7 / ⌥⌘7'],['複合路徑','Ctrl+8','⌘8'],['繪圖樣式面板','Shift+F5','⇧F5'],['符號面板','Shift+Ctrl+F11','⇧⌘F11'],['智慧型參考線','Ctrl+U','⌘U'],['符合視窗大小','Ctrl+0','⌘0'],['暫時切換手形工具','按住 空白鍵','按住 空白鍵']];
   const fmt=s=>s.split(' / ').map(x=>x.startsWith('按住')?x:`<kbd>${x}</kbd>`).join(' / ');
   $('#keyRows').innerHTML=K.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td></tr>`).join('');
@@ -5074,10 +5074,10 @@ defineLesson('e5',(host,ctx)=>{
     ['漸層滑桿下方，代表一個顏色的小方塊叫做？',['錨點','色標','把手','色票'],1,'色標可以新增、拖曳、換色。'],
     ['使用鋼筆工具時，「按住並拖曳」會產生？',['直線轉角點','平滑曲線（拉出把手）','刪除錨點','封閉路徑'],1,'點一下是轉角點，拖曳會拉出方向控制把手形成曲線。'],
     ['路徑管理員的「減去上層」會保留哪個物件的顏色？',['上層物件','下層物件','隨機','變成黑色'],1,'上層被用來挖洞，所以結果保留下層的顏色。'],
-    ['想讓多個物件的中心排在同一條水平線上，應該用？',['垂直居中對齊','水平均分','聯集','混合'],0,'「垂直居中」讓物件的垂直中心對齊，就會排成一列。'],
+    ['想讓多個物件的中心排在同一條水平線上，應該用？',['垂直居中對齊','水平均分','聯集','漸變'],0,'「垂直居中」讓物件的垂直中心對齊，就會排成一列。'],
     ['把文字交給印刷廠前，通常要先做什麼？',['轉成點陣圖','建立外框','改成 RGB','刪除圖層'],1,'建立外框後文字變成路徑，不會因缺字型而跑掉。'],
     ['想暫時隱藏某個效果，要在哪個面板操作？',['外觀面板','字元面板','色票面板','對齊面板'],0,'外觀面板中點效果左邊的眼睛，就能暫時隱藏。'],
-    ['混合工具的快捷鍵是？',['B','W','G','J'],1,'W 是混合工具，G 是漸層工具。'],
+    ['漸變工具的快捷鍵是？',['B','W','G','J'],1,'W 是漸變工具，G 是漸層工具。'],
     ['圖層被「鎖定」後會怎樣？',['被刪除','被隱藏','無法選取與編輯','移到最上層'],2,'鎖定只是保護它不被選取，物件依然會顯示。'],
     ['需要無限放大都不失真的網頁 Logo，適合轉存成？',['JPEG','PNG','SVG','GIF'],2,'SVG 是向量格式，可以任意縮放。'],
     ['想暫時用手形工具移動畫面，最快的方法是？',['按住空白鍵拖曳','按 H 兩次','Ctrl+0','按 Tab'],0,'按住空白鍵會暫時切換成手形工具，放開就恢復。'],
