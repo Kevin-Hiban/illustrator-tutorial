@@ -648,6 +648,15 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
 .il-dlg .il-num:disabled{opacity:.4}
 .b-ly div{padding:4px 8px;border-bottom:1px solid #2b2b2b;font-size:12px;color:#ddd}
 .b-ly .on{color:#7cb7ff;font-weight:600}
+
+.ftw{position:absolute;left:10px;top:40px;display:none;flex-direction:column;gap:2px;background:#323232;border:1px solid #1a1a1a;border-radius:4px;padding:4px;z-index:6;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.ftw.show{display:flex}
+.ftw button{width:30px;height:28px;background:none;border:0;color:#bdbdbd;border-radius:3px;padding:0;display:grid;place-items:center;cursor:pointer}
+.ftw button:hover{background:#444}.ftw button.on{background:#1a1a1a;color:#fff;box-shadow:inset 0 0 0 1px #777}
+.ftw svg{width:19px;height:19px}
+.l10ref{display:inline-grid;grid-template-columns:repeat(3,11px);gap:3px}
+.l10ref button{width:11px;height:11px;padding:0;border:1px solid #9a9a9a;background:#3a3a3a;border-radius:1px;cursor:pointer}
+.l10ref button.on{background:#fff}
 </style>
 </head>
 <body class="on-first">
@@ -1443,6 +1452,7 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
             <dt>外光暈</dt><dd>風格化 › 外光暈：物件周圍發光。</dd>
             <dt>圓角</dt><dd>風格化 › 圓角：所有尖角變圓。</dd>
             <dt>粗糙效果</dt><dd>扭曲與變形 › 粗糙效果：邊緣變得像手繪。</dd>
+            <dt>變形</dt><dd>扭曲與變形 › 變形：縮放、移動、旋轉，加上「複本」一次做出很多份。例如縮放 90%、旋轉 5°、複本 5，變成一圈圈旋轉的方框。</dd>
             <dt>高斯模糊</dt><dd>模糊 › 高斯模糊：柔化、做出景深。</dd>
             <dt>3D 突出</dt><dd>3D 和素材 › 突出與斜角：平面變立體。</dd>
           </dl>
@@ -1462,6 +1472,18 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
           <li>交件前可用「物件 › 擴充外觀」把效果變成真正的路徑。</li>
           <li>效果疊太多會讓檔案變慢，用不到的記得刪掉。</li>
         </ul></div>
+      </div>
+      <div class="two">
+        <div class="box"><h3>變形效果</h3>
+          <p>「效果 › 扭曲與變形 › 變形」的對話框分成四塊：<b>縮放</b>（水平／垂直 %）、<b>移動</b>（水平／垂直）、<b>旋轉</b>（角度）、<b>選項</b>（變形物件、變形圖樣、縮放筆畫和效果、鏡射 X／Y、隨機）。</p>
+          <p>右下角的<b>複本</b>決定要多做幾份，每一份都會再套用一次縮放、移動、旋轉；左下的九宮格是<b>參考點</b>（從哪裡縮放、旋轉）。</p>
+          <p>它是效果，所以隨時可以在外觀面板點「變形」重新調整，原本的物件沒有被改掉。</p>
+        </div>
+        <div class="box"><h3>任意變形工具：透視扭曲</h3>
+          <p>選<b>任意變形工具</b>（<kbd>E</kbd>），畫面左上會出現一個小工具列：強制、任意變形、<b>透視扭曲</b>、<b>隨意扭曲</b>。</p>
+          <ul class="dots"><li><b>透視扭曲</b>：拖曳一個角，對面的角會對稱移動，矩形變成梯形，像有透視感。</li><li><b>隨意扭曲</b>：只移動拖曳的那一個角。</li></ul>
+          <p style="font-size:14px;color:var(--muted)">這是直接修改路徑，不是效果；文字要先建立外框才能透視扭曲。</p>
+        </div>
       </div>
     </div>
     <div class="pane work"><div class="mock"></div></div>
@@ -3023,28 +3045,31 @@ defineLesson('l10',(host,ctx)=>{
     glow:{n:'外光暈',m:'風格化',p:[['blur','模糊',0,40],['op','不透明度 %',0,100]],v:{blur:16,op:75}},
     round:{n:'圓角',m:'風格化',p:[['r','半徑',0,40]],v:{r:14}},
     rough:{n:'粗糙效果',m:'扭曲與變形',p:[['size','尺寸',0,30],['detail','細部',1,10]],v:{size:8,detail:4}},
+    transform:{n:'變形',m:'扭曲與變形',p:[['sx','水平縮放',0,200],['sy','垂直縮放',0,200],['mx','水平移動',-150,150],['my','垂直移動',-150,150],['a','角度',-180,180],['n','複本',0,40]],v:{sx:100,sy:100,mx:0,my:0,a:0,n:0,to:1,tp:0,ss:0,rx:0,ry:0,rnd:0,ref:4}},
     blur:{n:'高斯模糊',m:'模糊',p:[['r','半徑',0,20]],v:{r:4}},
     extrude:{n:'3D 突出與斜角 (經典)',m:'3D 和素材',p:[['d','突出深度',0,400]],v:{d:50,rx:-18,ry:-26,rz:8}}
   };
   const OBJ={star:{type:'star',x:300,y:110,w:200,h:200},rect:{type:'rect',x:280,y:135,w:240,h:170},circle:{type:'ellipse',x:300,y:120,w:200,h:200}};
   const fid='fx'+(++UID);
-  let S,F;
+  let S,F,ssc=false,ftd=null;
+  TOOLS.free=TOOLS.free||{n:'任意變形工具',k:'E',i:'<path d="M4.5 8V4.5H8M16 4.5h3.5V8M19.5 16v3.5H16M8 19.5H4.5V16" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 9l7.5 3.2-3.1 1.1-1.1 3.1z" fill="currentColor"/>'};
   const app=buildApp(host,{
-    title:'效果練習.ai @ 100% (RGB/預覽)',active:'select',enabled:['select'],onTool:()=>{},
+    title:'效果練習.ai @ 100% (RGB/預覽)',active:'select',enabled:['select','free'],toolbar:[...TOOLBAR.slice(0,9),'free',...TOOLBAR.slice(9)],
+    onTool:t=>{S.tool=t;app.setTool(t);if(t==='free')app.toast('任意變形工具：在左上的小工具列選「透視扭曲」，再拖曳角落的控制點');draw();},
     tabs:['外觀','圖層','內容'],
-    control:`<span>物件</span><button class="p-btn" data-obj="star">星形</button><button class="p-btn" data-obj="rect">矩形</button><button class="p-btn" data-obj="circle">圓形</button><button class="p-btn" data-obj="text">文字</button><span class="sep"></span><span class="lbl">填色</span>${['#ff7a00','#3b82f6','#22c55e','#ec4899'].map(c=>`<button class="p-btn" data-col="${c}" style="background:${c};width:22px;height:18px;padding:0"></button>`).join('')}`,
+    control:`<span>物件</span><button class="p-btn" data-obj="star">星形</button><button class="p-btn" data-obj="rect">矩形</button><button class="p-btn" data-obj="circle">圓形</button><button class="p-btn" data-obj="text">文字</button><span class="sep"></span><span class="lbl">填色</span>${['#ff7a00','#3b82f6','#22c55e','#ec4899'].map(c=>`<button class="p-btn" data-col="${c}" style="background:${c};width:22px;height:18px;padding:0"></button>`).join('')}<span class="sep"></span><span class="lbl">外觀</span><button class="p-btn" data-sty="fill">填色</button><button class="p-btn" data-sty="stroke">筆畫</button>`,
     panel:`<div class="p-sec"><div class="p-lab">外觀 <small>路徑</small></div><div id="fxList"></div>
         <div style="display:flex;gap:4px;margin-top:6px"><select class="p-sel" id="fxAdd"><option value="">fx. 新增效果…</option>${Object.keys(FX).map(k=>`<option value="${k}">${FX[k].m} › ${FX[k].n}</option>`).join('')}</select><button class="p-btn" id="fxClr" title="清除外觀">⊘</button></div>
         <div class="lab-note">點效果名稱，可以重新開啟它的對話框調整</div></div>`,
     status:'<span>100%</span><span>◀ 1 ▶</span><span>選取工具</span><span id="fxStat"></span>'
   });
   const st=makeStage(app.canvas),q=s=>app.q(s);
-  app.setMenu(5,[{a:'',l:'套用上一個效果',k:'Shift+Ctrl+E',dim:1},{a:'',l:'上一個效果',k:'Alt+Shift+Ctrl+E',dim:1},{sep:1},{h:'Illustrator 效果'},{a:'extrude',l:'3D 和素材 › 3D (經典) › 突出與斜角 (經典)(E)...'},{a:'rough',l:'扭曲與變形 › 粗糙效果(R)...'},{a:'glow',l:'風格化 › 外光暈(O)...'},{a:'round',l:'風格化 › 圓角(R)...'},{a:'shadow',l:'風格化 › 製作陰影(D)...'},{sep:1},{h:'Photoshop 效果'},{a:'blur',l:'模糊 › 高斯模糊...'},{a:'',l:'像素化、素描、紋理…',dim:1}],k=>add(k));
+  app.setMenu(5,[{a:'',l:'套用上一個效果',k:'Shift+Ctrl+E',dim:1},{a:'',l:'上一個效果',k:'Alt+Shift+Ctrl+E',dim:1},{sep:1},{h:'Illustrator 效果'},{a:'extrude',l:'3D 和素材 › 3D (經典) › 突出與斜角 (經典)(E)...'},{a:'rough',l:'扭曲與變形 › 粗糙效果(R)...'},{a:'transform',l:'扭曲與變形 › 變形(T)...'},{a:'glow',l:'風格化 › 外光暈(O)...'},{a:'round',l:'風格化 › 圓角(R)...'},{a:'shadow',l:'風格化 › 製作陰影(D)...'},{sep:1},{h:'Photoshop 效果'},{a:'blur',l:'模糊 › 高斯模糊...'},{a:'',l:'像素化、素描、紋理…',dim:1}],k=>add(k));
   let edit=null;
   const fxIn=(k,v,api)=>{if(!edit)return;const f=S.fx[edit.i];
     if(k&&k in f.v){const P=FX[f.k].p.find(p=>p[0]===k);f.v[k]=P?clamp(Math.round(v),P[2],P[3]):Math.round(v);}
     edit.live=api.preview();draw();};
-  const fxOK=()=>{if(!edit)return;const f=S.fx[edit.i];if(JSON.stringify(f.v)!==JSON.stringify(edit.orig))F.param=true;if(edit.isNew)app.toast(`已套用「${FX[f.k].n}」`);edit=null;update();};
+  const fxOK=()=>{if(!edit)return;const f=S.fx[edit.i];if(f.k==='transform'&&f.v.n>0&&(f.v.a||f.v.sx!==100||f.v.sy!==100||f.v.mx||f.v.my))F.tf=true;if(JSON.stringify(f.v)!==JSON.stringify(edit.orig))F.param=true;if(edit.isNew)app.toast(`已套用「${FX[f.k].n}」`);edit=null;update();};
   const fxCancel=()=>{if(!edit)return;const e=edit;edit=null;if(e.isNew)S.fx.splice(e.i,1);else S.fx[e.i].v=e.snap;S.sel=Math.min(S.sel,S.fx.length-1);update();};
   const CM={onInput:fxIn,onOK:fxOK,onCancel:fxCancel},rn=n=>'l10'+n+UID;
   const DL={
@@ -3055,20 +3080,36 @@ defineLesson('l10',(host,ctx)=>{
     rough:ilDlg(app,{id:'l10r',title:'粗糙效果',w:420,...CM,body:ilG('選項',ilSl('size','尺寸 (S)',0,30,8,'%')+`<div class="il-row">${ilL('')}${ilR(rn('b'),'rel','r','相對 (R)',1)}${ilR(rn('b'),'rel','a','絕對 (A)')}</div>`+ilSl('detail','細部 (D)',1,10,4,'',{after:'<span>/ 英寸</span>'}))
       +ilG('點',`<div class="il-row">${ilL('')}${ilR(rn('c'),'pt','s','平滑 (M)',1)}${ilR(rn('c'),'pt','c','尖角 (N)')}</div>`)}),
     blur:ilDlg(app,{id:'l10b',title:'高斯模糊',w:380,...CM,body:ilSl('r','半徑 (R)',0,20,4,'',{after:'<span>像素</span>'})}),
+    transform:ilDlg(app,{id:'l10t',title:'變形效果',w:470,top:8,...CM,onBtn:a=>{if(a.startsWith('ref')&&edit){S.fx[edit.i].v.ref=+a.slice(3);syncRef();draw();}},
+      body:ilG('縮放',ilSl('sx','水平 (H)',0,200,100,'%')+ilSl('sy','垂直 (V)',0,200,100,'%'))+ilG('移動',ilSl('mx','水平 (O)',-150,150,0,'px')+ilSl('my','垂直 (E)',-150,150,0,'px'))
+        +ilG('旋轉',ilDialRow('a','角度 (A):',0))
+        +ilG('選項',`<div class="il-row" style="gap:14px">${ilC('to','變形物件 (B)',1)}${ilC('tp','變形圖樣 (T)')}${ilC('ss','縮放筆畫和效果 (F)')}</div><div class="il-row" style="gap:14px">${ilC('rx','鏡射 X(X)')}${ilC('ry','鏡射 Y(Y)')}${ilC('rnd','隨機 (R)')}</div>`
+          +`<div class="il-row"><span class="l10ref" title="參考點">${[0,1,2,3,4,5,6,7,8].map(i=>`<button data-b="ref${i}"></button>`).join('')}</span><span style="flex:1"></span>${ilL('複本 (S):')}<input class="il-num" data-k="n" data-u="" value="0" style="width:64px"></div>`)}),
     extrude:dlg3D(app,{id:'l10x',kind:'ext',...CM,onBtn:a=>{if(a==='map')app.toast('對應線條圖在「3D 方塊」那一課練習');}})};
-  function openEdit(i,isNew){const f=S.fx[i];edit={i,isNew,snap:{...f.v},orig:{...f.v},live:true};S.sel=i;DL[f.k].open({...f.v});update();}
-  function addObj(parent,fill,dx,dy,round){
+  function openEdit(i,isNew){const f=S.fx[i];edit={i,isNew,snap:{...f.v},orig:{...f.v},live:true};S.sel=i;DL[f.k].open({...f.v});if(f.k==='transform')syncRef();update();}
+  function syncRef(){const f=edit&&S.fx[edit.i];if(!f||f.k!=='transform')return;DL.transform.el.querySelectorAll('.l10ref button').forEach((b,i)=>b.classList.toggle('on',i===f.v.ref));}
+  const TXB={x:282,y:166,w:236,h:124};
+  const shapeBox=()=>S.obj==='text'?TXB:OBJ[S.obj];
+  const boxQuad=()=>{const B=shapeBox();return [[B.x,B.y],[B.x+B.w,B.y],[B.x+B.w,B.y+B.h],[B.x,B.y+B.h]];};
+  function shapePts(){const o=OBJ[S.obj];if(o.type==='rect')return [[o.x,o.y],[o.x+o.w,o.y],[o.x+o.w,o.y+o.h],[o.x,o.y+o.h]];
+    if(o.type==='star')return polyPts(o.x,o.y,o.w,o.h,10,.45,true).split(' ').map(t=>t.split(',').map(Number));
+    const P=[];for(let i=0;i<72;i++){const a=i/72*Math.PI*2;P.push([o.x+o.w/2+Math.cos(a)*o.w/2,o.y+o.h/2+Math.sin(a)*o.h/2]);}return P;}
+  function mapQ(p){const B=shapeBox(),u=(p[0]-B.x)/B.w,v=(p[1]-B.y)/B.h,[a,b,c,d]=S.quad;
+    return [(1-v)*((1-u)*a[0]+u*b[0])+v*((1-u)*d[0]+u*c[0]),(1-v)*((1-u)*a[1]+u*b[1])+v*((1-u)*d[1]+u*c[1])];}
+  function addObj(parent,fill,dx,dy,round,tf){
     let e;
     if(S.obj==='text'){e=svgEl('text',{x:400,y:290,'text-anchor':'middle','font-size':170,'font-weight':900,'font-family':"'Arial Black',Impact,sans-serif"},parent);e.textContent='FX';}
+    else if(S.quad)e=svgEl('polygon',{points:shapePts().map(p=>mapQ(p).map(n=>n.toFixed(1)).join(',')).join(' ')},parent);
     else e=drawShape(OBJ[S.obj],parent);
-    e.setAttribute('fill',fill);
-    if(dx||dy)e.setAttribute('transform',`translate(${dx} ${dy})`);
-    if(round){e.setAttribute('stroke',fill);e.setAttribute('stroke-width',round);e.setAttribute('stroke-linejoin','round');}
+    if(S.sty==='stroke'){e.setAttribute('fill','none');e.setAttribute('stroke',fill);e.setAttribute('stroke-width',3);e.setAttribute('stroke-linejoin','round');if(!ssc)e.setAttribute('vector-effect','non-scaling-stroke');}
+    else e.setAttribute('fill',fill);
+    const tr=((tf||'')+(dx||dy?` translate(${dx} ${dy})`:'')).trim();if(tr)e.setAttribute('transform',tr);
+    if(round&&S.sty!=='stroke'){e.setAttribute('stroke',fill);e.setAttribute('stroke-width',round);e.setAttribute('stroke-linejoin','round');}
     return e;
   }
   function draw(){
     st.layer.innerHTML='';st.ui.innerHTML='';
-    const on=S.fx.map((f,i)=>edit&&edit.i===i&&!edit.live?(edit.isNew?null:{...f,v:edit.snap}):f).filter(f=>f&&f.on),round=on.filter(f=>f.k==='round').reduce((a,f)=>a+f.v.r,0),ex=on.find(f=>f.k==='extrude');
+    const on=S.fx.map((f,i)=>edit&&edit.i===i&&!edit.live?(edit.isNew?null:{...f,v:edit.snap}):f).filter(f=>f&&f.on),round=on.filter(f=>f.k==='round').reduce((a,f)=>a+f.v.r,0),ex=on.find(f=>f.k==='extrude'),tfx=on.find(f=>f.k==='transform');ssc=!!(tfx&&tfx.v.ss);
     let prims='',prev='SourceGraphic';
     on.forEach((f,n)=>{const v=f.v,r='r'+n;
       if(f.k==='rough'){prims+=`<feTurbulence type="fractalNoise" baseFrequency="${(0.004*v.detail+0.008).toFixed(3)}" numOctaves="3" seed="7" result="t${n}"/><feDisplacementMap in="${prev}" in2="t${n}" scale="${v.size*2}" xChannelSelector="R" yChannelSelector="G" result="${r}"/>`;prev=r;}
@@ -3081,7 +3122,15 @@ defineLesson('l10',(host,ctx)=>{
     if(ex&&ex.v.d>0){const P=rot3([0,0,1],ex.v.rx,ex.v.ry,ex.v.rz),h=Math.hypot(P[0],P[1]),n=Math.min(90,Math.round(ex.v.d*.6*h)),ux=h?P[0]/h:0,uy=h?P[1]/h:0,d1=lerpC(S.color,'#000000',.5),d2=lerpC(S.color,'#000000',.22);
       for(let i=n;i>=1;i--)addObj(g,lerpC(d2,d1,i/n),ux*i,uy*i,round);}
     addObj(g,S.color,0,0,round);
-    try{const b=g.getBBox();drawSel(st.ui,{x:b.x,y:b.y,w:b.width,h:b.height});}catch(e){}
+    if(tfx&&tfx.v.n>0){const v=tfx.v,Q=S.quad||boxQuad(),xs=Q.map(p=>p[0]),ys=Q.map(p=>p[1]),bx=Math.min(...xs),by=Math.min(...ys),bw=Math.max(...xs)-bx,bh=Math.max(...ys)-by,
+        px=bx+bw*(v.ref%3)/2,py=by+bh*Math.floor(v.ref/3)/2,rnd=(i,k)=>{const z=Math.sin(i*12.9898+k*78.233)*43758.5453;return z-Math.floor(z);};let SX=1,SY=1,A=0,MX=0,MY=0;
+      for(let i=1;i<=Math.min(40,v.n);i++){const r=k=>v.rnd?rnd(i,k):1;SX*=1+(v.sx/100-1)*r(1);SY*=1+(v.sy/100-1)*r(2);A+=v.a*r(3);MX+=v.mx*r(4);MY+=v.my*r(5);
+        const fx=v.rx&&i%2?-1:1,fy=v.ry&&i%2?-1:1;
+        addObj(g,S.color,0,0,round,`translate(${(px+MX).toFixed(1)} ${(py+MY).toFixed(1)}) rotate(${A.toFixed(2)}) scale(${(SX*fx).toFixed(4)} ${(SY*fy).toFixed(4)}) translate(${-px} ${-py})`);}}
+    if(S.tool==='free'){const Q=S.quad||boxQuad();svgEl('polygon',{points:Q.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#1e8fff'},st.ui);
+      Q.forEach((p,i)=>svgEl('rect',{x:p[0]-5,y:p[1]-5,width:10,height:10,fill:'#fff',stroke:'#1e8fff','data-h':i,'pointer-events':'all',style:'cursor:'+(S.fm?'crosshair':'default')},st.ui));}
+    else try{const b=g.getBBox();drawSel(st.ui,{x:b.x,y:b.y,w:b.width,h:b.height});}catch(e){}
+    const w=q('#l10ftw');w.classList.toggle('show',S.tool==='free');w.querySelectorAll('[data-fm]').forEach(b=>b.classList.toggle('on',b.dataset.fm===S.fm));
     q('#fxStat').textContent=`效果：${on.length} / ${S.fx.length}`;
     ctx.changed();
   }
@@ -3089,9 +3138,27 @@ defineLesson('l10',(host,ctx)=>{
     q('#fxList').innerHTML=`<div class="fx-row base"><span style="width:20px"></span><span class="fxn">筆畫</span><span>無</span></div><div class="fx-row base"><span style="width:20px"></span><span class="fxn">填色</span><i class="cb-sw" style="background:${S.color}"></i></div>`+
       S.fx.map((f,i)=>`<div class="fx-row ${i===S.sel?'sel':''}" data-i="${i}"><button class="eye ${f.on?'':'off'}" title="顯示／隱藏">${EYE}</button><span class="fxn"><em>fx</em>${FX[f.k].n}</span><button class="del" title="刪除效果">✕</button></div>`).join('')+
       (S.fx.length?'':'<div style="color:#888;font-size:11px;padding:6px 4px">尚未套用任何效果</div>');
-    $$('[data-obj]',app.root).forEach(b=>b.classList.toggle('hot',b.dataset.obj===S.obj));
+    $$('[data-obj]',app.root).forEach(b=>b.classList.toggle('hot',b.dataset.obj===S.obj));$$('[data-sty]',app.root).forEach(b=>b.classList.toggle('hot',b.dataset.sty===S.sty));
   }
   const update=()=>{panel();draw();};
+  const FTI={lock:'<path d="M9.5 9.5l-2 2a2.8 2.8 0 004 4l2-2M14.5 14.5l2-2a2.8 2.8 0 00-4-4l-2 2" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+    free:'<rect x="5" y="5" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l6 2.6-2.5.9-.9 2.5z" fill="currentColor"/>',
+    persp:'<path d="M3.5 18.5L7.5 5.5h9l4 13z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20.5" cy="18.5" r="1.8" fill="currentColor"/>',
+    dist:'<path d="M4 17.5L6.5 5l12.5 3-2.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="19" r="1.8" fill="currentColor"/>'};
+  app.canvas.insertAdjacentHTML('beforeend',`<div class="ftw" id="l10ftw">${[['lock','強制'],['free','任意變形'],['persp','透視扭曲'],['dist','隨意扭曲']].map(([k,n])=>`<button data-fm="${k}" title="${n}"><svg viewBox="0 0 24 24">${FTI[k]}</svg></button>`).join('')}</div>`);
+  q('#l10ftw').addEventListener('click',e=>{const b=e.target.closest('[data-fm]');if(!b)return;const m=b.dataset.fm;
+    if(m==='lock')return app.toast('強制：拖曳時保持比例（本練習未開放）');
+    if(m==='free')return app.toast('任意變形：縮放、旋轉。這一課練習「透視扭曲」和「隨意扭曲」');
+    S.fm=m;draw();app.toast(m==='persp'?'透視扭曲：拖曳角落，對面的角會對稱移動':'隨意扭曲：拖曳角落，只有那個角會動');});
+  st.svg.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('[data-h]');if(!h||S.tool!=='free')return;
+    if(S.obj==='text')return app.toast('文字要先「文字 › 建立外框」，才能透視扭曲');
+    if(!S.fm)return app.toast('先在左上的小工具列選「透視扭曲」或「隨意扭曲」');
+    S.quad=S.quad||boxQuad();ftd={i:+h.dataset.h,start:svgPt(st.svg,e),orig:S.quad.map(p=>[...p])};grab(st.svg,e);});
+  st.svg.addEventListener('pointermove',e=>{if(!ftd)return;const p=svgPt(st.svg,e),dx=p.x-ftd.start.x,dy=p.y-ftd.start.y,Q=ftd.orig.map(t=>[...t]),i=ftd.i;
+    if(S.fm==='persp'){if(Math.abs(dx)>=Math.abs(dy)){const j=[1,0,3,2][i];Q[i][0]+=dx;Q[j][0]-=dx;}else{const j=[3,2,1,0][i];Q[i][1]+=dy;Q[j][1]-=dy;}if(Math.hypot(dx,dy)>15)F.persp=true;}
+    else{Q[i][0]+=dx;Q[i][1]+=dy;if(Math.hypot(dx,dy)>15)F.distort=true;}
+    S.quad=Q;draw();});
+  st.svg.addEventListener('pointerup',()=>{ftd=null;});
   function add(k){if(edit){app.toast('先關閉目前的對話框');return;}S.fx.push({k,on:true,v:{...FX[k].v}});openEdit(S.fx.length-1,true);}
   q('#fxList').addEventListener('click',e=>{
     const row=e.target.closest('.fx-row[data-i]');if(!row)return;const i=+row.dataset.i,f=S.fx[i];
@@ -3102,8 +3169,8 @@ defineLesson('l10',(host,ctx)=>{
   });
   q('#fxAdd').onchange=e=>{if(e.target.value)add(e.target.value);e.target.value='';};
   q('#fxClr').onclick=()=>{if(edit){app.toast('先關閉目前的對話框');return;}S.fx=[];S.sel=-1;update();app.toast('已清除外觀');};
-  app.control.addEventListener('click',e=>{const o=e.target.closest('[data-obj]');if(o){S.obj=o.dataset.obj;update();}const c=e.target.closest('[data-col]');if(c){S.color=c.dataset.col;update();}});
-  function reset(){Object.values(DL).forEach(D=>D.isOpen()&&D.close());edit=null;S={obj:'star',color:'#ff7a00',fx:[],sel:-1};F={param:false,hide:false,del:false};app.closeMenu();update();}
+  app.control.addEventListener('click',e=>{const o=e.target.closest('[data-obj]');if(o){S.obj=o.dataset.obj;S.quad=null;update();}const sy=e.target.closest('[data-sty]');if(sy){S.sty=sy.dataset.sty;update();}const c=e.target.closest('[data-col]');if(c){S.color=c.dataset.col;update();}});
+  function reset(){Object.values(DL).forEach(D=>D.isOpen()&&D.close());edit=null;S={obj:'star',color:'#ff7a00',fx:[],sel:-1,tool:'select',sty:'fill',quad:null,fm:null};F={param:false,hide:false,del:false,tf:false,persp:false,distort:false};ftd=null;app.setTool('select');app.closeMenu();update();}
   reset();
   return {app,stage:st,reset,
     chapters:[
@@ -3113,7 +3180,12 @@ defineLesson('l10',(host,ctx)=>{
       {t:'3D 突出',cap:'加入「3D 和素材 › 3D (經典) › 突出與斜角 (經典)」，加大突出深度，平面變立體',run:async d=>{await d.click('[data-menu="5"]');await d.wait(400);await d.click('.menu-drop [data-act="extrude"]');await d.slide('#l10x .il-sl[data-k="d"]',130,1000);await d.click('#l10x [data-b="ok"]');}},
       {t:'隱藏效果',cap:'點效果左邊的眼睛可以暫時隱藏，物件本身沒有被修改',run:async d=>{await d.click('#fxList .fx-row[data-i="1"] .eye');await d.wait(1100);await d.click('#fxList .fx-row[data-i="1"] .eye');}},
       {t:'刪除效果',cap:'不要的效果直接刪除，這就是「非破壞性編輯」',run:async d=>{await d.click('#fxList .fx-row[data-i="1"] .del');}},
-      {t:'換個物件',cap:'效果跟著物件走，換成文字一樣套用',run:async d=>{await d.click('[data-obj="text"]');await d.wait(800);}}
+      {t:'換個物件',cap:'效果跟著物件走，換成文字一樣套用',run:async d=>{await d.click('[data-obj="text"]');await d.wait(800);}},
+      {t:'變形效果',cap:'清除外觀，換成矩形、只用筆畫。執行「效果 › 扭曲與變形 › 變形」：縮放 90%、旋轉 5°、複本 5，就做出一圈圈旋轉的方框',run:async d=>{await d.click('#fxClr');await d.click('[data-obj="rect"]');await d.click('[data-sty="stroke"]');
+        await d.click('[data-menu="5"]');await d.wait(400);await d.click('.menu-drop [data-act="transform"]');await d.slide('#l10t .il-sl[data-k="sx"]',90);await d.slide('#l10t .il-sl[data-k="sy"]',90);
+        await d.type('#l10t .il-num[data-k="a"]','5');await d.type('#l10t .il-num[data-k="n"]','5');await d.wait(600);await d.click('#l10t [data-b="ok"]');}},
+      {t:'透視扭曲',cap:'先把變形效果隱藏、換回填色。選任意變形工具 (E)，在小工具列選「透視扭曲」，把右上角往右拖，左上角會對稱往左，矩形變成梯形',run:async d=>{await d.click('#fxList .fx-row[data-i="0"] .eye');await d.click('[data-sty="fill"]');
+        await d.click('[data-tool="free"]');await d.click('[data-fm="persp"]');await d.drag({on:'[data-h="1"]'},[590,135]);await d.wait(700);}}
     ],
     tasks:[
       {t:'從「效果」功能表套用「製作陰影」',ok:()=>S.fx.some(f=>f.k==='shadow')},
@@ -3121,9 +3193,11 @@ defineLesson('l10',(host,ctx)=>{
       {t:'疊加 3 種以上的效果',ok:()=>S.fx.length>=3},
       {t:'點眼睛隱藏一個效果',ok:()=>F.hide},
       {t:'刪除一個效果',ok:()=>F.del},
-      {t:'換成文字物件，並套用「3D 突出」',ok:()=>S.obj==='text'&&S.fx.some(f=>f.k==='extrude'&&f.on)}
+      {t:'換成文字物件，並套用「3D 突出」',ok:()=>S.obj==='text'&&S.fx.some(f=>f.k==='extrude'&&f.on)},
+      {t:'用「扭曲與變形 › 變形」做出旋轉的複本（複本 1 以上）',ok:()=>F.tf},
+      {t:'用任意變形工具的「透視扭曲」把物件拉成梯形',ok:()=>F.persp}
     ],
-    hints:'<div class="chips"><span class="chip">點功能表的「效果(C)」打開選單</span><span class="chip">外觀面板中點效果名稱，可以重新開啟對話框</span><span class="chip">控制列可以換物件、換顏色</span></div>'};
+    hints:'<div class="chips"><span class="chip">點功能表的「效果(C)」打開選單</span><span class="chip">外觀面板中點效果名稱，可以重新開啟對話框</span><span class="chip">控制列可以換物件、換顏色、填色／筆畫</span><span class="chip">變形效果：縮放 90%、旋轉 5°、複本 5</span><span class="chip">任意變形工具 → 小工具列 → 透視扭曲</span></div>'};
 });
 
 /* =========================================================
@@ -5251,7 +5325,7 @@ defineLesson('e5',(host,ctx)=>{
    14 快捷鍵 + 測驗
    ========================================================= */
 (function(){
-  const K=[['選取工具','V','V'],['直接選取工具','A','A'],['鋼筆工具','P','P'],['文字工具','T','T'],['矩形／橢圓形工具','M / L','M / L'],['漸層工具','G','G'],['漸變工具','W','W'],['形狀建立程式工具','Shift+M','⇧M'],
+  const K=[['選取工具','V','V'],['直接選取工具','A','A'],['鋼筆工具','P','P'],['文字工具','T','T'],['矩形／橢圓形工具','M / L','M / L'],['漸層工具','G','G'],['漸變工具','W','W'],['任意變形工具','E','E'],['形狀建立程式工具','Shift+M','⇧M'],
     ['互換填色與筆畫','Shift+X','⇧X'],['預設填色與筆畫','D','D'],['新增文件','Ctrl+N','⌘N'],['儲存','Ctrl+S','⌘S'],['復原／重做','Ctrl+Z / Ctrl+Shift+Z','⌘Z / ⇧⌘Z'],['全選','Ctrl+A','⌘A'],
     ['群組／解散群組','Ctrl+G / Ctrl+Shift+G','⌘G / ⇧⌘G'],['移至最前／最後','Ctrl+Shift+] / [','⇧⌘] / ['],['鎖定／全部解除鎖定','Ctrl+2 / Ctrl+Alt+2','⌘2 / ⌥⌘2'],['建立外框','Ctrl+Shift+O','⇧⌘O'],
     ['製作漸變','Alt+Ctrl+B','⌥⌘B'],['釋放漸變','Alt+Shift+Ctrl+B','⌥⇧⌘B'],['再次套用上個效果','Shift+Ctrl+E','⇧⌘E'],['匯出為多種螢幕適用格式','Alt+Ctrl+E','⌥⌘E'],['漸層面板','Ctrl+F9','⌘F9'],['對齊面板','Shift+F7','⇧F7'],['外觀面板','Shift+F6','⇧F6'],['圖層面板','F7','F7'],
