@@ -501,6 +501,13 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
 .gs i{display:block;width:100%;height:30px;border-radius:2px;box-sizing:border-box}
 .gs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gs.on{border-color:var(--sel);box-shadow:0 0 0 1px var(--sel)}
+
+.rvids{margin-top:18px}
+.rv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rv-grid figure{margin:0}
+.rv-grid video{width:100%;display:block;border-radius:8px;background:#111;aspect-ratio:1280/688}
+.rv-grid figcaption{font-size:13px;line-height:1.6;margin-top:6px;opacity:.8}
+@media (max-width:760px){.rv-grid{grid-template-columns:1fr}}
 /* ---------- 真實 Illustrator 外觀 ---------- */
 .app{border-radius:6px;font-family:"Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
 .app-title{display:none}
@@ -1646,9 +1653,9 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
         <div class="box"><h3>這是什麼？</h3>
           <p>先用 <b>3D 迴轉＋對應線條圖</b>把文字繞成一圈，勾選隱藏幾何後<b>擴充外觀</b>。</p>
           <p>新的方法是<b>交織</b>：直接選取<b>文字和照片</b>製作交織，再拖曳滑鼠把後面的字圈起來，它們就藏到杯子後面。</p>
-          <p>舊的方法要先用<b>鋼筆</b>沿著杯子描一個輪廓，拿它當前後的界線，步驟比較多。</p>
+          <p>舊的方法用<b>鋼筆＋剪裁遮色片</b>：用鋼筆把<b>要顯示的文字</b>圈起來（杯子上反過來的字不要圈），最後只選<b>鋼筆路徑和文字</b>，製作剪裁遮色片。</p>
           <h3>在哪裡？</h3>
-          <div class="where"><span class="path">物件 › 擴充外觀</span><span class="path">物件 › 交織 › 製作</span><span class="path">物件 › 交織 › 釋放</span></div>
+          <div class="where"><span class="path">物件 › 擴充外觀</span><span class="path">物件 › 交織 › 製作</span><span class="path">物件 › 交織 › 釋放</span><span class="path">物件 › 剪裁遮色片 › 製作（舊方法）</span></div>
         </div>
         <div class="box"><h3>操作步驟</h3>
           <ol class="steps">
@@ -1661,13 +1668,18 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
         </div>
       </div>
       <div class="two">
-        <div class="tnote"><h3>📝 課堂筆記</h3><blockquote>新的方法是交織，舊的鋼筆</blockquote><p>交織可以直接用照片，不用再先用鋼筆描杯子。反過來（鏡射）的字就是圓圈後面的字。</p></div>
+        <div class="tnote"><h3>📝 課堂筆記</h3><blockquote>新的方法是交織，舊的鋼筆</blockquote><p>交織可以直接用照片。反過來（鏡射）的字就是圓圈後面的字。</p>
+          <p><b>舊方法：</b>鋼筆圈出要顯示的字 → 只選鋼筆路徑＋文字 → 物件 › 剪裁遮色片 › 製作。最後選擇的只能有鋼筆畫的跟文字，選到照片的話，被裁切的會變成照片。</p></div>
         <div class="tip"><h3>💡 小技巧</h3><ul>
-          <li>舊方法的鋼筆路徑可以不用填色、不用筆畫，只是拿來當「前後的界線」。</li>
-          <li>點錯了再點一次，就會回到前面。</li>
-          <li>想全部取消，執行「交織 › 釋放」。</li>
+          <li>舊方法的鋼筆路徑是「要顯示的範圍」，做成剪裁遮色片後，路徑外面的字就被裁掉。</li>
+          <li>交織圈錯了再圈一次，就會回到前面。</li>
+          <li>想全部取消，執行「交織 › 釋放」或「剪裁遮色片 › 釋放」。</li>
         </ul></div>
       </div>
+      <div class="box rvids"><h3>🎬 實作影片</h3><div class="rv-grid">
+        <figure><video controls muted playsinline preload="none" poster="video/e5-weave.jpg" src="video/e5-weave.mp4"></video><figcaption>新方法：交織（44 秒）</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="video/e5-pen-clip.jpg" src="video/e5-pen-clip.mp4"></video><figcaption>舊方法：鋼筆＋剪裁遮色片（1 分 24 秒）。中間有一次選到照片，結果照片被裁切了，所以要重新選：只選鋼筆路徑和文字。</figcaption></figure>
+      </div></div>
     </div>
     <div class="pane work"><div class="mock"></div></div>
   </section>
@@ -1925,7 +1937,7 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
   <section class="lesson" id="l14" data-title="快捷鍵與測驗">
     <div class="l-head"><div class="l-num">14</div><div>
       <h2>快捷鍵與小測驗</h2>
-      <p class="lead">先看常用快捷鍵速查表，再做 28 題小測驗。答對 23 題以上，就自動完成本課。</p>
+      <p class="lead">先看常用快捷鍵速查表，再做 29 題小測驗。答對 24 題以上，就自動完成本課。</p>
     </div></div>
     <div class="keys-wrap">
     <table class="keys">
@@ -4941,11 +4953,11 @@ defineLesson('e5',(host,ctx)=>{
   const TXT=[...'FRUIT TEA ✦ FRUIT TEA ✦ '],N=TXT.length,RC={x:300,y:250,rx:215,ry:46},CUP='M200 62L400 62L378 384Q300 398 222 384Z';
   function PI2(k){return Math.PI/2-2*Math.PI*(k-4)/N;}
   const L=TXT.map((ch,k)=>{const th=PI2(k);return {ch,k,th,x:RC.x+RC.rx*Math.cos(th),y:RC.y+RC.ry*Math.sin(th),s:Math.sin(th)};});
-  const BACK=L.filter(l=>l.ch!==' '&&l.s<0&&Math.abs(l.x-300)<108).map(l=>l.k);
+  const BACK=L.filter(l=>l.ch!==' '&&l.s<0&&Math.abs(l.x-300)<108).map(l=>l.k),VIS=L.filter(l=>l.ch!==' '&&Math.abs(l.s)>.12),PEN=[[84,196],[170,196],[176,248],[424,248],[430,196],[516,196],[516,320],[84,320]];
   let S,F,snap=null;
   const sh=mkLab(host,{title:'水果茶.ai @ 100% (CMYK/預覽)',toolbar:['select','direct','pen','type','hand','zoom'],tools:{v:'select',p:'pen'},tabs:['圖層','外觀'],
     control:'<span id="e5ctl">未選取物件</span><span class="sep"></span><span class="lbl">物件 › 交織 › 製作</span>',
-    onTool:t=>{S.tool=t;if(t==='p')sh.toast('鋼筆工具：點一下杯子，沿著杯子描出輪廓');},
+    onTool:t=>{S.tool=t;if(t!=='p'&&S.draft){S.draft=null;drawDraft();}if(t==='p')sh.toast('鋼筆工具（舊方法）：沿著要顯示的字點一圈，杯子上反過來的字不要圈；最後點回第一個點封閉路徑');},
     panel:`<div class="rp"><div class="ly-row"><span class="eye">${EYI}</span><span class="bar"></span><span class="chev">⌄</span><span class="nm">圖層 1</span></div><div id="e5ly"></div></div>
       <div class="lab-note" style="margin-top:6px">點右邊的 ○ 可以選取（再點一次取消），可以同時選好幾個。</div>
       <div class="rp-title" style="margin-top:8px"><b>內容</b></div><div class="lab-note" id="e5n"></div>`});
@@ -4958,8 +4970,16 @@ defineLesson('e5',(host,ctx)=>{
       <rect x="215" y="72" width="40" height="36" rx="6" fill="#fff" opacity=".55"/><rect x="345" y="80" width="38" height="34" rx="6" fill="#fff" opacity=".5"/><rect x="300" y="150" width="32" height="30" rx="6" fill="#fff" opacity=".4"/></g>
       <rect x="208" y="60" width="16" height="330" fill="#fff" opacity=".28"/></g>
       <ellipse cx="300" cy="62" rx="100" ry="7" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/></g>`;
-  svg.insertAdjacentHTML('beforeend','<g id="e5under"></g>'+fruit+'<g id="e5top"></g><g id="e5pen" pointer-events="none"></g><path id="e5lasso" d="" fill="rgba(30,143,255,.06)" stroke="#1d1b18" stroke-width="1.3" pointer-events="none"/>');
+  svg.insertAdjacentHTML('beforeend','<g id="e5under"></g>'+fruit+'<g id="e5top"></g><g id="e5pen" pointer-events="none"></g><g id="e5draft" pointer-events="none"></g><defs><clipPath id="e5clip"><path id="e5clipP" d=""/></clipPath></defs><path id="e5lasso" d="" fill="rgba(30,143,255,.06)" stroke="#1d1b18" stroke-width="1.3" pointer-events="none"/>');
   const cupEl=q('#e5cup');
+  const inPoly=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};
+  function clipCS(){const shown=k=>inPoly(S.pts,L[k].x,L[k].y);return {back:BACK.filter(shown).length,front:VIS.filter(l=>!BACK.includes(l.k)&&!shown(l.k)).length};}
+  function clipNote(){const c=clipCS();return !c.back&&!c.front?'完成！杯子上反過來的字被裁掉了，看起來就像繞到杯子後面':`杯子上還露出 ${c.back} 個反過來的字`+(c.front?`，有 ${c.front} 個要顯示的字被裁掉了`:'')+'。可以「剪裁遮色片 › 釋放」，再用鋼筆重畫';}
+  function selMsg(){if(S.sel.path&&S.sel.photo)sh.toast('照片不要選！剪裁遮色片只能選鋼筆路徑＋文字');else if(S.sel.path&&S.sel.text)sh.toast('鋼筆路徑＋文字都選好了，執行「物件 › 剪裁遮色片 › 製作」');}
+  function drawDraft(){const g=q('#e5draft');if(!S.draft){g.innerHTML='';return;}const P=S.draft,f=P[0],h=S.hov,near=h&&P.length>=3&&Math.hypot(h[0]-f[0],h[1]-f[1])<12;
+    g.innerHTML=`<polyline points="${P.map(p=>p.join(',')).join(' ')}${h?' '+h[0].toFixed(0)+','+h[1].toFixed(0):''}" fill="none" stroke="#1e8fff" stroke-width="1.5"/>`
+      +P.map((p,i)=>`<rect x="${p[0]-3}" y="${p[1]-3}" width="6" height="6" fill="${i===P.length-1?'#1e8fff':'#fff'}" stroke="#1e8fff"/>`).join('')
+      +(near?`<circle cx="${f[0]}" cy="${f[1]}" r="8" fill="none" stroke="#1e8fff" stroke-width="1.5"/>`:'');}
   function letter(l,hit){const sx=l.s,sy=-(RC.ry/RC.rx)*Math.cos(l.th);
     const paint=hit?'fill="#000" fill-opacity="0" pointer-events="all"':'fill="#fff" stroke="#1d1b18" stroke-width="2.2" paint-order="stroke"';
     return `<text data-k="${l.k}" transform="matrix(${sx.toFixed(3)} ${sy.toFixed(3)} 0 1 ${l.x.toFixed(1)} ${(l.y+13).toFixed(1)})" x="0" text-anchor="middle" font-family="Arial Black,Arial,${FONT_T}" font-weight="800" font-size="36" ${paint}${S.weave?' style="cursor:pointer"':''}>${escH(l.ch)}</text>`;}
@@ -4975,17 +4995,22 @@ defineLesson('e5',(host,ctx)=>{
       vis.filter(l=>l.s>=0&&!(S.weave&&S.behind.has(l.k))).forEach(l=>top+=letter(l));
       vis.filter(l=>S.weave&&S.behind.has(l.k)).forEach(l=>top+=letter(l,1));
       if(S.sel.text)top+=`<ellipse cx="${RC.x}" cy="${RC.y}" rx="${RC.rx+22}" ry="${RC.ry+30}" fill="none" stroke="#1e8fff" stroke-dasharray="4 3" pointer-events="none"/>`;}
-    q('#e5pen').innerHTML=(S.pen?`<path d="${CUP}" fill="none" stroke="${S.sel.path?'#1e8fff':'#7aa7ff'}" stroke-width="${S.sel.path?2:1.2}"${S.sel.path?'':' stroke-dasharray="5 4"'}/>`:'')
+    const pd=S.pts?'M'+S.pts.map(p=>p[0]+' '+p[1]).join('L')+'Z':'';q('#e5clipP').setAttribute('d',pd);
+    if(S.clip)top=`<g clip-path="url(#e5clip)">${top}</g>`;
+    q('#e5pen').innerHTML=(!S.pts?'':S.clip?(S.selClip?`<path d="${pd}" fill="none" stroke="#1e8fff" stroke-width="1.5"/>`:'')
+      :`<path data-pp="1" d="${pd}" fill="#14a0dc" fill-opacity=".7" stroke="${S.sel.path?'#1e8fff':'#0b7fb3'}" stroke-width="${S.sel.path?2:1}" pointer-events="visiblePainted"/>`
+        +(S.sel.path?S.pts.map(p=>`<rect x="${p[0]-3}" y="${p[1]-3}" width="6" height="6" fill="#fff" stroke="#1e8fff"/>`).join(''):''))
       +(S.sel.photo?'<rect x="196" y="56" width="208" height="346" fill="none" stroke="#1e8fff"/>':'');
-    q('#e5under').innerHTML=under;q('#e5top').innerHTML=top;
+    q('#e5under').innerHTML=under;q('#e5top').innerHTML=top;drawDraft();
     const ly=(k,nm,ok=true)=>`<div class="ly-row child${ok?'':' dim'}"><span class="eye">${EYI}</span><span class="nm" data-s="${k}">${nm}</span><span class="tg${S.sel[k]?' on':''}" data-s="${k}" data-tg="1"></span></div>`;
-    q('#e5ly').innerHTML=(S.weave?`<div class="ly-row child"><span class="eye">${EYI}</span><span class="nm">&lt;交織&gt;（文字＋${S.wv==='photo'?'照片':'鋼筆路徑'}）</span></div>`:'')
-      +ly('path','&lt;路徑&gt; 杯子輪廓',S.pen)+ly('text',S.exp?'&lt;群組&gt; 文字環':S.rev?'&lt;路徑&gt; 3D 迴轉 (經典)':'FRUIT TEA ✦ FRUIT TEA ✦')+ly('photo','&lt;影像&gt; 水果茶.jpg');
-    const sel=['text','path','photo'].filter(k=>S.sel[k]);q('#e5ctl').textContent=S.weave?'交織':sel.length?sel.length>1?'混合物件':{text:S.exp?'群組':'路徑',path:'路徑',photo:'影像'}[sel[0]]:'未選取物件';
+    q('#e5ly').innerHTML=(S.weave?`<div class="ly-row child"><span class="eye">${EYI}</span><span class="nm">&lt;交織&gt;（文字＋照片）</span></div>`:'')
+      +(S.clip?`<div class="ly-row child"><span class="eye">${EYI}</span><span class="nm">&lt;剪裁群組&gt;（鋼筆路徑＋文字環）</span></div>`
+        :ly('path','&lt;路徑&gt; 鋼筆路徑',S.pen)+ly('text',S.exp?'&lt;群組&gt; 文字環':S.rev?'&lt;路徑&gt; 3D 迴轉 (經典)':'FRUIT TEA ✦ FRUIT TEA ✦'))+ly('photo','&lt;影像&gt; 水果茶.jpg');
+    const sel=['text','path','photo'].filter(k=>S.sel[k]);q('#e5ctl').textContent=S.clip&&S.selClip?'剪裁群組':S.weave?'交織':sel.length?sel.length>1?'混合物件':{text:S.exp?'群組':'路徑',path:'路徑',photo:'影像'}[sel[0]]:'未選取物件';
     const left=BACK.filter(k=>!S.behind.has(k)).length;
-    q('#e5n').textContent=S.weave?`交織完成：拖曳滑鼠，把杯子上反過來的字圈起來，它們就會藏到杯子後面（點單一個字也可以）。還剩 ${left} 個`:'交織要選：文字＋照片（新方法）。舊方法是先用鋼筆描杯子，再選文字＋鋼筆路徑';
-    sh.status(!showRing()?'文字還是平的：選取文字，用 3D 迴轉＋對應線條圖把文字繞成一圈':S.weave?`<b>交織</b>　拖曳圈起杯子上的反向文字，切換到杯子後面　｜　還剩 <b>${left}</b> 個`:`文字環　｜　隱藏幾何：<b>${S.hide?'開':'關'}</b>　｜　擴充外觀：<b>${S.exp?'已擴充':'還沒'}</b>　｜　交織：<b>${S.weave?'已製作':'還沒'}</b>`);}
-  function chk(){if(S.rev)F.rev=true;if(S.rev&&S.hide)F.hide=true;if(S.exp)F.exp=true;if(S.weave)F.weave=true;
+    q('#e5n').textContent=S.weave?`交織完成：拖曳滑鼠，把杯子上反過來的字圈起來，它們就會藏到杯子後面（點單一個字也可以）。還剩 ${left} 個`:S.clip?clipNote():S.draft?'鋼筆：沿著要顯示的字一點一點點下去，最後點回第一個點（出現圓圈）封閉路徑':'新方法：選文字＋照片，製作交織。舊方法：用鋼筆把要顯示的字圈起來（杯子上反過來的字不要圈），只選鋼筆路徑＋文字，製作剪裁遮色片';
+    sh.status(S.clip?`<b>剪裁遮色片</b>　${clipNote()}`:S.draft?'<b>鋼筆</b>　點下一個錨點；點回第一個點封閉路徑':!showRing()?'文字還是平的：選取文字，用 3D 迴轉＋對應線條圖把文字繞成一圈':S.weave?`<b>交織</b>　拖曳圈起杯子上的反向文字，切換到杯子後面　｜　還剩 <b>${left}</b> 個`:`文字環　｜　隱藏幾何：<b>${S.hide?'開':'關'}</b>　｜　擴充外觀：<b>${S.exp?'已擴充':'還沒'}</b>　｜　交織：<b>${S.weave?'已製作':'還沒'}</b>`);}
+  function chk(){if(S.rev)F.rev=true;if(S.rev&&S.hide)F.hide=true;if(S.exp)F.exp=true;if(S.weave)F.weave=true;if(S.clip){F.clip=true;const c=clipCS();if(!c.back&&!c.front)F.hidden=true;}
     if(S.weave&&BACK.every(k=>S.behind.has(k))&&[...S.behind].every(k=>BACK.includes(k)))F.hidden=true;ctx.changed();}
   const D3=dlg3D(sh.app,{id:'e5d',kind:'rev',init:{pos:'front',rx:0,ry:0,rz:0},
     onInput(k,v,D){S.pv=D.preview();draw();},
@@ -5001,20 +5026,39 @@ defineLesson('e5',(host,ctx)=>{
   function act(A){if(D3.isOpen()){sh.toast('先按「確定」或「取消」關閉對話框');return;}
     if(A==='exp'){if(!S.rev){sh.toast('先做 3D 迴轉');return;}if(S.exp){sh.toast('已經擴充過了');return;}if(!S.hide){sh.toast('先在對應線條圖勾選「隱藏幾何」，不然灰色的圓柱也會一起擴充');return;}S.exp=true;sh.toast('擴充外觀：文字環變成一般的路徑');}
     else if(A==='weave'){if(S.weave){sh.toast('已經製作交織了，把後面的字圈起來');return;}
+      if(S.clip){sh.toast('已經用舊方法做了剪裁遮色片，先「剪裁遮色片 › 釋放」');return;}
       if(!S.exp){sh.toast('先把文字環「擴充外觀」');return;}
-      if(!S.sel.text||!(S.sel.photo||S.sel.path)){sh.toast('要同時選取「文字」和「照片」（在圖層面板點 ○ 加選）');return;}
-      S.wv=S.sel.photo?'photo':'path';S.weave=true;sh.toast(S.wv==='photo'?'交織完成！直接用照片就可以。拖曳滑鼠把杯子上反過來的字圈起來':'交織完成（舊方法：鋼筆路徑）。拖曳滑鼠把杯子上反過來的字圈起來');}
+      if(!S.sel.text||!S.sel.photo){sh.toast('要同時選取「文字」和「照片」（在圖層面板點 ○ 加選）');return;}
+      if(S.sel.path){sh.toast('交織只要選文字＋照片；鋼筆路徑是舊方法（剪裁遮色片）用的，先取消選取它');return;}
+      S.wv='photo';S.weave=true;sh.toast('交織完成！直接用照片就可以。拖曳滑鼠把杯子上反過來的字圈起來');}
+    else if(A==='clip'){if(S.clip){sh.toast('已經做好剪裁遮色片了');return;}
+      if(S.weave){sh.toast('已經做了交織（新方法）。要試舊方法，先「物件 › 交織 › 釋放」');return;}
+      if(!S.exp){sh.toast('先把文字環「擴充外觀」');return;}
+      if(!S.pen){sh.toast('先用鋼筆把要顯示的字圈起來（杯子上反過來的字不要圈）');return;}
+      if(S.sel.photo){sh.toast('照片也被選到了！這樣被裁切的會變成照片。只能選鋼筆路徑＋文字');return;}
+      if(!S.sel.path||!S.sel.text){sh.toast('要同時選取「鋼筆路徑」和「文字」（照片不選）');return;}
+      S.clip=true;S.sel={text:false,path:false,photo:false};S.selClip=true;sh.toast(clipNote());}
+    else if(A==='unclip'){if(!S.clip){sh.toast('目前沒有剪裁遮色片');return;}S.clip=false;S.selClip=false;S.sel={text:true,path:true,photo:false};}
     else if(A==='rel'){if(!S.weave){sh.toast('目前沒有交織');return;}S.weave=false;S.wv=null;S.behind.clear();}
     else return;
     draw();chk();}
   sh.app.setMenu(5,[{l:'套用上一個效果',a:'',k:'Shift+Ctrl+E',dim:1},{sep:1},{h:'Illustrator 效果'},{l:'3D 和素材 › 3D (經典) › 迴轉 (經典)(R)...',a:'rev'}],openRev);
-  sh.app.setMenu(2,[{l:'變形',a:'',dim:1},{l:'群組',a:'',k:'Ctrl+G',dim:1},{sep:1},{l:'擴充外觀',a:'exp'},{sep:1},{l:'交織 › 製作',a:'weave'},{l:'交織 › 釋放',a:'rel'}],act);
+  sh.app.setMenu(2,[{l:'變形',a:'',dim:1},{l:'群組',a:'',k:'Ctrl+G',dim:1},{sep:1},{l:'擴充外觀',a:'exp'},{sep:1},{l:'交織 › 製作',a:'weave'},{l:'交織 › 釋放',a:'rel'},{sep:1},{l:'剪裁遮色片 › 製作',a:'clip',k:'Ctrl+7'},{l:'剪裁遮色片 › 釋放',a:'unclip',k:'Alt+Ctrl+7'}],act);
   sh.panel.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;
-    if(k==='path'&&!S.pen){sh.toast('還沒有鋼筆路徑：用鋼筆工具點一下杯子');return;}
+    if(k==='path'&&!S.pen){sh.toast('還沒有鋼筆路徑：用鋼筆工具把要顯示的字圈起來');return;}
     if(b.dataset.tg)S.sel[k]=!S.sel[k];else{S.sel={text:false,path:false,photo:false};S.sel[k]=true;}
-    if(k==='photo'&&S.sel.photo&&S.sel.text)sh.toast('文字＋照片都選好了，可以製作交織');draw();});
+    if(S.sel.path)selMsg();else if(k==='photo'&&S.sel.photo&&S.sel.text)sh.toast('文字＋照片都選好了，可以製作交織');draw();});
   svg.addEventListener('pointerdown',e=>{
-    if(S.tool==='p'){const p=svgPt(svg,e);if(p.x>190&&p.x<410&&p.y>50&&p.y<400){if(!S.pen){S.pen=true;sh.toast('用鋼筆沿著杯子描好輪廓了（藍色線）');}S.tool='v';sh.setTool('v');draw();chk();}else sh.toast('點杯子上面，描出杯子的輪廓');return;}
+    if(S.tool==='p'){const p=svgPt(svg,e),pt=[Math.round(p.x),Math.round(p.y)];
+      if(S.clip){sh.toast('已經做好剪裁遮色片了；要重畫先「物件 › 剪裁遮色片 › 釋放」');return;}
+      if(!S.draft){S.draft=[pt];S.hov=null;sh.toast('鋼筆：沿著要顯示的字一點一點點下去，最後點回第一個點封閉路徑');draw();return;}
+      const f=S.draft[0];
+      if(S.draft.length>=3&&Math.hypot(pt[0]-f[0],pt[1]-f[1])<12){S.pts=S.draft;S.draft=null;S.pen=true;S.sel={text:false,path:true,photo:false};sh.setTool('v');S.tool='v';
+        sh.toast('封閉路徑完成！接著只選鋼筆路徑＋文字（照片不選）');draw();chk();return;}
+      S.draft.push(pt);draw();return;}
+    const pp=e.target.closest&&e.target.closest('[data-pp]');
+    if(S.clip&&!S.weave){if(pp||(e.target.closest&&e.target.closest('[data-k]'))){S.selClip=true;S.sel={text:false,path:false,photo:false};draw();return;}S.selClip=false;}
+    if(pp&&!S.weave){if(e.shiftKey)S.sel.path=!S.sel.path;else S.sel={text:false,path:true,photo:false};selMsg();draw();return;}
     const t=e.target.closest&&e.target.closest('[data-k],[data-t]');
     if(S.weave){const lp=q('#e5lasso'),pts=[svgPt(svg,e)],tk=t&&t.dataset.k!=null?+t.dataset.k:null;e.preventDefault();
       const mv=ev=>{pts.push(svgPt(svg,ev));lp.setAttribute('d','M'+pts.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join('L')+'Z');};
@@ -5030,10 +5074,11 @@ defineLesson('e5',(host,ctx)=>{
         else if(big&&BACK.every(k=>S.behind.has(k)))sh.toast('後面的字都藏到杯子後面了！');
         draw();chk();};
       window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);return;}
-    if(t){if(e.shiftKey)S.sel.text=!S.sel.text;else S.sel={text:true,path:false,photo:false};draw();return;}
-    if(cupEl.contains(e.target)){if(!e.shiftKey)S.sel={text:false,path:false,photo:false};S.sel.photo=true;sh.toast(S.sel.text?'文字＋照片都選好了，可以製作交織':'選到照片了（按住 Shift 點文字可以加選）');draw();return;}
+    if(t){if(e.shiftKey)S.sel.text=!S.sel.text;else S.sel={text:true,path:false,photo:false};selMsg();draw();return;}
+    if(cupEl.contains(e.target)){if(!e.shiftKey)S.sel={text:false,path:false,photo:false};S.sel.photo=true;if(S.sel.path)selMsg();else sh.toast(S.sel.text?'文字＋照片都選好了，可以製作交織':'選到照片了（按住 Shift 點文字可以加選）');draw();return;}
     if(!e.shiftKey){S.sel={text:false,path:false,photo:false};draw();}});
-  function reset(){D3.close();DM.close();S={tool:'v',open:false,pv:true,symOn:false,fit:false,rev:false,hide:false,exp:false,pen:false,weave:false,wv:null,sel:{text:false,path:false,photo:false},behind:new Set()};F={rev:false,hide:false,exp:false,weave:false,hidden:false};sh.setTool('v');draw();}
+  svg.addEventListener('pointermove',e=>{if(S.tool==='p'&&S.draft){const p=svgPt(svg,e);S.hov=[p.x,p.y];drawDraft();}});
+  function reset(){D3.close();DM.close();S={tool:'v',open:false,pv:true,symOn:false,fit:false,rev:false,hide:false,exp:false,pen:false,pts:null,draft:null,hov:null,clip:false,selClip:false,weave:false,wv:null,sel:{text:false,path:false,photo:false},behind:new Set()};F={rev:false,hide:false,exp:false,weave:false,clip:false,hidden:false};sh.setTool('v');draw();}
   reset();
   return {app:sh.app,stage:{svg},reset,
     chapters:[
@@ -5042,16 +5087,20 @@ defineLesson('e5',(host,ctx)=>{
       {t:'隱藏幾何',cap:'勾選「隱藏幾何」把灰色的圓柱隱藏，只留下文字，按兩次確定。可是後面的字跑到杯子上面了',run:async d=>{await d.click('#e5m [data-k="hide"]');await d.wait(600);await d.click('#e5m [data-b="ok"]');await d.click('#e5d [data-b="ok"]');await d.moveTo([300,212]);await d.wait(700);}},
       {t:'擴充外觀',cap:'執行「物件 › 擴充外觀」，文字環變成一般的路徑',run:async d=>{await d.click('[data-menu="2"]');await d.wait(400);await d.click('.menu-drop [data-act="exp"]');}},
       {t:'選取文字＋照片',cap:'在圖層面板點文字，再點照片右邊的 ○ 加選，文字和照片一起選取',run:async d=>{await d.click('#e5ly .nm[data-s="text"]');await d.click('#e5ly .tg[data-s="photo"]');await d.wait(600);}},
-      {t:'製作交織',cap:'執行「物件 › 交織 › 製作」。新的方法是交織，可以直接用照片；舊的方法要先用鋼筆描出杯子',run:async d=>{await d.click('[data-menu="2"]');await d.wait(400);await d.click('.menu-drop [data-act="weave"]');}},
+      {t:'製作交織',cap:'執行「物件 › 交織 › 製作」。新的方法是交織，可以直接用照片；舊的方法（鋼筆＋剪裁遮色片）最後也會示範',run:async d=>{await d.click('[data-menu="2"]');await d.wait(400);await d.click('.menu-drop [data-act="weave"]');}},
       {t:'圈起後面的字',cap:'按住滑鼠拖曳，把杯子上反過來的字圈起來，頭尾接起來。放開後它們就藏到杯子後面，看起來像文字真的繞著杯子',run:async d=>{
-        await d.path([[178,196],[230,184],[300,180],[372,184],[424,194],[432,214],[420,236],[360,240],[300,238],[240,240],[182,238],[170,216],[178,196]],{seg:150});await d.wait(500);}}],
+        await d.path([[178,196],[230,184],[300,180],[372,184],[424,194],[432,214],[420,236],[360,240],[300,238],[240,240],[182,238],[170,216],[178,196]],{seg:150});await d.wait(500);}},
+      {t:'舊方法：先釋放交織',cap:'接著示範舊的方法。先執行「物件 › 交織 › 釋放」，回到還沒交織的樣子',run:async d=>{await d.click('[data-menu="2"]');await d.wait(400);await d.click('.menu-drop [data-act="rel"]');}},
+      {t:'鋼筆圈出要顯示的字',cap:'用鋼筆沿著要顯示的字點一圈：前面的字和兩邊的字都圈進去，杯子上反過來的字不要圈。最後點回第一個點封閉路徑',run:async d=>{await d.click('[data-tool="pen"]');for(const p of PEN)await d.clickAt(p,{ms:420});await d.clickAt(PEN[0],{ms:420});}},
+      {t:'只選鋼筆路徑＋文字',cap:'在圖層面板點鋼筆路徑，再點文字右邊的 ○ 加選。照片不要選！選到照片的話，被裁切的會變成照片',run:async d=>{await d.click('#e5ly .nm[data-s="path"]');await d.click('#e5ly .tg[data-s="text"]');d.hl('#e5ly .tg[data-s="photo"]',1400);await d.wait(900);}},
+      {t:'製作剪裁遮色片',cap:'執行「物件 › 剪裁遮色片 › 製作」（Ctrl+7）。鋼筆路徑外面的字被裁掉，杯子上反過來的字就不見了',run:async d=>{await d.click('[data-menu="2"]');await d.wait(400);await d.click('.menu-drop [data-act="clip"]');await d.wait(700);}}],
     tasks:[
       {t:'用 3D 迴轉＋對應線條圖把文字繞成一圈',ok:()=>F.rev},
       {t:'勾選「隱藏幾何」，只留下文字',ok:()=>F.hide},
       {t:'擴充外觀',ok:()=>F.exp},
-      {t:'選取文字＋照片，製作交織',ok:()=>F.weave},
-      {t:'把杯子後面的字全部藏到杯子後面（前面的字不要動）',ok:()=>F.hidden}],
-    hints:'<div class="chips"><span class="chip">反過來的字＝圓圈後面的字</span><span class="chip">交織後拖曳滑鼠圈起要換到後面的地方</span><span class="chip">圈錯了再圈一次就會回來</span><span class="chip">圖層面板的 ○ 可以多選</span><span class="chip">舊方法：先用鋼筆描杯子，再選文字＋鋼筆路徑</span></div>'};
+      {t:'選取文字＋照片製作交織（或舊方法：鋼筆＋剪裁遮色片）',ok:()=>F.weave||F.clip},
+      {t:'讓杯子上反過來的字消失在杯子後面（前面的字不要動）',ok:()=>F.hidden}],
+    hints:'<div class="chips"><span class="chip">反過來的字＝圓圈後面的字</span><span class="chip">交織後拖曳滑鼠圈起要換到後面的地方</span><span class="chip">圈錯了再圈一次就會回來</span><span class="chip">圖層面板的 ○ 可以多選</span><span class="chip">舊方法：鋼筆圈出要顯示的字 → 只選鋼筆路徑＋文字 → 剪裁遮色片 Ctrl+7</span><span class="chip">剪裁遮色片不要選到照片</span></div>'};
 });
 
 /* =========================================================
@@ -5093,7 +5142,8 @@ defineLesson('e5',(host,ctx)=>{
     ['調好的外觀（填色、筆畫、效果）想要下次點一下就套用，要存到哪裡？',['繪圖樣式面板','色票面板','符號面板','筆刷面板'],0,'存成繪圖樣式，之後選取物件點一下就套用整組外觀。'],
     ['3D 突出與斜角要把圖案貼到方塊的某一面，要用什麼功能？',['對應線條圖','剪裁遮色片','置入','影像描圖'],0,'對應線條圖可以把「符號」貼到 3D 物件的表面。'],
     ['3D 效果勾選「隱藏幾何」會怎樣？',['只留下對應上去的圖案，立體本身不顯示','物件被刪除','變成線框模式','取消 3D 效果'],0,'隱藏幾何會把 3D 的本體藏起來，只顯示對應線條圖貼上去的符號。'],
-    ['用交織讓文字繞到杯子照片後面時，應該選取哪些物件？',['文字和照片','只選文字','只選照片','一定要先用鋼筆描杯子'],0,'新的方法是交織：直接選取文字和照片製作交織，再把後面的字圈起來藏到杯子後面。舊的方法才要先用鋼筆描杯子。']
+    ['用交織讓文字繞到杯子照片後面時，應該選取哪些物件？',['文字和照片','只選文字','只選照片','一定要先用鋼筆描杯子'],0,'新的方法是交織：直接選取文字和照片製作交織，再把後面的字圈起來藏到杯子後面。舊的方法才是用鋼筆加剪裁遮色片。'],
+    ['舊方法：用鋼筆圈出要顯示的字，再做剪裁遮色片時，最後應該選取哪些物件？',['只有鋼筆路徑和文字','鋼筆路徑、文字和照片','只有照片','只有鋼筆路徑'],0,'最後選擇的只能有鋼筆畫的跟文字。選到照片的話，被裁切的會變成照片。']
   ];
   const PASS=Math.ceil(Q.length*.8);
   const ans=new Array(Q.length).fill(null),box=$('#quiz'),score=$('#score');
