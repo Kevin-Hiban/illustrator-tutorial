@@ -3144,7 +3144,7 @@ defineLesson('l11',(host,ctx)=>{
   });
   const st=makeStage(app.canvas),svg=st.svg,q=s=>app.q(s);
   /* 鉛筆畫的路徑（之後拿來「取代旋轉」） */
-  const SEG=[[[430,372],[470,250],[540,400],[580,280]],[[580,280],[620,160],[650,200],[700,92]]];
+  const SEG=[[[430,372],[470,250],[540,400],[580,280]],[[580,280],[612,190],[628,176],[640,132]]];
   const bez=(p,t)=>{const u=1-t;return [0,1].map(i=>u*u*u*p[0][i]+3*u*u*t*p[1][i]+3*u*t*t*p[2][i]+t*t*t*p[3][i]);};
   function spinePts(){const P=[];SEG.forEach((s,si)=>{for(let i=si?1:0;i<=60;i++)P.push(bez(s,i/60));});
     if(!S.smooth)P.forEach((p,i)=>{if(i&&i<P.length-1){const j=3.4*Math.sin(i*1.9)+1.9*Math.sin(i*5.3);p[0]+=j;p[1]+=j*.8;}});return P;}
@@ -3292,7 +3292,7 @@ defineLesson('l11',(host,ctx)=>{
     if(k==='v'){e.preventDefault();S.tool='select';S.pick=null;app.setTool('select');draw();}});
   const dbl=k=>{const el=svg.querySelector(`[data-b="${k}"]`);if(el)el.dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));};
   const menu=async(d,a)=>{await d.click('[data-menu="2"]');await d.wait(300);await d.click(`.menu-drop [data-act="${a}"]`);};
-  function reset(){DLG.close();S={A:{x:150,y:330,s:56,c:'#ffc53d',r:1},B:{x:330,y:150,s:110,c:'#e5322d',r:0},blended:false,sp:'steps',steps:6,dist:24,orient:'page',
+  function reset(){DLG.close();S={A:{x:150,y:330,s:56,c:'#ffc53d',r:1},B:{x:330,y:150,s:100,c:'#e5322d',r:0},blended:false,sp:'steps',steps:6,dist:24,orient:'page',
       spine:false,rev:false,front:false,smooth:false,expanded:false,ug:false,pieces:[],piece:null,iso:false,end:null,ps:[],sel:NONE(),tool:'select',pick:null};
     F={made:false,steps:false,col:false,spine:false,orient:false,rev:false,pull:false};drag=null;app.setTool('select');draw();}
   reset();
