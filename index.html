@@ -428,7 +428,6 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
   .app-canvas{height:320px;flex-basis:calc(100% - 44px)}
   .app-tools{height:320px;overflow:hidden}
   .app-panels{width:100%;border-left:0;border-top:1px solid #1b1b1b}
-  .menu-x{display:none}
   .opts{grid-template-columns:1fr}
   .home-side{width:130px}
   .dlg{max-height:none}
@@ -669,6 +668,19 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
 /* ---------- 手機寬度 ---------- */
 @media (max-width:760px){
   .vbar{flex-wrap:wrap}
+  .app-menu,.app-control{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-right:26px;-webkit-mask-image:linear-gradient(to left,transparent,#000 30px);mask-image:linear-gradient(to left,transparent,#000 30px)}
+  .app-menu::-webkit-scrollbar,.app-control::-webkit-scrollbar{display:none}
+  .app-menu>*,.app-control>*{flex:none}
+  .app-menu .ai-ic,.app-menu .win-ctl{display:none}
+  .menu-drop{max-width:100%}
+  .il-dlg{left:8px!important;right:8px!important;width:auto!important;min-width:0!important;max-width:none!important}
+  .il-dlg .il-row,.il-dlg .il-foot,.il-dlg-b>div{flex-wrap:wrap}
+  .il-dlg .il-row>.il-l{min-width:64px}
+  #c11d .il-dlg-b>div{display:block!important}
+  #c11d .il-dlg-b>div>div{width:auto!important}
+  .il-dlg .il-sl{min-width:60px}
+  .il-dlg .il-num{width:58px}
+  .il-dlg .il-btn{min-width:64px;padding:3px 10px}
   .app-canvas{flex:1 1 0;min-width:0}
   .app-panels{flex:0 0 100%}
   .where .path{white-space:normal;max-width:100%}
@@ -2086,6 +2098,8 @@ function buildApp(host,o={}){
   </div>`;
   const root=host.firstElementChild,q=s=>root.querySelector(s);
   let tt,drop=null;
+  /* 選單列可左右捲動（手機）：下拉選單跟著選單位置，且不超出視窗 */
+  const placeDrop=()=>{const s=q(`[data-menu="${drop.dataset.i}"]`);drop.style.left=Math.max(0,Math.min(s.offsetLeft-q('.app-menu').scrollLeft,root.clientWidth-drop.offsetWidth))+'px';};
   const api={root,q,control:q('.app-control'),canvas:q('.app-canvas'),panel:q('.panel-b'),status:q('.st-msg'),body:q('.app-body'),cp:{x:400,y:250},
     setTool(id){$$('.tool',root).forEach(b=>b.classList.toggle('on',b.dataset.tool===id));},
     setFS(f,s){const F=q('.fs-ind .f'),S=q('.fs-ind .s');F.classList.toggle('none-sw',f==='none');S.classList.toggle('none-sw',s==='none');F.style.background=f==='none'?'':f;S.style.borderColor=s==='none'?'':s;},
@@ -2096,12 +2110,13 @@ function buildApp(host,o={}){
     setMenu(i,items,onPick){
       const span=q(`[data-menu="${i}"]`);span.classList.add('has');
       if(!drop){drop=document.createElement('div');drop.className='menu-drop';root.appendChild(drop);
-        root.addEventListener('click',e=>{if(!e.target.closest('.menu-drop,[data-menu]'))api.closeMenu();});}
+        root.addEventListener('click',e=>{if(!e.target.closest('.menu-drop,[data-menu]'))api.closeMenu();});
+        q('.app-menu').addEventListener('scroll',()=>{if(drop.classList.contains('show'))placeDrop();});}
       span.addEventListener('click',()=>{
         if(drop.classList.contains('show')&&drop.dataset.i==i){api.closeMenu();return;}
         api.closeMenu();drop.dataset.i=i;
         drop.innerHTML=items.map(it=>it.sep?'<hr>':it.h?`<div class="mh">${it.h}</div>`:`<button data-act="${it.a||''}" class="${it.dim?'dim':''}"><span>${it.l}</span><small>${it.k||''}</small></button>`).join('');
-        drop.style.left=span.offsetLeft+'px';drop.classList.add('show');span.classList.add('open');
+        drop.classList.add('show');span.classList.add('open');placeDrop();
         drop.onclick=e=>{const b=e.target.closest('button[data-act]');if(!b||!b.dataset.act)return;api.closeMenu();onPick(b.dataset.act);};
       });
     }
@@ -2192,7 +2207,8 @@ function makeDriver(L,c){
   const place=()=>{cur.style.transform=`translate(${app.cp.x-5}px,${app.cp.y-2.5}px)`;};
   const isObj=t=>t&&typeof t==='object'&&!Array.isArray(t)&&!(t instanceof Element);
   function elOf(t){if(t instanceof Element)return t;const e=root.querySelector(t);if(!e)throw new Error('示範目標不存在：'+t);return e;}
-  function reveal(e){const pc=e.closest('.app-panels');if(!pc)return;const er=e.getBoundingClientRect(),pr=pc.getBoundingClientRect();
+  function reveal(e){const mb=e.closest('.app-menu,.app-control');if(mb&&mb.scrollWidth>mb.clientWidth){const a=e.getBoundingClientRect(),b=mb.getBoundingClientRect();mb.scrollLeft+=a.left+a.width/2-b.left-b.width/2;}
+    const pc=e.closest('.app-panels,.il-dlg');if(!pc)return;const er=e.getBoundingClientRect(),pr=pc.getBoundingClientRect();
     if(er.top<pr.top+34)pc.scrollTop-=pr.top+34-er.top;else if(er.bottom>pr.bottom-8)pc.scrollTop+=er.bottom-pr.bottom+8;}
   function cpt(t){
     if(isObj(t)&&t.client)return t.client;
