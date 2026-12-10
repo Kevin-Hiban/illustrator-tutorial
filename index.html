@@ -36,6 +36,12 @@ body:not(.on-first) .topbar{display:flex}
 .topbar a{text-decoration:none;color:var(--ink);font-weight:900;font-size:18px}
 .topbar a em{font-style:normal;color:var(--accent)}
 .topbar span{font-size:14px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.topbar a.acp-top{margin-left:auto;font-size:14px;font-weight:700;line-height:1.5;color:var(--accent-ink);background:var(--accent-soft);border-radius:99px;padding:4px 12px;white-space:nowrap}
+.acp-link{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:11px 18px;border-radius:12px;background:var(--accent-ink);color:#fff;text-decoration:none;line-height:1.5}
+.acp-link b{font-size:16px}
+.acp-link span{font-size:14px}
+.acp-link:hover,.acp-link:focus-visible{background:#a34b00}
+@media (max-width:560px){.acp-link{display:flex;flex-direction:column;align-items:flex-start;gap:0}.topbar{flex-wrap:wrap}}
 
 /* ---------- Layout ---------- */
 .layout{max-width:1280px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:44px}
@@ -663,7 +669,7 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
 </head>
 <body class="on-first">
 
-<div class="topbar"><a href="#l1">Illustrator <em>互動教學</em></a><span id="pageInd"></span></div>
+<div class="topbar"><a href="#l1">Illustrator <em>互動教學</em></a><a class="acp-top" href="acp/">ACP 模擬試題解答</a><span id="pageInd"></span></div>
 
 <header class="hero">
   <div>
@@ -675,6 +681,7 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
       <div><b>② 示範影片</b>自動播放操作過程</div>
       <div><b>③ 動手練習</b>完成任務自動打勾</div>
     </div>
+    <a class="acp-link" href="acp/"><b>ACP 模擬試題解答 →</b><span>學科 16 題、術科 34 題，附步驟截圖和影片</span></a>
   </div>
   <div class="hero-art" aria-hidden="true">
     <svg viewBox="0 0 400 300">
