@@ -41,6 +41,11 @@ body:not(.on-first) .topbar{display:flex}
 .acp-link b{font-size:16px}
 .acp-link span{font-size:14px}
 .acp-link:hover,.acp-link:focus-visible{background:#a34b00}
+.hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero-links .acp-link{margin-top:0}
+.acp-link.prac-link{background:var(--paper);color:var(--accent-ink);border:2px solid var(--accent-ink);padding:9px 16px}
+.acp-link.prac-link:hover,.acp-link.prac-link:focus-visible{background:var(--accent-soft)}
+@media (max-width:560px){.hero-links{flex-direction:column}}
 @media (max-width:560px){.acp-link{display:flex;flex-direction:column;align-items:flex-start;gap:0}.topbar{flex-wrap:wrap}}
 
 /* ---------- Layout ---------- */
@@ -701,7 +706,10 @@ footer{max-width:1280px;margin:0 auto;padding:24px;font-size:13px;color:var(--mu
       <div><b>② 示範影片</b>自動播放操作過程</div>
       <div><b>③ 動手練習</b>完成任務自動打勾</div>
     </div>
-    <a class="acp-link" href="acp/"><b>ACP 模擬試題解答 →</b><span>學科 16 題、術科 34 題，附步驟截圖和影片</span></a>
+    <div class="hero-links">
+      <a class="acp-link" href="acp/"><b>ACP 模擬試題解答 →</b><span>學科 16 題、術科 34 題，附步驟截圖和影片</span></a>
+      <a class="acp-link prac-link" href="practice/index.html"><b>練習題 →</b><span>圖文步驟，加上語音講解影片</span></a>
+    </div>
   </div>
   <div class="hero-art" aria-hidden="true">
     <svg viewBox="0 0 400 300">
